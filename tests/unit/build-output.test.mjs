@@ -42,3 +42,11 @@ test("404.html은 라우터 스크립트 없이 홈으로 가는 링크를 준�
   assert.match(html, /href="\/"/);
   assert.doesNotMatch(html, /type="module"|modulepreload|__reactRouter/);
 });
+
+test("저장소 안의 사진은 모두 크기를 미리 알려 화면이 밀리지 않는다", () => {
+  const images = published.flatMap((post) =>
+    [...post.html.matchAll(/<img\b[^>]*\bsrc="\/content\/blog\/[^"]+\.(?:png|jpe?g|webp|gif|avif)"[^>]*>/gi)].map(([tag]) => tag)
+  );
+  assert.ok(images.length > 0);
+  assert.deepEqual(images.filter((tag) => !/\bwidth="\d+"/.test(tag) || !/\bheight="\d+"/.test(tag)), []);
+});

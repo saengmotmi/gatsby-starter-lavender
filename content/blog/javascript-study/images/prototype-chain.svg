@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 540" width="520" height="540" role="img" aria-labelledby="t d">
+  <title id="t">myArray의 프로토타입 체인</title>
+  <desc id="d">myArray 인스턴스는 Array.prototype으로, Array.prototype은 Object.prototype으로, Object.prototype은 null로 이어진다. 생성자 함수와 프로토타입은 prototype과 constructor로 서로를 가리킨다.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#333"/></marker>
+  </defs>
+  <style>
+    text { fill: #111; font: 16px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+    .name { font: 700 16px Menlo, Consolas, monospace; text-anchor: middle; }
+    .edge { font: 14px Menlo, Consolas, monospace; text-anchor: middle; }
+    .up { font: 14px Menlo, Consolas, monospace; text-anchor: end; }
+    .line { fill: none; stroke: #333; stroke-width: 1.5; marker-end: url(#a); }
+    rect { stroke-width: 1.5; }
+    .ctor { fill: #f9cba3; stroke: #cf6f25; } .proto { fill: #fdeeb0; stroke: #bd971c; } .inst { fill: #cbe0f8; stroke: #3b78c2; }
+  </style>
+  <rect width="520" height="540" fill="#fff" stroke="none"/>
+  <text class="name" x="410" y="34">null</text>
+  <path class="line" d="M410 96V44"/>
+  <rect class="ctor" x="20" y="96" width="120" height="64" rx="6"/><text class="name" x="80" y="134">Object</text>
+  <rect class="proto" x="320" y="96" width="180" height="64" rx="6"/><text class="name" x="410" y="134">Object.prototype</text>
+  <path class="line" d="M140 116H318"/><text class="edge" x="230" y="107">prototype</text>
+  <path class="line" d="M320 142H142"/><text class="edge" x="230" y="163">constructor</text>
+  <path class="line" d="M410 250V162"/><text class="up" x="398" y="202">[[Prototype]]</text><text class="up" x="398" y="222">(__proto__)</text>
+  <rect class="ctor" x="20" y="250" width="120" height="64" rx="6"/><text class="name" x="80" y="288">Array</text>
+  <rect class="proto" x="320" y="250" width="180" height="64" rx="6"/><text class="name" x="410" y="288">Array.prototype</text>
+  <path class="line" d="M140 270H318"/><text class="edge" x="230" y="261">prototype</text>
+  <path class="line" d="M320 296H142"/><text class="edge" x="230" y="317">constructor</text>
+  <path class="line" d="M410 404V316"/><text class="up" x="398" y="356">[[Prototype]]</text><text class="up" x="398" y="376">(__proto__)</text>
+  <rect class="inst" x="320" y="404" width="180" height="64" rx="6"/><text class="name" x="410" y="442">myArray</text>
+  <path class="line" stroke-dasharray="5 5" d="M80 314V436H318"/><text class="edge" x="200" y="427">new Array()</text>
+  <rect class="ctor" x="20" y="501" width="18" height="18" rx="3"/><text x="46" y="516">생성자 함수</text>
+  <rect class="proto" x="160" y="501" width="18" height="18" rx="3"/><text x="186" y="516">프로토타입</text>
+  <rect class="inst" x="295" y="501" width="18" height="18" rx="3"/><text x="321" y="516">인스턴스</text>
+</svg>

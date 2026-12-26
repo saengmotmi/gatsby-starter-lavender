@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 366" width="520" height="366" role="img" aria-labelledby="t d">
+  <title id="t">stale-while-revalidate가 요청에 답하는 방식</title>
+  <desc id="d">max-age 안에서는 저장한 응답을 바로 준다. max-age가 지나면 저장한 응답을 바로 주고 뒤에서 새 응답을 받아 둔다. stale-while-revalidate 기간도 지나면 새 응답을 기다렸다가 준다.</desc>
+  <style>
+    text { fill: #111; font: 16px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+    .b { font-weight: 700; } .k { fill: #a8431c; font-weight: 700; } .c { font: 14px Menlo, Consolas, "Apple SD Gothic Neo", monospace; fill: #444; }
+  </style>
+  <rect width="520" height="366" fill="#fff"/>
+  <rect x="20" y="20" width="480" height="72" rx="6" fill="#ececec"/>
+  <text class="b" x="40" y="62">신선함 (fresh)</text><text x="210" y="62">저장한 응답을 바로 준다</text>
+  <text class="c" x="40" y="120">↓ max-age가 지나면</text>
+  <rect x="20" y="138" width="480" height="90" rx="6" fill="#f4d6c8"/>
+  <text class="b" x="40" y="189">오래됨 (stale)</text><text x="210" y="176">저장한 응답을 바로 주고,</text><text class="k" x="210" y="203">뒤에서 새 응답을 받아 둔다</text>
+  <text class="c" x="40" y="256">↓ stale-while-revalidate 기간도 지나면</text>
+  <rect x="20.5" y="274.5" width="479" height="71" rx="6" fill="#fff" stroke="#999" stroke-dasharray="5 5"/>
+  <text class="b" x="40" y="316">만료</text><text x="210" y="316">새 응답을 기다렸다가 준다</text>
+</svg>

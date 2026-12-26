@@ -267,7 +267,7 @@ http.get("http://locahost:3000", (res) => {
 });
 ```
 
-![직접 테스트 해본 스트리밍 SSR chunk의 형태](https://saengmotmi.netlify.app/static/cb5ac188e7949b64b4482a4fb6a18283/96220/image-6.png)
+![직접 테스트 해본 스트리밍 SSR chunk의 형태](../images/image-6.png)
 
 직접 테스트 해본 스트리밍 SSR chunk의 형태
 
@@ -350,7 +350,7 @@ const SUSPENSE_FALLBACK_START_DATA = "$!";
 
 Streaming SSR - TTFB 직후
 
-![Streaming SSR - 추가 Chunk를 받아 페이지를 완성](https://saengmotmi.netlify.app/static/0317d8e8a5c62c78571f7c83d3e2e649/78612/image-12.png)
+![Streaming SSR - 추가 Chunk를 받아 페이지를 완성](../images/image-12.png)
 
 Streaming SSR - 추가 Chunk를 받아 페이지를 완성
 
