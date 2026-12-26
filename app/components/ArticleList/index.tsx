@@ -1,5 +1,4 @@
 import { memo } from "react";
-import type { PrefetchBehavior } from "react-router";
 
 import { toDisplayTitle } from "~/lib/display-title";
 import type { PostSummary } from "~/lib/post-types";
@@ -11,27 +10,38 @@ interface Props {
   posts: PostSummary[];
 }
 
-const ArticleList = ({ posts }: Props) => {
-  return (
-    <ol className={styles.container}>
-      {posts.map((post, index) => {
-        const title = toDisplayTitle(post.title);
-        const description = post.description || post.excerpt;
-        const prefetch: PrefetchBehavior = index < 2 ? "viewport" : "intent";
+/** 날짜순으로 정렬된 글을 순서를 유지한 채 연도별로 묶는다. */
+const groupByYear = (posts: PostSummary[]) => {
+  const groups = new Map<string, PostSummary[]>();
+  for (const post of posts) {
+    const year = post.date.slice(0, 4);
+    groups.set(year, [...(groups.get(year) ?? []), post]);
+  }
+  return [...groups];
+};
 
-        return (
+const ArticleList = ({ posts }: Props) => {
+  const eager = new Set(posts.slice(0, 2));
+
+  return groupByYear(posts).map(([year, yearPosts]) => (
+    <section className={styles.group} key={year} aria-labelledby={`year-${year}`}>
+      <h2 className={styles.year} id={`year-${year}`}>
+        {year}
+      </h2>
+      <ol className={styles.list}>
+        {yearPosts.map((post) => (
           <ArticleListItem
             key={post.path}
-            title={title}
+            title={toDisplayTitle(post.title)}
             slug={post.path}
             date={post.date}
-            description={description}
-            prefetch={prefetch}
+            description={post.description || post.excerpt}
+            prefetch={eager.has(post) ? "viewport" : "intent"}
           />
-        );
-      })}
-    </ol>
-  );
+        ))}
+      </ol>
+    </section>
+  ));
 };
 
 export default memo(ArticleList);

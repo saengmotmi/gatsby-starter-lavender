@@ -12,25 +12,25 @@ interface Props {
 }
 
 const ArticleListItem = ({ slug, title, date, description, prefetch }: Props) => (
-  <li>
-    <article className={`post-list-item ${styles.item}`} itemScope itemType="http://schema.org/Article">
-      <time className={styles.date} dateTime={date} itemProp="datePublished">
-        {date}
-      </time>
-      <div>
-        <h2 className={styles.title}>
+  <li className={styles.item}>
+    <article className="post-list-item" itemScope itemType="http://schema.org/Article">
+      <div className={styles.heading}>
+        <h3 className={styles.title}>
           <Link className={styles.link} to={slug} itemProp="url" prefetch={prefetch} viewTransition>
             <span itemProp="headline">{title}</span>
           </Link>
-        </h2>
-        <p
-          className={styles.description}
-          dangerouslySetInnerHTML={{
-            __html: description,
-          }}
-          itemProp="description"
-        />
+        </h3>
+        <time className={styles.date} dateTime={date} itemProp="datePublished">
+          {date.slice(5)}
+        </time>
       </div>
+      <p
+        className={styles.description}
+        dangerouslySetInnerHTML={{
+          __html: description,
+        }}
+        itemProp="description"
+      />
     </article>
   </li>
 );
