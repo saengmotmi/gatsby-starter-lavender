@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { Link } from "react-router";
 
+import { toDisplayTitle } from "~/lib/display-title";
 import type { PostSummary } from "~/lib/post-types";
 
 import * as styles from "./styles.css";
@@ -18,7 +19,7 @@ const FleetingGrid = ({ posts }: Props) => {
             <Link className={styles.link} to={post.path} itemProp="url">
               <span className={styles.date}>{post.date}</span>
               <h2 className={styles.title} itemProp="headline">
-                {post.title}
+                {toDisplayTitle(post.title)}
               </h2>
               <p className={styles.description} itemProp="description">
                 {post.description || post.excerpt}

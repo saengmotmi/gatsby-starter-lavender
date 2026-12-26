@@ -3,38 +3,31 @@ import { style } from "@vanilla-extract/css";
 import { vars } from "~/styles/theme.css";
 
 export const listFilter = style({
-  display: "inline-flex",
-  gap: "0.5rem",
-  marginBottom: "1.35rem",
-  padding: "0.3rem",
-  borderRadius: "999px",
-  backgroundColor: vars.colors.titleFilterBackground,
-  transition: `background-color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  display: "flex",
+  gap: "1.25rem",
+  marginTop: "3rem",
+  marginBottom: "0.75rem",
 });
 
 export const filterButton = style({
+  padding: "0.625rem 0",
   border: 0,
-  borderRadius: "999px",
-  padding: "0.45rem 0.95rem",
-  color: vars.colors.text300,
-  backgroundColor: "transparent",
-  fontSize: "0.95rem",
-  fontWeight: 600,
+  borderBottom: "2px solid transparent",
+  background: "none",
+  color: vars.colors.textMuted,
   cursor: "pointer",
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}, background-color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
 });
 
 export const filterButtonSelected = style([
   filterButton,
   {
-    color: vars.colors.text500,
-    backgroundColor: vars.colors.backgroundColor,
+    borderBottomColor: vars.colors.text,
+    color: vars.colors.text,
+    fontWeight: 700,
   },
 ]);
 
 export const emptyMessage = style({
-  marginTop: "0.75rem",
-  marginBottom: "2rem",
-  color: vars.colors.text200,
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  marginTop: "1.5rem",
+  color: vars.colors.textMuted,
 });

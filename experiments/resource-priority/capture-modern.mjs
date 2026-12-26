@@ -25,7 +25,7 @@ try {
   await page.addScriptTag({ content: source });
   const dataUrl = await page.evaluate(() => window.modernScreenshot.domToPng(document.documentElement, {
     width: 1280, height: 900, scale: 1,
-    filter: node => !['SCRIPT', 'IFRAME'].includes(node.nodeName),
+    filter: node => !['SCRIPT', 'NOSCRIPT', 'IFRAME'].includes(node.nodeName),
   }));
   await fs.mkdir(path.dirname(output), { recursive: true });
   await fs.writeFile(output, Buffer.from(dataUrl.split(',')[1], 'base64'));

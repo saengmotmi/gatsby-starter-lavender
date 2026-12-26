@@ -2,6 +2,7 @@ import ArticleNavigator from "~/components/ArticleNavigator";
 import Profile from "~/components/Profile";
 import Tags from "~/components/Tags";
 import Utterances from "~/components/Utterances";
+import { toDisplayTitle } from "~/lib/display-title";
 import { findPostByPath, getAdjacentPosts } from "~/lib/posts";
 import siteConfig from "~/lib/site-config";
 import { toAbsoluteUrl, toOgImageUrl } from "~/lib/urls";
@@ -152,16 +153,24 @@ export default function PostRoute({ loaderData }: Route.ComponentProps) {
       <article className={styles.article} itemScope itemType="http://schema.org/Article">
         <header className={styles.header}>
           <h1 className={styles.title} itemProp="headline">
-            {post.title}
+            {toDisplayTitle(post.title)}
           </h1>
           <div className={styles.articleMetadata}>
-            <span>{post.date}</span>
+            <time dateTime={post.date}>{post.date}</time>
             <Tags tags={post.tags} />
           </div>
         </header>
 
         {post.tableOfContents ? (
-          <div className={styles.tableOfContents} dangerouslySetInnerHTML={{ __html: post.tableOfContents }} />
+          <>
+            <nav className={styles.tocRail} aria-label="목차">
+              <div className={styles.tocRailInner} dangerouslySetInnerHTML={{ __html: post.tableOfContents }} />
+            </nav>
+            <details className={styles.tocInline}>
+              <summary>목차</summary>
+              <div dangerouslySetInnerHTML={{ __html: post.tableOfContents }} />
+            </details>
+          </>
         ) : null}
 
         <section className={styles.content} dangerouslySetInnerHTML={{ __html: post.html }} itemProp="articleBody" />
