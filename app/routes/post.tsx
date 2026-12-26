@@ -59,7 +59,7 @@ export function meta({ data }: Route.MetaArgs) {
   }
 
   const { post } = data;
-  const title = post.title;
+  const title = toDisplayTitle(post.title);
   const description = post.description || post.excerpt;
   const url = toAbsoluteUrl(post.path);
   const canonicalUrl = url;
@@ -119,7 +119,7 @@ export default function PostRoute({ loaderData }: Route.ComponentProps) {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
+    headline: toDisplayTitle(post.title),
     description: post.description || post.excerpt,
     url,
     mainEntityOfPage: {
@@ -180,9 +180,13 @@ export default function PostRoute({ loaderData }: Route.ComponentProps) {
         </footer>
       </article>
 
-      {commentConfig?.utterances ? <Utterances repo={commentConfig.utterances} pathname={post.path} /> : null}
-
       <ArticleNavigator previousArticle={previousPost} nextArticle={nextPost} />
+
+      {commentConfig?.utterances ? (
+        <section className={styles.comments} aria-label="댓글">
+          <Utterances repo={commentConfig.utterances} pathname={post.path} />
+        </section>
+      ) : null}
     </Layout>
   );
 }

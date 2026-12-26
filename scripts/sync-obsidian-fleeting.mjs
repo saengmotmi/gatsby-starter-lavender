@@ -358,7 +358,7 @@ async function main() {
     const date = normalizeDate(data.date, fileStat.mtime.toISOString().slice(0, 10));
     const tags = normalizeTags(data.tags);
     const thumbnail = String(data.thumbnail || DEFAULT_THUMBNAIL).trim();
-    const draft = Boolean(data.draft);
+    const draft = Boolean(data.draft || data.private);
     const source = `obsidian/${relativeSourcePath}`;
 
     const frontmatter = buildFrontmatter({

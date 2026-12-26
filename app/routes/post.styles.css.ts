@@ -167,7 +167,9 @@ globalStyle(`${content} li::marker`, {
 
 globalStyle(`${content} blockquote`, {
   paddingLeft: "1.25rem",
-  borderLeft: `2px solid ${vars.colors.text}`,
+  borderLeft: `2px solid ${vars.colors.quoteLine}`,
+  // 본문보다 한 톤만 연하게. 긴 인용도 읽어야 하므로 본문 명암비 기준(7:1)은 지킨다
+  color: vars.colors.textQuote,
 });
 
 globalStyle(`${content} a`, {
@@ -213,6 +215,8 @@ globalStyle(`${content} :not(pre) > code`, {
 globalStyle(`${content} pre`, {
   padding: "1.25rem",
   borderRadius: "0.375rem",
+  // 언어 표시가 없는 블록은 Prism 색을 받지 못하므로 배경과 함께 글자색도 정한다
+  color: vars.colors.codeBlockText,
   backgroundColor: vars.colors.codeBlockBackground,
   fontSize: "0.875rem",
   lineHeight: 1.7,
@@ -344,6 +348,13 @@ globalStyle(`${content} .image-slider figcaption`, {
 
 export const footer = style({
   marginTop: "5rem",
+  paddingTop: "2rem",
+  borderTop: `1px solid ${vars.colors.hairline}`,
+});
+
+/* 댓글은 외부 iframe이라 안쪽을 바꿀 수 없다. 글의 일부로 보이지 않게 선과 여백으로 나눈다. */
+export const comments = style({
+  marginTop: "4rem",
   paddingTop: "2rem",
   borderTop: `1px solid ${vars.colors.hairline}`,
 });

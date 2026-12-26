@@ -1,4 +1,5 @@
 import rawPosts from "~/generated/posts.json";
+import { findAdjacentPosts } from "~/lib/adjacent-posts";
 import type { Post } from "~/lib/post-types";
 
 const normalizePath = (value: string) => {
@@ -20,23 +21,4 @@ export const findPostByPath = (path: string) => {
   return parsedPosts.find((post) => post.path === normalizedPath) ?? null;
 };
 
-export const getAdjacentPosts = (currentPostPath: string) => {
-  const currentIndex = parsedPosts.findIndex((post) => post.path === currentPostPath);
-
-  if (currentIndex === -1) {
-    return {
-      previousPost: null,
-      nextPost: null,
-    };
-  }
-
-  const previousCandidate = parsedPosts[currentIndex + 1] ?? null;
-  const nextCandidate = parsedPosts[currentIndex - 1] ?? null;
-
-  return {
-    previousPost: previousCandidate
-      ? { path: previousCandidate.path, title: previousCandidate.title }
-      : null,
-    nextPost: nextCandidate ? { path: nextCandidate.path, title: nextCandidate.title } : null,
-  };
-};
+export const getAdjacentPosts = (currentPostPath: string) => findAdjacentPosts(parsedPosts, currentPostPath);

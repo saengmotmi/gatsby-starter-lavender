@@ -18,6 +18,8 @@ import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
 import { visit } from "unist-util-visit";
 
+import { toDisplayTitle } from "../app/lib/display-title.ts";
+
 const ROOT = process.cwd();
 const BLOG_DIR = path.join(ROOT, "content", "blog");
 const GENERATED_DIR = path.join(ROOT, "app", "generated");
@@ -32,6 +34,8 @@ const OG_IMAGE_DIR = path.join(PUBLIC_DIR, "og");
 const OG_AVATAR_PATH = path.join(ROOT, "app", "images", "profile-pic.jpeg");
 const OG_FONT_DIR = path.join(ROOT, "app", "fonts", "Pretendard", "woff");
 const OG_FONT_FAMILY = "Pretendard";
+// app/styles/theme.css.ts의 밝은 테마와 같은 값. 바꾸면 site.config.json의 ogImageVersion도 올린다.
+const OG_COLORS = { background: "#fff", text: "#111", accent: "#a8431c" };
 const RUNTIME_FONT_SOURCE_DIR = path.join(ROOT, "app", "fonts", "Pretendard", "source");
 const RUNTIME_FONT_SUBSET_DIR = path.join(ROOT, "app", "fonts", "Pretendard", "woff2-subset");
 const RUNTIME_FONT_SUBSETS = [
@@ -117,57 +121,6 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function wrapText(text, maxCharsPerLine, maxLines) {
-  const normalized = String(text).replace(/\s+/g, " ").trim();
-  if (!normalized) {
-    return [];
-  }
-
-  const words = normalized.split(" ");
-  const lines = [];
-
-  let current = "";
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxCharsPerLine) {
-      current = candidate;
-      continue;
-    }
-
-    if (current) {
-      lines.push(current);
-      current = word;
-    } else {
-      // No spaces or a single token longer than max - hard break.
-      lines.push(word.slice(0, maxCharsPerLine));
-      current = word.slice(maxCharsPerLine);
-    }
-
-    if (lines.length >= maxLines) {
-      break;
-    }
-  }
-
-  if (lines.length < maxLines && current) {
-    lines.push(current);
-  }
-
-  if (lines.length > maxLines) {
-    lines.length = maxLines;
-  }
-
-  // If we had to truncate, add an ellipsis to the last line.
-  const rejoined = lines.join(" ");
-  if (rejoined.length < normalized.length) {
-    const lastIndex = lines.length - 1;
-    const last = lines[lastIndex] ?? "";
-    const trimmed = last.replace(/\s+$/, "");
-    lines[lastIndex] = trimmed.length >= 2 ? `${trimmed.slice(0, Math.max(0, trimmed.length - 1))}…` : `${trimmed}…`;
-  }
-
-  return lines;
-}
-
 function formatOgSubtitle({ date, tags }) {
   const tagList = Array.isArray(tags) ? tags.map(String).filter(Boolean) : [];
   const trimmed = tagList.slice(0, 6);
@@ -177,148 +130,55 @@ function formatOgSubtitle({ date, tags }) {
 }
 
 function buildOgElement({ siteTitle, title, subtitle, avatarDataUri }) {
-  const safeSiteTitle = String(siteTitle || "Blog").trim() || "Blog";
-  const safeTitle = String(title || "").trim();
-  const safeSubtitle = String(subtitle || "").trim();
+  const h = React.createElement;
 
-  const titleLines = wrapText(safeTitle, 24, 3);
-  const subtitleLines = safeSubtitle ? wrapText(safeSubtitle, 52, 2) : [];
-
-  const paddingX = 80;
-  const titleFontSize = 64;
-  const titleLineHeight = 76;
-  const subtitleFontSize = 28;
-  const subtitleLineHeight = 38;
-
-  // These numbers were tuned to match the legacy lavender OG layout.
-  const titleTop = 190;
-  const subtitleTop = titleTop + titleLines.length * titleLineHeight + 28;
-
-  return React.createElement(
+  return h(
     "div",
     {
       style: {
-        width: `${OG_IMAGE_WIDTH}px`,
-        height: `${OG_IMAGE_HEIGHT}px`,
-        position: "relative",
         display: "flex",
         flexDirection: "column",
-        overflow: "hidden",
-        backgroundImage: "linear-gradient(135deg, #F5F3FF 0%, #FFFFFF 55%, #EEF2FF 100%)",
+        justifyContent: "space-between",
+        width: "100%",
+        height: "100%",
+        padding: "56px 80px 72px",
+        borderTop: `14px solid ${OG_COLORS.accent}`,
+        backgroundColor: OG_COLORS.background,
+        color: OG_COLORS.text,
         fontFamily: OG_FONT_FAMILY,
       },
     },
-    React.createElement("div", {
-      style: {
-        position: "absolute",
-        left: "20px",
-        top: "-100px",
-        width: "440px",
-        height: "440px",
-        borderRadius: "220px",
-        backgroundImage:
-          "radial-gradient(circle at 20% 15%, rgba(167, 139, 250, 0.22) 0%, rgba(167, 139, 250, 0) 80%)",
-      },
-    }),
-    React.createElement("div", {
-      style: {
-        position: "absolute",
-        left: "780px",
-        top: "280px",
-        width: "560px",
-        height: "560px",
-        borderRadius: "280px",
-        backgroundColor: "rgba(167, 139, 250, 0.10)",
-      },
-    }),
-    React.createElement("div", {
-      style: {
-        position: "absolute",
-        left: `${paddingX - 22}px`,
-        top: "64px",
-        width: "44px",
-        height: "44px",
-        borderRadius: "22px",
-        backgroundColor: "rgba(167, 139, 250, 0.85)",
-      },
-    }),
-    React.createElement(
+    h(
       "div",
-      {
-        style: {
-          position: "absolute",
-          left: `${paddingX + 34}px`,
-          top: "60px",
-          fontSize: "32px",
-          lineHeight: "32px",
-          fontWeight: 800,
-          color: "#0F172A",
-        },
-      },
-      safeSiteTitle
+      { style: { display: "flex", alignItems: "center", justifyContent: "space-between", height: "88px" } },
+      // 홈 이미지는 제목이 곧 블로그 이름이라 되풀이하지 않는다
+      h("div", { style: { fontSize: "32px", fontWeight: 600 } }, siteTitle === title ? "" : siteTitle),
+      avatarDataUri
+        ? h("img", { src: avatarDataUri, width: 88, height: 88, style: { borderRadius: "44px", objectFit: "cover" } })
+        : null
     ),
-    avatarDataUri
-      ? React.createElement(
-          "div",
-          {
-            style: {
-              position: "absolute",
-              left: "1056px",
-              top: "48px",
-              width: "96px",
-              height: "96px",
-              borderRadius: "48px",
-              backgroundColor: "rgba(17, 24, 39, 0.08)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            },
+    h(
+      "div",
+      { style: { display: "flex", flexDirection: "column" } },
+      // Satori의 keep-all은 "Overlay를", "일하다가"를 중간에서 끊는다. 단어마다 상자를 나눠 띄어쓰기에서만 줄을 바꾼다.
+      h(
+        "div",
+        {
+          style: {
+            display: "flex",
+            flexWrap: "wrap",
+            columnGap: "18px",
+            maxHeight: "374px",
+            overflow: "hidden",
+            fontSize: "72px",
+            fontWeight: 800,
+            letterSpacing: "-0.02em",
+            lineHeight: 1.3,
           },
-	          React.createElement(
-	            "div",
-	            { style: { display: "flex", width: "88px", height: "88px", borderRadius: "44px", overflow: "hidden" } },
-	            React.createElement("img", {
-	              src: avatarDataUri,
-	              width: 88,
-	              height: 88,
-              style: { objectFit: "cover" },
-            })
-          )
-        )
-      : null,
-    React.createElement(
-      "div",
-      {
-        style: {
-          position: "absolute",
-          left: `${paddingX}px`,
-          top: `${titleTop}px`,
-          display: "flex",
-          flexDirection: "column",
-          color: "#111827",
-          fontSize: `${titleFontSize}px`,
-          lineHeight: `${titleLineHeight}px`,
-          fontWeight: 800,
         },
-      },
-      ...titleLines.map((line) => React.createElement("div", { key: line }, line))
-    ),
-    React.createElement(
-      "div",
-      {
-        style: {
-          position: "absolute",
-          left: `${paddingX}px`,
-          top: `${subtitleTop}px`,
-          display: "flex",
-          flexDirection: "column",
-          color: "#475569",
-          fontSize: `${subtitleFontSize}px`,
-          lineHeight: `${subtitleLineHeight}px`,
-          fontWeight: 600,
-        },
-      },
-      ...subtitleLines.map((line) => React.createElement("div", { key: line }, line))
+        ...title.split(/\s+/).map((word, index) => h("div", { key: index }, word))
+      ),
+      h("div", { style: { marginTop: "28px", color: OG_COLORS.accent, fontSize: "30px", fontWeight: 600 } }, subtitle)
     )
   );
 }
@@ -407,7 +267,7 @@ async function generateOgImages({ siteConfig, posts }) {
 
     const element = buildOgElement({
       siteTitle: siteConfig.title,
-      title: post.title,
+      title: toDisplayTitle(post.title),
       subtitle: formatOgSubtitle(post),
       avatarDataUri,
     });
@@ -751,7 +611,7 @@ function buildRssXml(siteConfig, posts, channelOverrides = {}) {
       const link = `${siteConfig.siteUrl}${post.path}`;
       return [
         "<item>",
-        `<title>${escapeXml(post.title)}</title>`,
+        `<title>${escapeXml(toDisplayTitle(post.title))}</title>`,
         `<link>${escapeXml(link)}</link>`,
         `<guid>${escapeXml(link)}</guid>`,
         `<pubDate>${new Date(post.date).toUTCString()}</pubDate>`,
@@ -891,7 +751,8 @@ async function main() {
       tags: normalizeTags(data.tags),
       ogImage: `/og/${normalizedPath}.png`,
       thumbnail: String(data.thumbnail || "/thumbnails/hello-world.jpg"),
-      draft: Boolean(data.draft),
+      // private은 다 쓴 비공개 글, draft는 쓰는 중인 글이다. 사이트에서는 똑같이 빠진다.
+      draft: Boolean(data.draft || data.private),
       html,
       tableOfContents,
     });
