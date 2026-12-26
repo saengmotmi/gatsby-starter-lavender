@@ -27,6 +27,10 @@ for (const [viewport, { count, values, pages }] of Object.entries(report)) {
   for (const metric of METRICS) {
     if (metric.viewports && !metric.viewports.includes(viewport)) continue;
     const value = values[metric.id];
+    if (!metric.target) {
+      console.log(`  참고  ${metric.label}: ${value?.toFixed(2) ?? "측정 불가"}${metric.unit}`);
+      continue;
+    }
     const ok = passes(metric, value);
     const { min, max } = metric.target;
     const goal = min === undefined ? `${max} 이하` : `${min} 이상`;
