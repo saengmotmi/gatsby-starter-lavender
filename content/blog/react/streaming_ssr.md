@@ -32,9 +32,7 @@ https://sjh836.tistory.com/149 (내용이 아주 좋습니다)
 
 기본적으로 이벤트 루프는 6개의 `Phase(Macrotask Queue)`와 2개의 `Microtask Queue`를 가지고 있다는 점도 참고로 짚어두고 가면 좋을 것 같습니다. 동기 코드 처리를 담당하는 `콜 스택`과 비동기 코드 처리를 담당하는 `이벤트 루프`가 서로 상호 작용하면서 싱글 스레드 만으로도 여러가지 비동기적인 처리를 가능케 합니다.
 
-<video controls autoplay width="100%" src="https://file.notion.so/f/f/7a813495-7f43-4f9b-8425-adb83564ac6f/e0e7a9d0-3625-4a99-8d8c-ea64f3ff994a/assets_YJIGb4i01jvw0SRdL5Bt_26702aaabc7845f78315b112015c067d_compressed.mp4?id=e64d02b6-f02a-4c3f-8a9d-1697dbea802d&table=block&spaceId=7a813495-7f43-4f9b-8425-adb83564ac6f&expirationTimestamp=1706436000000&signature=tYIzDSsdPku1_rm7T0rzyjtoHjsleKircxv6xF6Vhw8&downloadName=assets_YJIGb4i01jvw0SRdL5Bt_26702aaabc7845f78315b112015c067d_compressed.mp4"></video>
-
-https://www.builder.io/blog/visualizing-nodejs-close-queue
+(움직이는 그림은 [원문](https://www.builder.io/blog/visualizing-nodejs-close-queue)에서 볼 수 있습니다)
 
 ## 2. renderToString API의 제한된 동시성(Limited Concurrency)
 

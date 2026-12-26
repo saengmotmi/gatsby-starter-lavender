@@ -128,7 +128,7 @@ Modal 창이나 다크모드의 on/off 여부는 클라이언트에서 온전히
 
 이는 HTTP Header의 stale-while-revalidate 로직의 컨셉을 차용한 것이라고 한다. 아래 도식을 보면 어느 정도 컨셉이 와닿을 것이라고 생각된다.
 
-![stale-while-revalidate](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/03e88ef2-b33e-4c72-b09b-04e3283a65a0/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220124%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220124T191234Z&X-Amz-Expires=86400&X-Amz-Signature=2397787e71f900f7d0608b0324fdb5aaa15b23779d0174502376b82540af33ed&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22&x-id=GetObject)
+![stale-while-revalidate가 요청에 답하는 방식](./stale-while-revalidate.svg)
 
 각설하고 `react-query` 를 사용하여 데이터를 fetching 하는 공식 문서의 예제 코드를 살펴보자. 정말 너무 간단해서 크게 부가설명 할 것도 없다. Apollo Client for React를 써봤다면 더더욱 익숙한 API 일 것이다.
 

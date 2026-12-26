@@ -397,6 +397,12 @@ function appendStyleDeclaration(value, declaration) {
   return style ? `${style.replace(/;?$/, ";")} ${declaration}` : declaration;
 }
 
+/** 둥근 모서리나 그림자만 투명한 스크린샷은 빼고, 배경이 뚫린 그림만 고른다. */
+async function isMostlyTransparent(filePath) {
+  const { channels, isOpaque } = await sharp(filePath, { animated: false }).stats();
+  return !isOpaque && channels.at(-1).mean < 230;
+}
+
 async function getImagePlaceholder(filePath) {
   const extension = path.extname(filePath).toLowerCase();
   if (!IMAGE_PLACEHOLDER_EXTENSIONS.has(extension)) {
@@ -425,6 +431,7 @@ async function getImagePlaceholder(filePath) {
         width: metadata.width,
         height: metadata.height,
         dataUri: `data:image/webp;base64,${placeholder.toString("base64")}`,
+        transparent: await isMostlyTransparent(filePath),
       };
     } catch {
       return null;
@@ -435,7 +442,7 @@ async function getImagePlaceholder(filePath) {
   return placeholderPromise;
 }
 
-function withBlurImageWrapper(imageNode, { width, height, dataUri }) {
+function withBlurImageWrapper(imageNode, { width, height, dataUri, transparent }) {
   imageNode.properties = {
     ...imageNode.properties,
     className: [...getClassNameList(imageNode.properties.className), "blur-image"],
@@ -445,12 +452,15 @@ function withBlurImageWrapper(imageNode, { width, height, dataUri }) {
     width,
   };
 
+  // 투명한 그림 뒤로 흐린 임시 그림이 비치거나, 다크 모드에서 어두운 글자가 묻히지 않게 흰 바탕을 깐다
+  const backdrop = transparent ? "--blur-placeholder: none; background-color: #fff;" : `--blur-placeholder: url("${dataUri}");`;
+
   return {
     type: "element",
     tagName: "span",
     properties: {
       className: ["blur-image-wrapper"],
-      style: `--blur-placeholder: url("${dataUri}"); aspect-ratio: ${width} / ${height}; max-width: ${width}px;`,
+      style: `${backdrop} aspect-ratio: ${width} / ${height}; max-width: ${width}px;`,
     },
     children: [imageNode],
   };

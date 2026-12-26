@@ -239,4 +239,11 @@ thenable.then((value) => {
 
 일단 loadable-components의 공식 문서에 따르면 loadable-components와 React.lazy에는 다음과 같은 차이가 존재하며 상황에 맞게 사용하면 되겠습니다.
 
-<img src="https://file.notion.so/f/s/b8e0b24b-5ac0-4c8d-9530-c240971efe42/Untitled.png?id=7058c4a6-961d-4fdb-8ecb-d105e6fc48cf&table=block&spaceId=7a813495-7f43-4f9b-8425-adb83564ac6f&expirationTimestamp=1683209292759&signature=UKQVOQLYB9EGhiCgWfdb-w9gnOKVjm44AD3qnqGck7w&downloadName=Untitled.png" alt="image" style="zoom:50%;" />
+| | React.lazy | loadable |
+| --- | --- | --- |
+| Suspense | O | O |
+| SSR | X | O |
+| 라이브러리 분할 | X | O |
+| 완전 동적 import | X | O |
+
+(출처: [loadable-components 공식 문서](https://loadable-components.com/docs/loadable-vs-react-lazy/))
