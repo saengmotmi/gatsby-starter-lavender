@@ -5,9 +5,12 @@ import { vars } from "~/styles/theme.css";
 const wide = "screen and (min-width: 48em)";
 
 export const group = style({
-  borderTop: `1px solid ${vars.colors.text}`,
   selectors: {
-    "& + &": { marginTop: "1.25rem" },
+    // 첫 해 위에는 탭의 밑줄이 있으므로 선을 겹쳐 긋지 않는다
+    "& + &": {
+      marginTop: "1.25rem",
+      borderTop: `1px solid ${vars.colors.text}`,
+    },
   },
   "@media": {
     [wide]: {

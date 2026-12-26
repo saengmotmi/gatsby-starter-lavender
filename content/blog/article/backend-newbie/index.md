@@ -8,7 +8,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 ![alt text](image.png)
 
-<p align="center" style="color: #666; font-size: 12px; margin-top: 10px;">오늘 블로그 요약</p>
+<p align="center" style="opacity: 0.7; font-size: 12px; margin-top: 10px;">오늘 블로그 요약</p>
 
 ## 1. 개발자의 포트폴리오 다각화란
 
@@ -90,7 +90,7 @@ DB에 요청이 들어왔을 때부터 스토리지 엔진까지 어떻게 돌�
 
 ![alt text](image-2.png)
 
-<p align="center" style="color: #666; font-size: 12px; margin-top: 10px;">유레카!</p>
+<p align="center" style="opacity: 0.7; font-size: 12px; margin-top: 10px;">유레카!</p>
 
 옛날에는 이 분류가 너무 추상적이게만 느껴졌었다. 귀에 걸면 귀걸이, 코에 걸면 코걸이 같은 느낌이라고 해야 하나... 뭐가 컨트롤러로 가야하고 서비스로 가야 하는지 알 수 없으니 코드를 작성할 때 어려움이 있었던 것 같다. 하지만 그간 프론트엔드 개발을 하며 비즈니스 로직을 처리하는 방식이 아쉬워서 `OOP`나 `DDD`에 대해 시나브로 공부해왔던 것들이 이러한 레이어 분리를 이해하는 데 많은 도움을 주었다.
 

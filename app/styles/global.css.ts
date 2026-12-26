@@ -4,7 +4,7 @@ import { vars } from "~/styles/theme.css";
 
 export const globalStyleMarker = style({});
 
-export const monospace = '"Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+export const monospace = '"Fira Code", "Pretendard", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
 
 globalStyle(":root", {
   fontFamily:
