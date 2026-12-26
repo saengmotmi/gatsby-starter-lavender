@@ -57,8 +57,12 @@ export function probePage() {
         if (!rect.width) continue;
         const center = (rect.top + rect.bottom) / 2;
         const line = lines.find((candidate) => Math.abs(candidate.center - center) < rect.height * 0.45);
-        if (line) line.count++;
-        else lines.push({ center, count: 1 });
+        // 줄 끝의 띄어쓰기는 눈에 보이지 않으므로 오른쪽 끝을 잴 때 뺀다
+        const right = /\s/.test(node.data[i]) ? -Infinity : rect.right;
+        if (line) {
+          line.count++;
+          line.right = Math.max(line.right, right);
+        } else lines.push({ center, count: 1, right });
       }
     }
     return lines.sort((a, b) => a.center - b.center);
@@ -89,11 +93,16 @@ export function probePage() {
   const singleSpacing = single.getBoundingClientRect().height;
   single.remove();
 
-  const pitches = [], fullLines = [], advances = [];
+  const pitches = [], fullLines = [], advances = [], lineEndGaps = [];
   const measured = new Map(sample.map((p) => [p, linesOf(p)]));
   for (const [p, lines] of measured) {
     for (let i = 1; i < lines.length; i++) pitches.push(lines[i].center - lines[i - 1].center);
     fullLines.push(...lines.slice(0, -1).map((line) => line.count));
+    // <br>로 일부러 바꾼 줄은 줄바꿈 방식과 무관하다
+    if (!p.querySelector("br, img")) {
+      const edge = p.getBoundingClientRect().right - parseFloat(getComputedStyle(p).paddingRight);
+      lineEndGaps.push(...lines.slice(0, -1).map((line) => (edge - line.right) / fontSize));
+    }
     const next = p.nextElementSibling;
     if (next && measured.has(next) && lines.length && measured.get(next).length) {
       advances.push(measured.get(next)[0].center - lines.at(-1).center);
@@ -165,6 +174,7 @@ export function probePage() {
     lineHeight: median(pitches) / fontSize,
     paragraphAdvance: advances.length ? median(advances) / singleSpacing : null,
     charsPerLine: fullLines.reduce((a, b) => a + b, 0) / fullLines.length,
+    lineEndGap: lineEndGaps.length ? lineEndGaps.reduce((a, b) => a + b, 0) / lineEndGaps.length : null,
     tightTextShare: (tightLength / textLength) * 100,
     tight,
     textLength,
