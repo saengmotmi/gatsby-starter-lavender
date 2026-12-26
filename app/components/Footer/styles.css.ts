@@ -4,9 +4,8 @@ import { vars } from "~/styles/theme.css";
 
 export const container = style({
   marginTop: "auto",
-  paddingTop: "2rem",
-  paddingBottom: "1.5rem",
-  color: vars.colors.text100,
+  paddingTop: "4rem",
+  paddingBottom: "2rem",
+  color: vars.colors.textMuted,
   fontSize: "0.875rem",
-  textAlign: "center",
 });

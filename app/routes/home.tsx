@@ -133,6 +133,7 @@ export default function Home() {
 
           return (
             <button
+              aria-pressed={isSelected}
               className={isSelected ? styles.filterButtonSelected : styles.filterButton}
               key={listType.value}
               onClick={() => changeListType(listType.value)}

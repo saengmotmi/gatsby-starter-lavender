@@ -1,78 +1,241 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 
+import { monospace } from "~/styles/global.css";
 import { vars } from "~/styles/theme.css";
+
+const wide = "screen and (min-width: 48em)";
+const withRail = "screen and (min-width: 75em)";
 
 export const article = style({
   position: "relative",
 });
 
-globalStyle(`${article} .heading-anchor`, {
-  borderBottom: 0,
-});
-
-globalStyle(`${article} .heading-anchor svg`, {
-  fill: vars.colors.text500,
-});
-
-export const tableOfContents = style({
-  marginBottom: "1.5rem",
-});
-
-globalStyle(`${tableOfContents} > ul`, {
-  marginLeft: 0,
-});
-
-globalStyle(`${tableOfContents} ul`, {
-  listStyle: "none",
-});
-
-globalStyle(`${tableOfContents} li`, {
-  paddingTop: "0.125rem",
-  paddingBottom: "0.125rem",
-  color: vars.colors.text200,
-  fontSize: "0.875rem",
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
-});
-
-globalStyle(`${tableOfContents} li a`, {
-  textDecoration: "underline",
-});
-
-globalStyle(`${tableOfContents} .toc-depth-3`, {
-  paddingLeft: "1rem",
-});
-
-globalStyle(`${tableOfContents} .toc-depth-4`, {
-  paddingLeft: "2rem",
-});
-
-globalStyle(`${tableOfContents} .toc-depth-5`, {
-  paddingLeft: "3rem",
-});
-
 export const header = style({
-  marginBottom: "2rem",
+  marginTop: "2rem",
+  marginBottom: "2.5rem",
+  "@media": {
+    [wide]: { marginTop: "3rem", marginBottom: "3rem" },
+  },
 });
 
 export const title = style({
-  fontSize: "2.25rem",
+  fontSize: "1.75rem",
+  lineHeight: 1.35,
+  letterSpacing: "-0.025em",
+  "@media": {
+    [wide]: { fontSize: "2.125rem" },
+  },
 });
 
 export const articleMetadata = style({
   display: "flex",
-  alignItems: "center",
-  marginTop: "0.5rem",
-  color: vars.colors.text200,
-  fontWeight: 700,
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  flexWrap: "wrap",
+  columnGap: "0.75rem",
+  marginTop: "0.875rem",
+  color: vars.colors.textMuted,
+  fontSize: "0.9375rem",
+  fontVariantNumeric: "tabular-nums",
+});
+
+/* 목차: 넓은 화면에서는 본문 옆에 고정하고, 좁은 화면에서는 접어 둔다. */
+export const tocInline = style({
+  marginBottom: "2.5rem",
+  borderTop: `1px solid ${vars.colors.hairline}`,
+  borderBottom: `1px solid ${vars.colors.hairline}`,
+  fontSize: "0.9375rem",
+  "@media": {
+    [withRail]: { display: "none" },
+  },
+});
+
+globalStyle(`${tocInline} > summary`, {
+  padding: "0.75rem 0",
+  color: vars.colors.textMuted,
+  cursor: "pointer",
+});
+
+globalStyle(`${tocInline} > div`, {
+  paddingBottom: "0.75rem",
+});
+
+export const tocRail = style({
+  display: "none",
+  "@media": {
+    [withRail]: {
+      display: "block",
+      position: "absolute",
+      top: 0,
+      bottom: 0,
+      left: `calc(100% + ${vars.sizes.mediaBleed} + 2rem)`,
+      width: "min(14rem, calc(50vw - 25.5rem))",
+      fontSize: "0.8125rem",
+    },
+  },
+});
+
+export const tocRailInner = style({
+  position: "sticky",
+  top: "4rem",
+  maxHeight: "calc(100vh - 8rem)",
+  overflowY: "auto",
+  scrollbarWidth: "none",
+});
+
+globalStyle(`${tocInline} ul, ${tocRail} ul`, {
+  listStyle: "none",
+});
+
+globalStyle(`${tocInline} li a, ${tocRail} li a`, {
+  display: "block",
+  padding: "0.3125rem 0",
+  color: vars.colors.textMuted,
+  lineHeight: 1.5,
+  wordBreak: "keep-all",
+});
+
+globalStyle(`${tocInline} li a:hover, ${tocRail} li a:hover`, {
+  color: vars.colors.accent,
+});
+
+globalStyle(`${tocInline} .toc-depth-3, ${tocRail} .toc-depth-3`, {
+  paddingLeft: "0.875rem",
+});
+
+globalStyle(`${tocInline} .toc-depth-4, ${tocRail} .toc-depth-4`, {
+  paddingLeft: "1.75rem",
 });
 
 export const content = style({
+  fontSize: "1.0625rem",
+  lineHeight: 1.8,
   wordBreak: "keep-all",
+});
+
+/* 세로 리듬: 블록 사이는 1.5em, 소제목은 앞 문단보다 뒤 문단에 붙인다. */
+globalStyle(`${content} > * + *`, {
+  marginTop: "1.5em",
+});
+
+globalStyle(`${content} p`, {
+  textWrap: "pretty",
+});
+
+globalStyle(`${content} blockquote > * + *, ${content} li > * + p`, {
+  marginTop: "1em",
+});
+
+globalStyle(`${content} h1`, { fontSize: "1.625rem" });
+globalStyle(`${content} h2`, { fontSize: "1.5rem" });
+globalStyle(`${content} h3`, { fontSize: "1.25rem" });
+globalStyle(`${content} h4, ${content} h5, ${content} h6`, { fontSize: "1.0625rem" });
+
+globalStyle(`${content} > * + h1, ${content} > * + h2`, {
+  marginTop: "3.5rem",
+});
+
+globalStyle(`${content} > * + h3`, {
+  marginTop: "2.75rem",
+});
+
+globalStyle(`${content} > * + h4, ${content} > * + h5, ${content} > * + h6`, {
+  marginTop: "2.25rem",
+});
+
+globalStyle(`${content} > h1 + *, ${content} > h2 + *`, {
+  marginTop: "1.125rem",
+});
+
+globalStyle(`${content} > h3 + *, ${content} > h4 + *, ${content} > h5 + *, ${content} > h6 + *`, {
+  marginTop: "0.75rem",
+});
+
+globalStyle(`${content} :is(h1, h2, h3, h4, h5, h6)`, {
+  scrollMarginTop: "1.5rem",
+});
+
+globalStyle(`${content} ul, ${content} ol`, {
+  paddingLeft: "1.375rem",
+});
+
+globalStyle(`${content} li + li, ${content} li > ul, ${content} li > ol`, {
+  marginTop: "0.5em",
+});
+
+globalStyle(`${content} li::marker`, {
+  color: vars.colors.textMuted,
+});
+
+globalStyle(`${content} blockquote`, {
+  paddingLeft: "1.25rem",
+  borderLeft: `2px solid ${vars.colors.text}`,
+});
+
+globalStyle(`${content} a`, {
+  color: vars.colors.accent,
+  textDecoration: "underline",
+  textDecorationThickness: "1px",
+  textUnderlineOffset: "0.25em",
+});
+
+globalStyle(`${content} a:hover`, {
+  textDecorationThickness: "2px",
+});
+
+globalStyle(`${content} .heading-anchor`, {
+  marginLeft: "0.375rem",
+  color: vars.colors.textMuted,
+  textDecoration: "none",
+  opacity: 0,
+});
+
+globalStyle(`${content} :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor, ${content} .heading-anchor:focus-visible`, {
+  opacity: 1,
+});
+
+globalStyle(`${content} .heading-anchor .icon-link::before`, {
+  content: "#",
+  fontWeight: 400,
+});
+
+globalStyle(`${content} :not(pre) > code`, {
+  padding: "0.15em 0.35em",
+  borderRadius: "0.25rem",
+  backgroundColor: vars.colors.surface,
+  fontFamily: monospace,
+  fontSize: "0.875em",
+  fontVariantLigatures: "none",
+  overflowWrap: "anywhere",
+  // 줄이 바뀌어도 양쪽 끝의 여백과 모서리를 유지한다
+  boxDecorationBreak: "clone",
+  WebkitBoxDecorationBreak: "clone",
+});
+
+globalStyle(`${content} pre`, {
+  padding: "1.25rem",
+  borderRadius: "0.375rem",
+  backgroundColor: vars.colors.codeBlockBackground,
+  fontSize: "0.875rem",
+  lineHeight: 1.7,
+  overflowX: "auto",
+});
+
+globalStyle(`${content} pre, ${content} pre code`, {
+  fontVariantLigatures: "none",
+});
+
+globalStyle(`${content} > pre, ${content} > figure:not(.image-slider)`, {
+  "@media": {
+    [wide]: {
+      marginRight: `calc(-1 * ${vars.sizes.mediaBleed})`,
+      marginLeft: `calc(-1 * ${vars.sizes.mediaBleed})`,
+    },
+  },
 });
 
 globalStyle(`${content} .image-slider`, {
   position: "relative",
+  // 옆에 고정된 목차보다 위에 그려 겹치지 않게 한다
+  zIndex: 1,
   left: "50%",
   display: "flex",
   gap: "0.75rem",
@@ -85,6 +248,7 @@ globalStyle(`${content} .image-slider`, {
   overscrollBehaviorInline: "contain",
   scrollPaddingInline: "0.25rem",
   scrollSnapType: "x mandatory",
+  backgroundColor: vars.colors.background,
   transform: "translateX(-50%)",
   WebkitOverflowScrolling: "touch",
   "@media": {
@@ -98,7 +262,7 @@ globalStyle(`${content} .image-slider`, {
 globalStyle(`${content} .image-slider:hover`, {
   "@media": {
     "screen and (hover: hover) and (pointer: fine)": {
-      scrollbarColor: `${vars.colors.text200} transparent`,
+      scrollbarColor: `${vars.colors.textMuted} transparent`,
     },
   },
 });
@@ -133,7 +297,7 @@ globalStyle(
   {
     "@media": {
       "screen and (hover: hover) and (pointer: fine)": {
-        backgroundColor: vars.colors.text200,
+        backgroundColor: vars.colors.textMuted,
       },
     },
   }
@@ -141,7 +305,7 @@ globalStyle(
 
 globalStyle(`${content} .image-slider:focus-visible`, {
   borderRadius: "0.25rem",
-  outline: `0.125rem solid ${vars.colors.borderPrimary}`,
+  outline: `0.125rem solid ${vars.colors.accent}`,
   outlineOffset: "0.25rem",
 });
 
@@ -159,7 +323,7 @@ globalStyle(`${content} .image-slider > figure`, {
 globalStyle(`${content} .image-slider > figure > .blur-image-wrapper`, {
   width: "100%",
   height: "100%",
-  backgroundColor: vars.colors.gray100,
+  backgroundColor: vars.colors.surface,
 });
 
 globalStyle(`${content} .image-slider > figure > img`, {
@@ -167,65 +331,19 @@ globalStyle(`${content} .image-slider > figure > img`, {
   height: "100%",
   margin: 0,
   objectFit: "contain",
-  backgroundColor: vars.colors.gray100,
+  backgroundColor: vars.colors.surface,
 });
 
 globalStyle(`${content} .image-slider figcaption`, {
   marginTop: "0.5rem",
-  color: vars.colors.text200,
+  color: vars.colors.textMuted,
   fontSize: "0.875rem",
   lineHeight: 1.5,
   textAlign: "center",
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
-});
-
-globalStyle(`${content} h1`, {
-  marginTop: "2rem",
-  marginBottom: "1.25rem",
-  paddingBottom: "0.25rem",
-  borderBottom: `1px solid ${vars.colors.borderGray}`,
-});
-
-globalStyle(`${content} h1 a`, {
-  borderBottom: "none",
-});
-
-globalStyle(`${content} h2`, {
-  marginTop: "1.5rem",
-  marginBottom: "1rem",
-  paddingBottom: "0.25rem",
-  borderBottom: `1px solid ${vars.colors.borderGray}`,
-});
-
-globalStyle(`${content} h2 a`, {
-  borderBottom: "none",
-});
-
-globalStyle(`${content} a`, {
-  borderBottom: `1px solid ${vars.colors.borderPrimary}`,
-  color: vars.colors.link,
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}, border-bottom-color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
-});
-
-globalStyle(`${content} pre code`, {
-  wordBreak: "break-all",
-  overflowWrap: "break-word",
-});
-
-globalStyle(`${content} pre, ${content} code`, {
-  fontVariantLigatures: "none",
 });
 
 export const footer = style({
-  selectors: {
-    "&::before": {
-      display: "block",
-      width: "100%",
-      height: "0.2rem",
-      margin: "3rem auto",
-      backgroundColor: vars.colors.primary200,
-      transition: `background-color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
-      content: "",
-    },
-  },
+  marginTop: "5rem",
+  paddingTop: "2rem",
+  borderTop: `1px solid ${vars.colors.hairline}`,
 });

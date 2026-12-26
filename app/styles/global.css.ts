@@ -4,10 +4,14 @@ import { vars } from "~/styles/theme.css";
 
 export const globalStyleMarker = style({});
 
+export const monospace = '"Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+
 globalStyle(":root", {
   fontFamily:
-    '"Pretendard", apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    '"Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  lineHeight: 1.5,
   textRendering: "optimizeLegibility",
+  WebkitTextSizeAdjust: "100%",
 });
 
 globalStyle("*", {
@@ -22,9 +26,19 @@ globalStyle("html", {
 
 globalStyle("body", {
   minHeight: "100vh",
-  color: vars.colors.text500,
-  backgroundColor: vars.colors.backgroundColor,
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}, background-color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  color: vars.colors.text,
+  backgroundColor: vars.colors.background,
+  transition: `color ${vars.transitions.color}, background-color ${vars.transitions.color}`,
+});
+
+globalStyle("::selection", {
+  color: vars.colors.background,
+  backgroundColor: vars.colors.accent,
+});
+
+globalStyle(":focus-visible", {
+  outline: `2px solid ${vars.colors.accent}`,
+  outlineOffset: "3px",
 });
 
 globalStyle("a", {
@@ -32,18 +46,23 @@ globalStyle("a", {
   textDecoration: "none",
 });
 
-globalStyle("h1", { fontSize: "1.75rem" });
-globalStyle("h2", { fontSize: "1.5rem" });
-globalStyle("h3", { fontSize: "1.25rem" });
-globalStyle("h4", { fontSize: "1rem" });
-globalStyle("h5", { fontSize: "0.875rem" });
-globalStyle("h6", { fontSize: "0.75rem" });
+globalStyle("button", {
+  color: "inherit",
+  font: "inherit",
+});
+
+globalStyle("h1, h2, h3, h4, h5, h6", {
+  lineHeight: 1.4,
+  letterSpacing: "-0.015em",
+  textWrap: "balance",
+  wordBreak: "keep-all",
+});
 
 globalStyle("hr", {
-  marginTop: "0.25rem",
-  marginBottom: "0.25rem",
+  marginTop: "3rem",
+  marginBottom: "3rem",
   border: 0,
-  borderTop: `0.125rem solid ${vars.colors.borderGray}`,
+  borderTop: `1px solid ${vars.colors.hairline}`,
 });
 
 globalStyle("img", {
@@ -59,8 +78,7 @@ globalStyle(".blur-image-wrapper", {
   maxWidth: "100%",
   margin: "0 auto",
   overflow: "hidden",
-  backgroundColor: vars.colors.gray100,
-  transition: `background-color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  backgroundColor: vars.colors.surface,
 });
 
 globalStyle(".blur-image-wrapper::before", {
@@ -88,92 +106,19 @@ globalStyle(".blur-image-wrapper > .blur-image", {
 
 globalStyle("table", {
   width: "100%",
-  marginTop: "0.75rem",
-  marginBottom: "0.75rem",
   borderCollapse: "collapse",
-  lineHeight: "1.75rem",
 });
 
 globalStyle("tr", {
-  borderBottom: `1px solid ${vars.colors.borderGray}`,
+  borderBottom: `1px solid ${vars.colors.hairline}`,
 });
 
-globalStyle("th", {
-  paddingTop: "0.75rem",
-  paddingBottom: "0.75rem",
-});
-
-globalStyle("td", {
-  paddingTop: "0.75rem",
-  paddingBottom: "0.75rem",
-});
-
-globalStyle("p", {
-  marginTop: "0.75rem",
-  marginBottom: "0.75rem",
-  lineHeight: 1.625,
-});
-
-globalStyle('p > code[class*="language-"]', {
-  whiteSpace: "pre-wrap",
-});
-
-globalStyle("blockquote", {
-  paddingLeft: "1rem",
-  borderLeft: `0.25rem solid ${vars.colors.borderPrimary}`,
+globalStyle("th, td", {
+  padding: "0.75rem 1rem 0.75rem 0",
+  textAlign: "left",
+  verticalAlign: "top",
 });
 
 globalStyle("article", {
   overflowWrap: "break-word",
-});
-
-globalStyle("article ul, article ol", {
-  marginLeft: "2rem",
-});
-
-globalStyle("article ul ul, article ul ol, article ol ul, article ol ol", {
-  marginLeft: "1.5rem",
-});
-
-globalStyle("article li", {
-  marginTop: "0.375rem",
-  marginBottom: "0.375rem",
-});
-
-globalStyle("article li p", {
-  margin: 0,
-});
-
-globalStyle('article pre[class^="language-"]', {
-  borderRadius: "0.25rem",
-});
-
-globalStyle(':not(pre) > code', {
-  padding: "0.1em 0.3em",
-  borderRadius: "0.3em",
-  color: vars.colors.inlineCodeColor,
-  background: vars.colors.inlineCodeBackground,
-  fontSize: "0.95em",
-});
-
-globalStyle(".infinite-scroll", {
-  width: "100%",
-  height: "1px",
-});
-
-globalStyle(".heading-anchor", {
-  marginLeft: "0.25rem",
-  borderBottom: 0,
-  textDecoration: "none",
-  opacity: 0.7,
-});
-
-globalStyle(".heading-anchor:hover", {
-  opacity: 1,
-});
-
-globalStyle(".heading-anchor .icon-link::before", {
-  content: "#",
-  fontSize: "0.875rem",
-  fontWeight: 700,
 });

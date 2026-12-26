@@ -6,7 +6,7 @@ export const container = style({
   display: "grid",
   gridTemplateColumns: "repeat(1, minmax(0, 1fr))",
   gap: "1rem",
-  marginLeft: 0,
+  marginTop: "1.5rem",
   listStyle: "none",
   "@media": {
     "screen and (min-width: 40em)": {
@@ -15,41 +15,38 @@ export const container = style({
   },
 });
 
-export const item = style({
-  listStyle: "none",
-});
+export const item = style({});
 
 export const card = style({
   height: "100%",
-  borderRadius: "0.9rem",
-  border: `1px solid ${vars.colors.borderGray}`,
-  backgroundColor: vars.colors.gray100,
-  transition: `border-color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}, background-color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  border: `1px solid ${vars.colors.hairline}`,
+  borderRadius: "0.375rem",
+  ":hover": {
+    borderColor: vars.colors.text,
+  },
 });
 
 export const link = style({
   display: "flex",
   flexDirection: "column",
-  gap: "0.65rem",
+  gap: "0.5rem",
   height: "100%",
-  padding: "1rem 1.1rem",
+  padding: "1.125rem 1.25rem",
 });
 
 export const date = style({
-  color: vars.colors.text200,
-  fontSize: "0.9rem",
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  color: vars.colors.textMuted,
+  fontSize: "0.875rem",
+  fontVariantNumeric: "tabular-nums",
 });
 
 export const title = style({
-  color: vars.colors.text500,
-  fontSize: "1.2rem",
-  lineHeight: 1.35,
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  fontSize: "1.0625rem",
 });
 
 export const description = style({
-  color: vars.colors.text300,
-  lineHeight: 1.55,
-  transition: `color ${vars.transitions.transitionDuration} ${vars.transitions.transitionTiming}`,
+  color: vars.colors.textMuted,
+  fontSize: "0.9375rem",
+  lineHeight: 1.65,
+  wordBreak: "keep-all",
 });

@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useEffect, useState } from "react";
 
 import { useDarkMode } from "~/hooks/useDarkMode";
 
@@ -6,20 +6,20 @@ import * as styles from "./styles.css";
 
 const ThemeSwitch = () => {
   const [darkMode, setDarkMode] = useDarkMode();
-
-  const onThemeSwitchClick = () => {
-    setDarkMode((previousMode) => !previousMode);
-  };
+  // 미리 렌더한 HTML은 테마를 모른다. hydration은 어긋난 속성을 고치지 않으므로 마운트한 뒤에 반영한다.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   return (
-    <div className={styles.container} role="button" aria-pressed={darkMode} onClick={onThemeSwitchClick}>
-      <div className={styles.track} />
-      <div className={styles.thumbWrapper}>
-        <div className={styles.thumb} />
-        <div className={styles.shadow} />
-      </div>
-      <input className={styles.checkbox} type="checkbox" aria-label="Theme Switch" defaultChecked={darkMode} />
-    </div>
+    <button
+      aria-label="다크 모드"
+      aria-pressed={mounted && darkMode}
+      className={styles.button}
+      onClick={() => setDarkMode((previousMode) => !previousMode)}
+      type="button"
+    >
+      <span className={styles.icon} />
+    </button>
   );
 };
 
