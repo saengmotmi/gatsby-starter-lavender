@@ -16,7 +16,7 @@ import { darkTheme, lightTheme } from "~/styles/theme.css";
 import "~/styles/global.css";
 import "~/fonts/Pretendard/pretendard.css";
 import "~/fonts/FiraCode/fira-code.css";
-import "~/prism/prism-vsc-dark-plus.css";
+import "~/styles/code.css";
 import "katex/dist/katex.min.css";
 
 // 미리 렌더한 HTML은 밝은 테마다. 첫 화면을 그리기 전에 바꿔야 다크 모드에서 흰 화면이 번쩍이지 않는다.

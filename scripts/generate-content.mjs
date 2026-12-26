@@ -19,6 +19,7 @@ import remarkRehype from "remark-rehype";
 import { visit } from "unist-util-visit";
 
 import { toDisplayTitle } from "../app/lib/display-title.ts";
+import { isHtml, stripMarkdown } from "./strip-markdown.mjs";
 
 const ROOT = process.cwd();
 const BLOG_DIR = path.join(ROOT, "content", "blog");
@@ -83,17 +84,6 @@ function toPosixPath(value) {
 
 function isExternalLink(url) {
   return /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(url);
-}
-
-function stripMarkdown(markdown) {
-  return markdown
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/`[^`]*`/g, " ")
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/[>#*_~|-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 function getNodeText(node) {
@@ -466,6 +456,28 @@ function withBlurImageWrapper(imageNode, { width, height, dataUri, transparent }
   };
 }
 
+/** <Tidy First> 같은 책 제목이 HTML 태그로 읽혀 화면에서 사라지지 않게 글자로 바꾼다. */
+function keepUnknownTagsAsText() {
+  return (tree) => {
+    visit(tree, "html", (node) => {
+      if (!isHtml(node.value.trim())) {
+        node.type = "text";
+      }
+    });
+  };
+}
+
+/** `실행 컨텍스트`처럼 용어를 감싼 코드는 코드 글꼴로 쓰면 띄어쓰기가 벌어지므로 본문 글꼴로 보이게 표시한다. */
+function markKoreanTerms() {
+  return (tree) => {
+    visit(tree, "element", (node, _index, parent) => {
+      if (node.tagName === "code" && parent?.tagName !== "pre" && /[가-힣]/.test(getNodeText(node))) {
+        node.properties.className = [...getClassNameList(node.properties.className), "korean-term"];
+      }
+    });
+  };
+}
+
 function rewriteRelativeUrls(relativeDir) {
   return () => async (tree) => {
     const imageTasks = [];
@@ -730,6 +742,7 @@ async function main() {
       await remark()
         .use(remarkGfm)
         .use(remarkMath)
+        .use(keepUnknownTagsAsText)
         .use(remarkRehype, { allowDangerousHtml: true })
         .use(rehypeRaw)
         .use(rehypeSlug)
@@ -741,6 +754,7 @@ async function main() {
         })
         .use(rehypeKatex)
         .use(rehypePrism, { ignoreMissing: true })
+        .use(markKoreanTerms)
         .use(rehypeStringify)
         .process(content)
     );

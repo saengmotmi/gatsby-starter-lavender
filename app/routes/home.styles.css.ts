@@ -6,10 +6,11 @@ export const listFilter = style({
   display: "flex",
   gap: "1.25rem",
   marginTop: "3rem",
-  marginBottom: "0.75rem",
+  borderBottom: `1px solid ${vars.colors.hairline}`,
 });
 
 export const filterButton = style({
+  marginBottom: "-1px",
   padding: "0.625rem 0",
   border: 0,
   borderBottom: "2px solid transparent",

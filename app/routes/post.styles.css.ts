@@ -4,6 +4,7 @@ import { monospace } from "~/styles/global.css";
 import { vars } from "~/styles/theme.css";
 
 const wide = "screen and (min-width: 48em)";
+const narrow = "screen and (max-width: 47.99em)";
 const withRail = "screen and (min-width: 75em)";
 
 export const article = style({
@@ -120,6 +121,11 @@ globalStyle(`${content} p`, {
   textWrap: "pretty",
 });
 
+// 옛 글이 간격을 벌리려고 넣은 줄바꿈. 이제 블록 사이 여백이 그 일을 하므로 한 줄을 더 띄우지 않는다
+globalStyle(`${content} > br`, {
+  display: "none",
+});
+
 globalStyle(`${content} blockquote > * + *, ${content} li > * + p`, {
   marginTop: "1em",
 });
@@ -141,7 +147,7 @@ globalStyle(`${content} > * + h4, ${content} > * + h5, ${content} > * + h6`, {
   marginTop: "2.25rem",
 });
 
-globalStyle(`${content} > h1 + *, ${content} > h2 + *`, {
+globalStyle(`${content} > :is(h1, h2) + *, ${content} > :is(h1, h2) + br + *`, {
   marginTop: "1.125rem",
 });
 
@@ -212,19 +218,52 @@ globalStyle(`${content} :not(pre) > code`, {
   WebkitBoxDecorationBreak: "clone",
 });
 
+globalStyle(`${content} :not(pre) > code.korean-term`, {
+  fontFamily: "inherit",
+  fontSize: "0.9375em",
+});
+
 globalStyle(`${content} pre`, {
   padding: "1.25rem",
   borderRadius: "0.375rem",
   // 언어 표시가 없는 블록은 Prism 색을 받지 못하므로 배경과 함께 글자색도 정한다
   color: vars.colors.codeBlockText,
   backgroundColor: vars.colors.codeBlockBackground,
-  fontSize: "0.875rem",
+  fontSize: "0.85rem",
   lineHeight: 1.7,
   overflowX: "auto",
 });
 
 globalStyle(`${content} pre, ${content} pre code`, {
   fontVariantLigatures: "none",
+});
+
+// 좁은 화면에서는 양옆 여백까지 써서 한 줄에 더 담고, 코드의 왼쪽 끝을 본문과 맞춘다
+globalStyle(`${content} > pre`, {
+  "@media": {
+    [narrow]: {
+      marginRight: "-1.25rem",
+      marginLeft: "-1.25rem",
+      borderRadius: 0,
+    },
+  },
+});
+
+// 흰 스크린샷이 흰 배경에 묻히지 않게 가는 테두리를 두른다
+globalStyle(`${content} :is(.blur-image-wrapper, img)`, {
+  borderRadius: "0.375rem",
+});
+
+globalStyle(`${content} img`, {
+  outline: `1px solid ${vars.colors.hairline}`,
+  outlineOffset: "-1px",
+});
+
+// 상자는 본문보다 넓게 쓰되, 코드의 왼쪽 끝은 본문과 맞춘다
+globalStyle(`${content} > pre`, {
+  "@media": {
+    [wide]: { paddingLeft: vars.sizes.mediaBleed },
+  },
 });
 
 globalStyle(`${content} > pre, ${content} > figure:not(.image-slider)`, {

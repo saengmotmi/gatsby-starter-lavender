@@ -16,6 +16,7 @@ export const vars = createThemeContract({
     accent: null,
     codeBlockBackground: null,
     codeBlockText: null,
+    codeValue: null,
   },
   sizes: {
     contentWidth: null,
@@ -48,8 +49,9 @@ export const lightTheme = createTheme(vars, {
     textQuote: "#4a4a4a",
     quoteLine: "#d0d0d0",
     accent: "#a8431c",
-    codeBlockBackground: "#161616",
-    codeBlockText: "#d4d4d4",
+    codeBlockBackground: "#f7f7f7",
+    codeBlockText: "#111",
+    codeValue: "#7a5716",
   },
   ...common,
 });
@@ -65,7 +67,8 @@ export const darkTheme = createTheme(vars, {
     quoteLine: "#444",
     accent: "#f0a27e",
     codeBlockBackground: "#1c1c1c",
-    codeBlockText: "#d4d4d4",
+    codeBlockText: "#ededed",
+    codeValue: "#d8bd8c",
   },
   ...common,
 });

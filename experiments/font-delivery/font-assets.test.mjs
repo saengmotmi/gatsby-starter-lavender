@@ -17,5 +17,5 @@ test('font faces retain weight, swap and unicode ranges without external CSS imp
  const css=await readFile(new URL('fira-code.css',root),'utf8');
  for(const token of ['@font-face','font-weight: 400','font-display: swap','unicode-range:'])assert.equal(css.split(token).length-1,7);
  assert.doesNotMatch(css,/@import|https?:/);
- assert.doesNotMatch(await readFile(new URL('../../app/prism/prism-vsc-dark-plus.css',import.meta.url),'utf8'),/@import/);
+ assert.doesNotMatch(await readFile(new URL('../../app/styles/code.css.ts',import.meta.url),'utf8'),/@import/);
 });
