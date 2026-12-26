@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -53,6 +54,9 @@ const COMMON_FONT_TEXT = [
 const IMAGE_PLACEHOLDER_WIDTH = 24;
 const IMAGE_PLACEHOLDER_QUALITY = 35;
 const IMAGE_PLACEHOLDER_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"]);
+const WEBP_SOURCE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png"]);
+// 압축 방식을 바꾸면 폴더 이름의 버전을 올려 예전 결과를 쓰지 않게 한다
+const WEBP_CACHE_DIR = path.join(ROOT, ".cache", "webp-v1");
 
 let ogFontsPromise;
 const imagePlaceholderCache = new Map();
@@ -433,6 +437,46 @@ async function getImagePlaceholder(filePath) {
   return placeholderPromise;
 }
 
+/**
+ * 사진은 WebP 품질 90으로, 글자가 있는 캡처는 글자가 뭉개지지 않게 거의 무손실로 줄인다.
+ * 캡처는 거의 무손실이어도 작고 사진은 두 배 넘게 커지므로, 크기 차이로 둘을 가린다.
+ */
+async function encodeWebp(source, extension) {
+  const lossy = await sharp(source).rotate().webp({ quality: 90, smartSubsample: true }).toBuffer();
+  if (extension !== ".png") {
+    return lossy;
+  }
+
+  const nearLossless = await sharp(source).webp({ nearLossless: true, quality: 60 }).toBuffer();
+  return nearLossless.length > lossy.length * 2 ? lossy : nearLossless;
+}
+
+/** 원본 옆에 WebP를 만들고 그 주소를 돌려준다. 10% 넘게 줄지 않으면 원본을 그대로 쓴다. */
+async function publishWebp({ filePath, publicSrc }) {
+  const extension = path.extname(filePath).toLowerCase();
+  if (!WEBP_SOURCE_EXTENSIONS.has(extension)) {
+    return publicSrc;
+  }
+
+  const source = await fs.readFile(filePath);
+  const cachePath = path.join(WEBP_CACHE_DIR, `${createHash("sha256").update(source).digest("hex")}.webp`);
+  let webp = await fs.readFile(cachePath).catch(() => null);
+  if (!webp) {
+    webp = await encodeWebp(source, extension);
+    await fs.mkdir(WEBP_CACHE_DIR, { recursive: true });
+    await fs.writeFile(cachePath, webp);
+  }
+
+  if (webp.length > source.length * 0.9) {
+    return publicSrc;
+  }
+
+  const outputPath = path.join(PUBLIC_DIR, ...publicSrc.split("/").filter(Boolean));
+  await fs.mkdir(path.dirname(outputPath), { recursive: true });
+  await fs.writeFile(`${outputPath}.webp`, webp);
+  return `${publicSrc}.webp`;
+}
+
 function withBlurImageWrapper(imageNode, { width, height, dataUri, transparent }) {
   imageNode.properties = {
     ...imageNode.properties,
@@ -517,6 +561,8 @@ function rewriteRelativeUrls(relativeDir) {
               if (!placeholder || !parent || typeof index !== "number") {
                 return;
               }
+
+              node.properties.src = await publishWebp(localImage);
 
               if (parent.type === "element" && parent.tagName === "figure") {
                 parent.properties = {
