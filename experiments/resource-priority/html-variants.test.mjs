@@ -31,7 +31,8 @@ test('production transform is idempotent and leaves no-resource heads alone',()=
 test('fail loudly when the known generated head contract changes',()=>assert.throws(()=>transformHead('<head></head>','css-first',fonts)));
 test('all prerendered HTML preserves body and stylesheet order in every treatment',async()=>{
   const root=path.resolve('build/client');
-  const files=(await fs.readdir(root,{recursive:true})).filter(f=>f.endsWith('.html'));
+  // 404.html은 라우터 스크립트를 떼어 내서 modulepreload가 없다 (scripts/write-404.mjs)
+  const files=(await fs.readdir(root,{recursive:true})).filter(f=>f.endsWith('.html')&&f!=='404.html');
   assert.ok(files.length>=47);
   for(const f of files){
     const html=await fs.readFile(path.join(root,f),'utf8');

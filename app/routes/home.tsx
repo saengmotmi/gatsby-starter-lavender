@@ -4,6 +4,7 @@ import { useLoaderData, useSearchParams } from "react-router";
 import ArticleList from "~/components/ArticleList";
 import FleetingGrid from "~/components/FleetingGrid";
 import Profile from "~/components/Profile";
+import { useHydrated } from "~/hooks/useHydrated";
 import { allPostSummaries } from "~/lib/post-summaries";
 import type { PostType } from "~/lib/post-types";
 import siteConfig from "~/lib/site-config";
@@ -79,7 +80,9 @@ export function loader() {
 export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { posts } = useLoaderData<typeof loader>();
-  const selectedListType = parseListType(searchParams.get("type"));
+  // 미리 렌더한 HTML은 주소의 ?type을 모르므로 hydration이 끝난 뒤에 반영한다
+  const hydrated = useHydrated();
+  const selectedListType = parseListType(hydrated ? searchParams.get("type") : null);
 
   const filteredPosts = useMemo(
     () => posts.filter((post) => post.type === selectedListType),

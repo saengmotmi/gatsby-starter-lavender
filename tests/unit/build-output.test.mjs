@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+
+const BUILD = path.resolve("build/client");
+const read = (file) => fs.readFileSync(path.join(BUILD, file), "utf8");
+const posts = JSON.parse(fs.readFileSync("app/generated/posts.json", "utf8"));
+const published = posts.filter((post) => !post.draft);
+const typeByPath = new Map(published.map((post) => [post.path, post.type]));
+
+test("모든 글의 이전/다음 링크는 같은 종류의 공개 글을 가리킨다", () => {
+  let links = 0;
+  for (const post of published) {
+    const nav = read(`${post.path}index.html`).match(/<nav[^>]*aria-label="이전 글과 다음 글"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    for (const [, href] of nav.matchAll(/href="([^"]+)"/g)) {
+      assert.equal(typeByPath.get(decodeURIComponent(href)), post.type, `${post.path} → ${href}`);
+      links++;
+    }
+  }
+  assert.ok(links > 0);
+});
+
+test("draft와 비공개 글은 빌드 결과물에 남지 않는다", () => {
+  const files = fs.readdirSync(BUILD, { recursive: true }).filter((file) => /\.(html|js|xml|data)$/.test(file));
+  for (const post of posts.filter((candidate) => candidate.draft)) {
+    assert.ok(!fs.existsSync(path.join(BUILD, post.path)), post.path);
+    assert.deepEqual(files.filter((file) => read(file).includes(post.id)), [], post.id);
+  }
+});
+
+test("공유 제목과 RSS 제목에 날짜가 붙지 않는다", () => {
+  for (const post of published) {
+    assert.doesNotMatch(read(`${post.path}index.html`), /property="og:title" content="\d{4}-\d{2}-\d{2}\s/, post.path);
+  }
+  assert.doesNotMatch(read("rss.xml"), /<title>\d{4}-\d{2}-\d{2}\s/);
+});
+
+test("404.html은 라우터 스크립트 없이 홈으로 가는 링크를 준다", () => {
+  const html = read("404.html");
+  assert.match(html, /페이지를 찾을 수 없습니다/);
+  assert.match(html, /href="\/"/);
+  assert.doesNotMatch(html, /type="module"|modulepreload|__reactRouter/);
+});
