@@ -71,6 +71,6 @@ thumbnail: /thumbnails/hello-world.jpg
 쓰려고 키보드를 잡았을 때는 머리를 한대 맞은 듯 커다란 깨달음이었는데 다 쓰고 나니 별 얘기도 아니라 솔직히 좀 머쓱하다... 하지만 혹시라도 프론트엔드 공부를 어떻게 해야할지 막막함을 느끼고 있는 분들께 조금이라도 도움이 되었으면 좋겠다.
 
 <p align="center"> 
-  <img src="https://image.fmkorea.com/files/attach/new2/20210720/486616/2769969609/3768534704/0eebadaadb24ffc3918ccb4b6c8da3e8.jpeg" alt="text" width="number" />
+  <img src="./conference-speaker-meme.jpeg" alt="‘개발자 컨퍼런스에 연사로 나온다고 찍은 사진’이라고 적힌 인물 사진" />
   아 시니어 되고 싶다~
 </p>

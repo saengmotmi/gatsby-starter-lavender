@@ -60,7 +60,7 @@ CSR의 경우에는 화면을 그리는데 필요한 json 데이터겠고요. �
 
 이걸 개선하려면 Tanstack Router를 사용하거나 React Router의 loader를 함께 사용해야겠습니다.
 
-[![너무 좋은 발표이니 아직 안보셨다면 꼭 한번 봐주세요](https://img.youtube.com/vi/95B8mnhzoCM/maxresdefault.jpg)](https://www.youtube.com/watch?v=95B8mnhzoCM)
+[![너무 좋은 발표이니 아직 안보셨다면 꼭 한번 봐주세요](youtube-95B8mnhzoCM.jpg)](https://www.youtube.com/watch?v=95B8mnhzoCM)
 
 <p align="center">너무 좋은 발표이니 아직 안보셨다면 꼭 한번 봐주세요</p>
 

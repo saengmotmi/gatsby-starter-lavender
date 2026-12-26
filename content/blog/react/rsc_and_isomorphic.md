@@ -149,7 +149,7 @@ export default App;
 
 페이스북에서는 `BigPipe`라는 기술을 사용해 웹 페이지 로딩을 최적화 해왔습니다. [BigPipe](https://engineering.fb.com/2010/06/04/web/bigpipe-pipelining-web-pages-for-high-performance/)는 웹 페이지를 여러 `페이지릿(pagelet)`으로 나누고, 각 페이지릿이 독립적으로 로드되고 렌더링될 수 있게 함으로써 전체 페이지 로딩 시간을 줄일 수 있었습니다.
 
-![https://engineering.fb.com/2010/06/04/web/bigpipe-pipelining-web-pages-for-high-performance/](https://engineering.fb.com/wp-content/uploads/2010/06/Fmf_DABbchelnvIBADCNcQduPQkAAAE.jpg)
+![페이지릿 단위로 테두리를 친 2010년 페이스북 화면](./images/bigpipe-pagelets.jpg)
 
 페이지릿이란 웹 페이지의 한 부분으로, 일반적으로 하나 이상의 컴포넌트로 구성되며 독립적으로 렌더링될 수 있습니다. BigPipe는 각 페이지릿이 비동기적으로 렌더링될 수 있게 하여, 서버에서 클라이언트로 페이지의 일부분을 빠르게 스트리밍할 수 있게 합니다. 음… 이거 어디서 들어본 이야기 아닌가요? ㅎㅎ
 
@@ -175,7 +175,7 @@ export default App;
 
 앞에서 이야기 나누었다시피 여전히 동형 컴포넌트는 존재하고, 다만 여기에 `서버 전용(Server-Specific)` 컴포넌트가 추가되었습니다. Dan Abramov는 RSC는 기존 React의 어떤 부분을 죽이는 것이 아니라 오히려 완전하게 만든다고 주장합니다. 아래 그림은 RSC가 기존 React의 멘탈 모델을 변경한 것이 아니라 확장된 것임을 강조하는 개념도 입니다. (https://github.com/reactwg/server-components/discussions/4)
 
-![rsc](https://user-images.githubusercontent.com/810438/242759983-7b94cb4e-a46e-41a8-b73f-954a39550599.png)
+![기존 React 트리 앞에 서버 트리가 새로 생겨 props를 넘겨주는 개념도](./images/rsc-mental-model.png)
 
 이 RSC 라는 개념이 어떤 역사적 흐름 속에서 발전해왔는지에 대한 [Dan의 트윗 스레드](https://twitter.com/dan_abramov/status/1648830869304426500)를 기반으로 이야기를 이어나가 보겠습니다.
 
