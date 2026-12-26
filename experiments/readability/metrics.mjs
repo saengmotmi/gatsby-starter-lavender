@@ -25,6 +25,13 @@ export const METRICS = [
     viewports: ["desktop"],
   },
   {
+    id: "lineEndGap",
+    label: "줄 끝에 남는 빈칸",
+    unit: "자",
+    basis: "요구사항",
+    target: { max: 1 },
+  },
+  {
     id: "tightTextShare",
     label: "행간 1.5배 미만으로 조판된 본문 비율",
     unit: "%",
