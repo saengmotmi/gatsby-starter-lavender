@@ -94,6 +94,10 @@ yarn sync:obsidian -- --prune
   - `public/sitemap.xml`
   - `public/robots.txt`
 
+## 본문 이미지
+
+- 이미지는 글과 같은 폴더(또는 `images/`)에 두고 상대 경로로 넣습니다. 외부 사이트 주소를 쓰면 테스트가 실패합니다.
+
 ## 본문 이미지 슬라이더
 
 이미지 파일을 글의 Markdown 파일과 같은 폴더에 두고, 본문에 아래처럼 작성합니다. 로컬 이미지는 일반 본문 이미지와 동일하게 빌드 시 복사되고 blur placeholder가 적용됩니다.

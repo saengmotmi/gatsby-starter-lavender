@@ -11,12 +11,9 @@ const images = markdownFiles.flatMap((file) => {
   return [...markdown.matchAll(imagePattern)].map((match) => ({ file, src: match[1] ?? match[2] }));
 });
 
-// 서명이 만료되는 노션 주소와 예전 Gatsby 빌드가 만든 주소는 지금 보여도 곧 깨진다
-const expiring = /file\.notion\.so|secure\.notion-static\.com|prod-files-secure|[?&]X-Amz-Expires=|\/static\/[0-9a-f]{32}\//;
-
-test("글에 곧 만료되는 이미지나 동영상 주소가 없다", () => {
+test("글의 이미지와 동영상은 외부 사이트에 기대지 않고 저장소 안에 있다", () => {
   assert.ok(images.length > 0);
-  assert.deepEqual(images.filter(({ src }) => expiring.test(src)), []);
+  assert.deepEqual(images.filter(({ src }) => /^(https?:)?\/\//.test(src)), []);
 });
 
 test("글이 가리키는 저장소 안의 이미지와 동영상이 모두 있다", () => {
