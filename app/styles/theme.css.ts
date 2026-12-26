@@ -25,7 +25,7 @@ export const vars = createThemeContract({
 
 const common = {
   sizes: {
-    // 본문 17px 기준 한 줄 50자 안팎
+    // 본문 17px 기준 한 줄 약 50자
     contentWidth: "37.5rem",
     // 코드와 이미지는 본문 폭보다 양옆으로 이만큼 넓게 쓴다
     mediaBleed: "3.25rem",
