@@ -468,6 +468,22 @@ function keepUnknownTagsAsText() {
   };
 }
 
+/** 글 제목이 이미 h1이므로, 본문이 #으로 시작하는 글은 제목을 모두 한 단계씩 내린다. */
+function keepSingleH1() {
+  return (tree) => {
+    const headings = [];
+    visit(tree, "heading", (node) => {
+      headings.push(node);
+    });
+
+    if (headings.some((node) => node.depth === 1)) {
+      for (const node of headings) {
+        node.depth = Math.min(node.depth + 1, 6);
+      }
+    }
+  };
+}
+
 /** `실행 컨텍스트`처럼 용어를 감싼 코드는 코드 글꼴로 쓰면 띄어쓰기가 벌어지므로 본문 글꼴로 보이게 표시한다. */
 function markKoreanTerms() {
   return (tree) => {
@@ -631,12 +647,12 @@ function buildRssXml(siteConfig, posts, channelOverrides = {}) {
 
   const items = posts
     .map((post) => {
-      const link = `${siteConfig.siteUrl}${post.path}`;
       return [
         "<item>",
         `<title>${escapeXml(toDisplayTitle(post.title))}</title>`,
-        `<link>${escapeXml(link)}</link>`,
-        `<guid>${escapeXml(link)}</guid>`,
+        `<link>${escapeXml(toAbsoluteSiteUrl(siteConfig.siteUrl, post.path))}</link>`,
+        // guid가 바뀌면 구독기가 옛 글을 새 글로 다시 알리므로 예전 표기를 유지한다
+        `<guid>${escapeXml(`${siteConfig.siteUrl}${post.path}`)}</guid>`,
         `<pubDate>${new Date(post.date).toUTCString()}</pubDate>`,
         `<description>${escapeXml(post.description || post.excerpt)}</description>`,
         `</item>`,
@@ -669,7 +685,8 @@ function normalizeSiteUrl(siteUrl) {
 function toAbsoluteSiteUrl(siteUrl, pathname) {
   const base = normalizeSiteUrl(siteUrl);
   const normalizedPath = pathname === "/" ? "/" : `/${String(pathname).replace(/^\/+|\/+$/g, "")}/`;
-  return `${base}${normalizedPath}`;
+  // 사이트맵 표준은 한글과 공백을 퍼센트 인코딩한 주소를 요구한다
+  return encodeURI(`${base}${normalizedPath}`);
 }
 
 function toIsoDateString(value) {
@@ -744,6 +761,7 @@ async function main() {
         .use(remarkGfm)
         .use(remarkMath)
         .use(keepUnknownTagsAsText)
+        .use(keepSingleH1)
         .use(remarkRehype, { allowDangerousHtml: true })
         .use(rehypeRaw)
         .use(rehypeSlug)
