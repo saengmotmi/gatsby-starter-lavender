@@ -33,5 +33,8 @@ jobs:
       - name: Install Playwright Chromium
         run: corepack yarn playwright install --with-deps chromium
 
+      - name: Verify readability budget
+        run: corepack yarn check:readability
+
       - name: Verify scroll restoration regression
         run: corepack yarn test:e2e:scroll

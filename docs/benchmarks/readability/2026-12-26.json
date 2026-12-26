@@ -1,0 +1,463 @@
+{
+  "measuredAt": "2026-12-26",
+  "sample10": {
+    "before": {
+      "desktop": {
+        "count": 10,
+        "values": {
+          "lineHeight": 1.625,
+          "paragraphAdvance": 2,
+          "charsPerLine": 61.10491,
+          "tightTextShare": 0.38845,
+          "contrast": 16.31832,
+          "accentHues": 3,
+          "inlineCodeContrast": 10.36838,
+          "headingProximity": 1.14286,
+          "firstBodyScreens": 0.53667,
+          "fontSize": 16,
+          "inlineCodeSize": 0.77187
+        },
+        "urls": [
+          "https://saengmotmi.netlify.app/article/carpenters-life/",
+          "https://saengmotmi.netlify.app/article/tranning-buying/",
+          "https://saengmotmi.netlify.app/react/fizz-flight/",
+          "https://saengmotmi.netlify.app/react/rrv7-static-prerendering/",
+          "https://saengmotmi.netlify.app/article/learning-like-a-child/",
+          "https://saengmotmi.netlify.app/article/backend-newbie/",
+          "https://saengmotmi.netlify.app/article/effort-engineering/",
+          "https://saengmotmi.netlify.app/article/mentoring/",
+          "https://saengmotmi.netlify.app/react/what-is-hydration-and-errors/",
+          "https://saengmotmi.netlify.app/react/what-is-rsc/"
+        ]
+      },
+      "mobile": {
+        "count": 10,
+        "values": {
+          "lineHeight": 1.625,
+          "paragraphAdvance": 2,
+          "charsPerLine": 29.93732,
+          "tightTextShare": 0.38845,
+          "contrast": 16.31832,
+          "accentHues": 3,
+          "inlineCodeContrast": 10.36838,
+          "headingProximity": 1.14286,
+          "firstBodyScreens": 0.72038,
+          "fontSize": 16,
+          "inlineCodeSize": 0.77187
+        },
+        "urls": [
+          "https://saengmotmi.netlify.app/article/carpenters-life/",
+          "https://saengmotmi.netlify.app/article/tranning-buying/",
+          "https://saengmotmi.netlify.app/react/fizz-flight/",
+          "https://saengmotmi.netlify.app/react/rrv7-static-prerendering/",
+          "https://saengmotmi.netlify.app/article/learning-like-a-child/",
+          "https://saengmotmi.netlify.app/article/backend-newbie/",
+          "https://saengmotmi.netlify.app/article/effort-engineering/",
+          "https://saengmotmi.netlify.app/article/mentoring/",
+          "https://saengmotmi.netlify.app/react/what-is-hydration-and-errors/",
+          "https://saengmotmi.netlify.app/react/what-is-rsc/"
+        ]
+      }
+    },
+    "after": {
+      "desktop": {
+        "count": 10,
+        "values": {
+          "lineHeight": 1.79963,
+          "paragraphAdvance": 2.80469,
+          "charsPerLine": 48.69759,
+          "tightTextShare": 0,
+          "contrast": 18.88306,
+          "accentHues": 1,
+          "inlineCodeContrast": 1.09987,
+          "headingProximity": 2.81639,
+          "firstBodyScreens": 0.35776,
+          "fontSize": 17,
+          "inlineCodeSize": 0.875
+        },
+        "urls": [
+          "/article/carpenters-life/",
+          "/article/tranning-buying/",
+          "/react/fizz-flight/",
+          "/react/rrv7-static-prerendering/",
+          "/article/learning-like-a-child/",
+          "/article/backend-newbie/",
+          "/article/effort-engineering/",
+          "/article/mentoring/",
+          "/react/what-is-hydration-and-errors/",
+          "/react/what-is-rsc/"
+        ]
+      },
+      "mobile": {
+        "count": 10,
+        "values": {
+          "lineHeight": 1.79963,
+          "paragraphAdvance": 2.80469,
+          "charsPerLine": 27.19815,
+          "tightTextShare": 0,
+          "contrast": 18.88306,
+          "accentHues": 1,
+          "inlineCodeContrast": 1.09987,
+          "headingProximity": 2.81639,
+          "firstBodyScreens": 0.48921,
+          "fontSize": 17,
+          "inlineCodeSize": 0.875
+        },
+        "urls": [
+          "/article/carpenters-life/",
+          "/article/tranning-buying/",
+          "/react/fizz-flight/",
+          "/react/rrv7-static-prerendering/",
+          "/article/learning-like-a-child/",
+          "/article/backend-newbie/",
+          "/article/effort-engineering/",
+          "/article/mentoring/",
+          "/react/what-is-hydration-and-errors/",
+          "/react/what-is-rsc/"
+        ]
+      }
+    },
+    "yongseok": {
+      "desktop": {
+        "count": 10,
+        "values": {
+          "lineHeight": 1.75,
+          "paragraphAdvance": 2.94737,
+          "charsPerLine": 60.80615,
+          "tightTextShare": 2.68546,
+          "contrast": 21,
+          "accentHues": 0,
+          "inlineCodeContrast": 1.09917,
+          "headingProximity": 1.63418,
+          "firstBodyScreens": 0.37998,
+          "fontSize": 16,
+          "inlineCodeSize": 0.875
+        },
+        "urls": [
+          "https://yongseok.me/blog/자유의지와-결정론/",
+          "https://yongseok.me/blog/explainable_world/",
+          "https://yongseok.me/blog/2026_3rd_quarter_almost_end_of_year/",
+          "https://yongseok.me/blog/useeffectevent/",
+          "https://yongseok.me/blog/move-on/",
+          "https://yongseok.me/blog/css_if/",
+          "https://yongseok.me/blog/congitive_prison/",
+          "https://yongseok.me/blog/promise_try_torque/",
+          "https://yongseok.me/blog/dandelin_spheres/",
+          "https://yongseok.me/blog/react-devtools-contribute/"
+        ]
+      },
+      "mobile": {
+        "count": 10,
+        "values": {
+          "lineHeight": 2,
+          "paragraphAdvance": 3.5,
+          "charsPerLine": 32.87468,
+          "tightTextShare": 2.68546,
+          "contrast": 21,
+          "accentHues": 0,
+          "inlineCodeContrast": 1.09917,
+          "headingProximity": 1.43408,
+          "firstBodyScreens": 0.57404,
+          "fontSize": 14,
+          "inlineCodeSize": 0.875
+        },
+        "urls": [
+          "https://yongseok.me/blog/자유의지와-결정론/",
+          "https://yongseok.me/blog/explainable_world/",
+          "https://yongseok.me/blog/2026_3rd_quarter_almost_end_of_year/",
+          "https://yongseok.me/blog/useeffectevent/",
+          "https://yongseok.me/blog/move-on/",
+          "https://yongseok.me/blog/css_if/",
+          "https://yongseok.me/blog/congitive_prison/",
+          "https://yongseok.me/blog/promise_try_torque/",
+          "https://yongseok.me/blog/dandelin_spheres/",
+          "https://yongseok.me/blog/react-devtools-contribute/"
+        ]
+      }
+    },
+    "kciter": {
+      "desktop": {
+        "count": 10,
+        "values": {
+          "lineHeight": 1.75,
+          "paragraphAdvance": 2.31579,
+          "charsPerLine": 63.83243,
+          "tightTextShare": 1.73311,
+          "contrast": 14.3493,
+          "accentHues": 2,
+          "inlineCodeContrast": 1.09987,
+          "headingProximity": 1.95833,
+          "firstBodyScreens": 0.77932,
+          "fontSize": 16,
+          "inlineCodeSize": 0.85
+        },
+        "urls": [
+          "https://kciter.so/posts/server-monitoring-analysis-guide/",
+          "https://kciter.so/posts/the-expensive-main-thread/",
+          "https://kciter.so/posts/feeling-claude-blue/",
+          "https://kciter.so/posts/it-is-the-boundary-stupid/",
+          "https://kciter.so/posts/how-to-design-animation/",
+          "https://kciter.so/posts/modeling-series-temporal/",
+          "https://kciter.so/posts/modeling-series-measure/",
+          "https://kciter.so/posts/how-to-build-an-agent/",
+          "https://kciter.so/posts/modeling-series-conditional-tree/",
+          "https://kciter.so/posts/modeling-series-view-model/"
+        ]
+      },
+      "mobile": {
+        "count": 10,
+        "values": {
+          "lineHeight": 1.79911,
+          "paragraphAdvance": 2.44922,
+          "charsPerLine": 34.82876,
+          "tightTextShare": 0,
+          "contrast": 14.3493,
+          "accentHues": 2,
+          "inlineCodeContrast": 1.09987,
+          "headingProximity": 2.04167,
+          "firstBodyScreens": 0.49502,
+          "fontSize": 14,
+          "inlineCodeSize": 0.85
+        },
+        "urls": [
+          "https://kciter.so/posts/server-monitoring-analysis-guide/",
+          "https://kciter.so/posts/the-expensive-main-thread/",
+          "https://kciter.so/posts/feeling-claude-blue/",
+          "https://kciter.so/posts/it-is-the-boundary-stupid/",
+          "https://kciter.so/posts/how-to-design-animation/",
+          "https://kciter.so/posts/modeling-series-temporal/",
+          "https://kciter.so/posts/modeling-series-measure/",
+          "https://kciter.so/posts/how-to-build-an-agent/",
+          "https://kciter.so/posts/modeling-series-conditional-tree/",
+          "https://kciter.so/posts/modeling-series-view-model/"
+        ]
+      }
+    }
+  },
+  "allPosts": {
+    "before": {
+      "desktop": {
+        "count": 37,
+        "values": {
+          "lineHeight": 1.625,
+          "paragraphAdvance": 2,
+          "charsPerLine": 62.84615,
+          "tightTextShare": 1.61273,
+          "contrast": 16.31832,
+          "accentHues": 3,
+          "inlineCodeContrast": 10.36838,
+          "headingProximity": 1.14286,
+          "firstBodyScreens": 0.49444,
+          "fontSize": 16,
+          "inlineCodeSize": 0.77187
+        },
+        "urls": [
+          "https://saengmotmi.netlify.app/article/carpenters-life/",
+          "https://saengmotmi.netlify.app/article/tranning-buying/",
+          "https://saengmotmi.netlify.app/react/fizz-flight/",
+          "https://saengmotmi.netlify.app/react/rrv7-static-prerendering/",
+          "https://saengmotmi.netlify.app/article/learning-like-a-child/",
+          "https://saengmotmi.netlify.app/article/backend-newbie/",
+          "https://saengmotmi.netlify.app/article/effort-engineering/",
+          "https://saengmotmi.netlify.app/article/mentoring/",
+          "https://saengmotmi.netlify.app/react/what-is-hydration-and-errors/",
+          "https://saengmotmi.netlify.app/react/what-is-rsc/",
+          "https://saengmotmi.netlify.app/react/streaming_ssr/",
+          "https://saengmotmi.netlify.app/react/use/",
+          "https://saengmotmi.netlify.app/javascript-study/2024-01-04-실행-컨텍스트-under-the-hood/",
+          "https://saengmotmi.netlify.app/article/retrospect-2023/",
+          "https://saengmotmi.netlify.app/article/my_career/",
+          "https://saengmotmi.netlify.app/react/rsc_and_isomorphic/",
+          "https://saengmotmi.netlify.app/article/frontend_architecture/",
+          "https://saengmotmi.netlify.app/article/for_students/",
+          "https://saengmotmi.netlify.app/article/contribute_with_gpt/",
+          "https://saengmotmi.netlify.app/nextjs/rsc_with_ipc/",
+          "https://saengmotmi.netlify.app/toolchain/package_manager_1/",
+          "https://saengmotmi.netlify.app/nextjs/why_ssr_route/",
+          "https://saengmotmi.netlify.app/toolchain/yarn_berry/",
+          "https://saengmotmi.netlify.app/react/observer_pattern_with_redux_react_query/",
+          "https://saengmotmi.netlify.app/article/debug_small_talk/",
+          "https://saengmotmi.netlify.app/react/rtk-query-deepdive/",
+          "https://saengmotmi.netlify.app/article/bye-2022/",
+          "https://saengmotmi.netlify.app/javascript-study/2022-05-13-monad/",
+          "https://saengmotmi.netlify.app/article/how-to-be-a-good-frontend-dev/",
+          "https://saengmotmi.netlify.app/react/react-query/",
+          "https://saengmotmi.netlify.app/graphql/graphql-code-generator/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-09-16-프로토타입/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-09-01-클로저/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-08-23-콜백-함수/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-08-18-this/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-08-05-실행-컨텍스트/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-07-30-데이터-타입/"
+        ]
+      },
+      "mobile": {
+        "count": 37,
+        "values": {
+          "lineHeight": 1.625,
+          "paragraphAdvance": 2,
+          "charsPerLine": 30.35088,
+          "tightTextShare": 1.61273,
+          "contrast": 16.31832,
+          "accentHues": 3,
+          "inlineCodeContrast": 10.36838,
+          "headingProximity": 1.14286,
+          "firstBodyScreens": 0.63744,
+          "fontSize": 16,
+          "inlineCodeSize": 0.77187
+        },
+        "urls": [
+          "https://saengmotmi.netlify.app/article/carpenters-life/",
+          "https://saengmotmi.netlify.app/article/tranning-buying/",
+          "https://saengmotmi.netlify.app/react/fizz-flight/",
+          "https://saengmotmi.netlify.app/react/rrv7-static-prerendering/",
+          "https://saengmotmi.netlify.app/article/learning-like-a-child/",
+          "https://saengmotmi.netlify.app/article/backend-newbie/",
+          "https://saengmotmi.netlify.app/article/effort-engineering/",
+          "https://saengmotmi.netlify.app/article/mentoring/",
+          "https://saengmotmi.netlify.app/react/what-is-hydration-and-errors/",
+          "https://saengmotmi.netlify.app/react/what-is-rsc/",
+          "https://saengmotmi.netlify.app/react/streaming_ssr/",
+          "https://saengmotmi.netlify.app/react/use/",
+          "https://saengmotmi.netlify.app/javascript-study/2024-01-04-실행-컨텍스트-under-the-hood/",
+          "https://saengmotmi.netlify.app/article/retrospect-2023/",
+          "https://saengmotmi.netlify.app/article/my_career/",
+          "https://saengmotmi.netlify.app/react/rsc_and_isomorphic/",
+          "https://saengmotmi.netlify.app/article/frontend_architecture/",
+          "https://saengmotmi.netlify.app/article/for_students/",
+          "https://saengmotmi.netlify.app/article/contribute_with_gpt/",
+          "https://saengmotmi.netlify.app/nextjs/rsc_with_ipc/",
+          "https://saengmotmi.netlify.app/toolchain/package_manager_1/",
+          "https://saengmotmi.netlify.app/nextjs/why_ssr_route/",
+          "https://saengmotmi.netlify.app/toolchain/yarn_berry/",
+          "https://saengmotmi.netlify.app/react/observer_pattern_with_redux_react_query/",
+          "https://saengmotmi.netlify.app/article/debug_small_talk/",
+          "https://saengmotmi.netlify.app/react/rtk-query-deepdive/",
+          "https://saengmotmi.netlify.app/article/bye-2022/",
+          "https://saengmotmi.netlify.app/javascript-study/2022-05-13-monad/",
+          "https://saengmotmi.netlify.app/article/how-to-be-a-good-frontend-dev/",
+          "https://saengmotmi.netlify.app/react/react-query/",
+          "https://saengmotmi.netlify.app/graphql/graphql-code-generator/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-09-16-프로토타입/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-09-01-클로저/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-08-23-콜백-함수/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-08-18-this/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-08-05-실행-컨텍스트/",
+          "https://saengmotmi.netlify.app/javascript-study/2021-07-30-데이터-타입/"
+        ]
+      }
+    },
+    "after": {
+      "desktop": {
+        "count": 37,
+        "values": {
+          "lineHeight": 1.79963,
+          "paragraphAdvance": 2.80469,
+          "charsPerLine": 49.32432,
+          "tightTextShare": 0,
+          "contrast": 18.88306,
+          "accentHues": 1,
+          "inlineCodeContrast": 1.09987,
+          "headingProximity": 2.81639,
+          "firstBodyScreens": 0.35776,
+          "fontSize": 17,
+          "inlineCodeSize": 0.875
+        },
+        "urls": [
+          "/article/carpenters-life/",
+          "/article/tranning-buying/",
+          "/react/fizz-flight/",
+          "/react/rrv7-static-prerendering/",
+          "/article/learning-like-a-child/",
+          "/article/backend-newbie/",
+          "/article/effort-engineering/",
+          "/article/mentoring/",
+          "/react/what-is-hydration-and-errors/",
+          "/react/what-is-rsc/",
+          "/react/streaming_ssr/",
+          "/react/use/",
+          "/javascript-study/2024-01-04-실행-컨텍스트-under-the-hood/",
+          "/article/retrospect-2023/",
+          "/article/my_career/",
+          "/react/rsc_and_isomorphic/",
+          "/article/frontend_architecture/",
+          "/article/for_students/",
+          "/article/contribute_with_gpt/",
+          "/nextjs/rsc_with_ipc/",
+          "/toolchain/package_manager_1/",
+          "/nextjs/why_ssr_route/",
+          "/toolchain/yarn_berry/",
+          "/react/observer_pattern_with_redux_react_query/",
+          "/article/debug_small_talk/",
+          "/react/rtk-query-deepdive/",
+          "/article/bye-2022/",
+          "/javascript-study/2022-05-13-monad/",
+          "/article/how-to-be-a-good-frontend-dev/",
+          "/react/react-query/",
+          "/graphql/graphql-code-generator/",
+          "/javascript-study/2021-09-16-프로토타입/",
+          "/javascript-study/2021-09-01-클로저/",
+          "/javascript-study/2021-08-23-콜백-함수/",
+          "/javascript-study/2021-08-18-this/",
+          "/javascript-study/2021-08-05-실행-컨텍스트/",
+          "/javascript-study/2021-07-30-데이터-타입/"
+        ]
+      },
+      "mobile": {
+        "count": 37,
+        "values": {
+          "lineHeight": 1.79963,
+          "paragraphAdvance": 2.80469,
+          "charsPerLine": 27.42202,
+          "tightTextShare": 0,
+          "contrast": 18.88306,
+          "accentHues": 1,
+          "inlineCodeContrast": 1.09987,
+          "headingProximity": 2.81639,
+          "firstBodyScreens": 0.49311,
+          "fontSize": 17,
+          "inlineCodeSize": 0.875
+        },
+        "urls": [
+          "/article/carpenters-life/",
+          "/article/tranning-buying/",
+          "/react/fizz-flight/",
+          "/react/rrv7-static-prerendering/",
+          "/article/learning-like-a-child/",
+          "/article/backend-newbie/",
+          "/article/effort-engineering/",
+          "/article/mentoring/",
+          "/react/what-is-hydration-and-errors/",
+          "/react/what-is-rsc/",
+          "/react/streaming_ssr/",
+          "/react/use/",
+          "/javascript-study/2024-01-04-실행-컨텍스트-under-the-hood/",
+          "/article/retrospect-2023/",
+          "/article/my_career/",
+          "/react/rsc_and_isomorphic/",
+          "/article/frontend_architecture/",
+          "/article/for_students/",
+          "/article/contribute_with_gpt/",
+          "/nextjs/rsc_with_ipc/",
+          "/toolchain/package_manager_1/",
+          "/nextjs/why_ssr_route/",
+          "/toolchain/yarn_berry/",
+          "/react/observer_pattern_with_redux_react_query/",
+          "/article/debug_small_talk/",
+          "/react/rtk-query-deepdive/",
+          "/article/bye-2022/",
+          "/javascript-study/2022-05-13-monad/",
+          "/article/how-to-be-a-good-frontend-dev/",
+          "/react/react-query/",
+          "/graphql/graphql-code-generator/",
+          "/javascript-study/2021-09-16-프로토타입/",
+          "/javascript-study/2021-09-01-클로저/",
+          "/javascript-study/2021-08-23-콜백-함수/",
+          "/javascript-study/2021-08-18-this/",
+          "/javascript-study/2021-08-05-실행-컨텍스트/",
+          "/javascript-study/2021-07-30-데이터-타입/"
+        ]
+      }
+    }
+  }
+}
