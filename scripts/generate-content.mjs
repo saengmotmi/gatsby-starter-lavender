@@ -131,6 +131,7 @@ function buildOgElement({ siteTitle, title, subtitle, avatarDataUri }) {
         justifyContent: "space-between",
         width: "100%",
         height: "100%",
+        boxSizing: "border-box",
         padding: "56px 80px 72px",
         borderTop: `14px solid ${OG_COLORS.accent}`,
         backgroundColor: OG_COLORS.background,
