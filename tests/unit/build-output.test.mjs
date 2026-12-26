@@ -50,3 +50,35 @@ test("저장소 안의 사진은 모두 크기를 미리 알려 화면이 밀리
   assert.ok(images.length > 0);
   assert.deepEqual(images.filter((tag) => !/\bwidth="\d+"/.test(tag) || !/\bheight="\d+"/.test(tag)), []);
 });
+
+test("글 페이지마다 h1은 글 제목 하나뿐이다", () => {
+  const wrong = published.filter((post) => read(`${post.path}index.html`).match(/<h1\b/g)?.length !== 1);
+  assert.deepEqual(wrong.map((post) => post.path), []);
+});
+
+test("사이트맵 주소는 모두 인코딩되어 있고 공개 글을 빠짐없이 담는다", () => {
+  const locs = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc);
+  assert.deepEqual(locs.filter((loc) => !/^[\x21-\x7e]+$/.test(loc)), []);
+  assert.deepEqual(
+    locs.map((loc) => decodeURI(new URL(loc).pathname)).sort(),
+    ["/", ...published.map((post) => post.path)].sort()
+  );
+});
+
+test("글 안에서 이 블로그로 가는 링크와 이미지가 모두 실제로 있다", () => {
+  const { siteUrl } = JSON.parse(fs.readFileSync("site.config.json", "utf8"));
+  const htmlByPath = new Map(published.map((post) => [post.path, post.html]));
+  const broken = [];
+  for (const post of published) {
+    for (const [, raw] of post.html.matchAll(/<(?:a|img)\b[^>]*?\b(?:href|src)="([^"]+)"/g)) {
+      const url = new URL(raw.replaceAll("&#x26;", "&"), `${siteUrl}${post.path}`);
+      if (url.origin !== new URL(siteUrl).origin) continue;
+      const pathname = decodeURIComponent(url.pathname);
+      const target = htmlByPath.get(pathname.endsWith("/") ? pathname : `${pathname}/`);
+      const id = decodeURIComponent(url.hash.slice(1));
+      const found = target === undefined ? fs.existsSync(path.join(BUILD, pathname)) : !id || target.includes(`id="${id}"`);
+      if (!found) broken.push(`${post.path} → ${raw}`);
+    }
+  }
+  assert.deepEqual(broken, []);
+});
