@@ -111,6 +111,10 @@ export const content = style({
   lineHeight: 1.8,
   // 어절 단위(keep-all)로 끊으면 줄 끝 빈칸이 두 배 넘게 늘어 오른쪽이 들쭉날쭉해진다
   wordBreak: "normal",
+  "@media": {
+    // 한 줄이 짧은 모바일에서는 같은 행간도 더 넓어 보인다. 네이버 블로그 화면에서 측정한 값에 맞춘다
+    [narrow]: { lineHeight: 1.7 },
+  },
 });
 
 // 칸이 좁은 표와 가운데로 맞춘 이미지 설명은 단어가 갈라지지 않게 한다
@@ -121,6 +125,10 @@ globalStyle(`${content} table, ${content} figcaption`, {
 /* 세로 리듬: 블록 사이는 1.5em, 소제목은 앞 문단보다 뒤 문단에 붙인다. */
 globalStyle(`${content} > * + *`, {
   marginTop: "1.5em",
+  "@media": {
+    // 문단 사이를 빈 줄 하나와 같게 한다
+    [narrow]: { marginTop: "1.7em" },
+  },
 });
 
 // 옛 글이 간격을 벌리려고 넣은 줄바꿈. 이제 블록 사이 여백이 그 일을 하므로 한 줄을 더 띄우지 않는다
