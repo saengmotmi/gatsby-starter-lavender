@@ -14,7 +14,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 다들 익히 들어 알다시피 Node.js는 싱글 스레드 / 이벤트 루프를 사용하여 많은 요청을 빠르게 처리하는 메커니즘을 가지고 있습니다.
 
-![Alt text](./images/image.png)
+![한 줄짜리 컨베이어 벨트 위로 상자 네 개가 차례로 지나가는 그림](./images/image.png)
 
 한줄짜리 컨테이너 벨트만 있는 공장을 생각해봅시다. 이 공장의 직원들은 컨베이어 벨트를 따라 쭉 늘어서 자기 앞으로 지나가는 일을 처리합니다. 종종 벨트 위로 너무 빡센 일감이 들어오거나, 직원의 몸이 좋지 않거나 는 이유로 제때 일을 처리하지 못하고 전체 컨베이어 벨트가 멈추기도 합니다. 공장 입장에서는 큰 손해죠.
 
@@ -22,7 +22,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 벨트 바깥에서 대기 중이던 또 다른 직원들이 무거운 일감을 처리해주는 동안 벨트에 붙은 직원들은 평소처럼 일감을 처리하고, 벨트 바깥 직원들이 벨트 안쪽으로 완료된 일감을 다시 던져주는 방식으로 말이죠.
 
-![Alt text](./images/image-1.png)
+![Node.js 구조도. 이벤트 루프가 일을 받고, 오래 걸리는 작업은 libuv의 워커 스레드나 운영체제에 넘긴다](./images/image-1.png)
 
 https://sjh836.tistory.com/149 (내용이 아주 좋습니다)
 
@@ -57,7 +57,7 @@ export const getServerSideProps = async () => {
 }
 ```
 
-![Alt text](./images/image-2.png)
+![Static SSR 화면 비교. 첫 응답 전에는 빈 화면이고, 응답을 받으면 전체 화면이 한 번에 나타난다](./images/image-2.png)
 
 > 😠 ??? : “우리의 킹갓 짱짱 Next.js가 그런 후진 성능일 리가 없습니다!!”
 
@@ -81,7 +81,7 @@ export const getServerSideProps = async () => {
 
 ## 3. 준비된 Chunk로 부터 낙하! (Streaming SSR로 비동기 렌더링)
 
-![Alt text](./images/image-3.png)
+![수송기 뒷문에서 낙하산을 멘 군인이 뛰어내리기 직전의 모습](./images/image-3.png)
 
 인간이 가장 공포를 느낀다는…? (http://mbiz.heraldcorp.com/military/view.php?ud=20200408000739)
 
@@ -106,13 +106,13 @@ async function handler(request) {
 
 비밀은 바로 `HTTP/1.1` 스펙의 Header 값 중 Transfer-Encoding: chunked 라는 라는 값(HTTP/2 부터는 기본적으로 스트리밍이 가능합니다)에 있습니다.
 
-![Alt text](./images/image-4.png)
+![브라우저 개발자 도구의 응답 헤더. Transfer-Encoding 값이 chunked로 되어 있다](./images/image-4.png)
 
 https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding
 
 이 스펙은 HTTP 요청을 보낼 때 전체 사이즈를 알지 못할 때 사용합니다. 일반적으로는 Content-Length를 응답에 함께 보내지만 스트리밍 요청의 경우 그게 불가능하죠. 그래서 브라우저는 남은 Chunk의 길이가 0이 될 때까지 커넥션을 닫지 않고 기다리면서 TCP/IP 핸드쉐이크 비용을 절약하게 됩니다.
 
-![Alt text](./images/image-5.png)
+![TCP 연결 과정. 클라이언트와 서버가 SYN, SYN과 ACK, ACK를 차례로 주고받아 연결된다](./images/image-5.png)
 
 - 클라이언트 : “서버야 안녕? 통신하쉴?(SYN)” (SYN)
 
@@ -132,7 +132,7 @@ http.get("http://example.com", (res) => {
 });
 ```
 
-![Alt text](./images/image-6.png)
+![터미널에 출력한 SSR 응답. 청크 세 개로 나뉘어 도착했다](./images/image-6.png)
 
 SSR 응답의 세 가지 청크 중 첫번째 응답은 아래와 같이 Suspense 경계가 아직 resolve 되지 않아 fallback 컴포넌트를 보여주고 있는 상태의 HTML입니다.
 
@@ -148,21 +148,21 @@ SSR 응답의 세 가지 청크 중 첫번째 응답은 아래와 같이 Suspens
 
 여기서 눈여겨볼 점은 `$?` 라는 문자열과 `template#B:0` 태그입니다. 이 부분은 뒤에 후속 응답으로 들어올 실제 데이터의 Placeholder 입니다.
 
-![Alt text](./images/image-10.png)
+![첫 응답 비교. 화면에는 "로딩 중..."이 보이고, HTML에는 id가 B:0인 template 태그가 자리를 잡고 있다](./images/image-10.png)
 
 두 번째 청크는 메타 정보에 가까워 세 번째 청크로 곧장 넘어가보겠습니다. 세 번째 청크는 **1) 화면에 보여져야 할 실제 데이터와 2) 스크립트 태그** 두 영역으로 나뉘어 있습니다.
 
 실제 데이터가 일단은 hidden 처리되어 있고 id 셀렉터가 `S:0` 임을 알 수 있습니다.
 
-![Alt text](./images/image-8.png)
+![세 번째 청크의 HTML. id가 S:0인 div에 hidden이 붙어 있고 그 안에 실제 목록 데이터가 들어 있다](./images/image-8.png)
 
 마지막으로 스크립트 태그를 먼저 살펴보겠습니다. `replaceContent("B:0", "S:0")` 에서 볼 수 있듯이 id 셀렉터가 `B:0`인 요소(아까 언급했던 placeholder 자리에)와 `S:0` (새로 들어온 데이터)인 HTML 요소를 갈아 끼우는 동작을 합니다. 참고로 이 스크립트 코드는 React 코드 내에 [리터럴 스크립트 형태](https://github.com/facebook/react/blob/613e6f5fca3a7a63d115988d6312beb84d37b4db/packages/react-dom-bindings/src/server/fizz-instruction-set/ReactDOMFizzInstructionSetInlineCodeStrings.js#L6-L8)로 들어 있습니다.
 
-![Alt text](./images/image-9.png)
+![React 소스 코드. writePlaceholder 함수와 Suspense 경계를 주석으로 표시하는 상수들이 있다](./images/image-9.png)
 
 Placeholder 생성 로직 (writePlaceholder) https://github.com/facebook/react/blob/613e6f5fca3a7a63d115988d6312beb84d37b4db/packages/react-dom-bindings/src/server/ReactFizzConfigDOM.js#L3315-L3355
 
-![Alt text](./images/image-11.png)
+![React 소스 코드. Suspense의 시작, 끝, 대기, 대체 상태를 나타내는 문자열 상수 네 개가 있다](./images/image-11.png)
 
 Suspense 경계 식별을 위한 매직 리터럴 (https://github.com/facebook/react/blob/613e6f5fca3a7a63d115988d6312beb84d37b4db/packages/react-dom-bindings/src/client/ReactFiberConfigDOM.js#L184-L187)
 
@@ -216,7 +216,7 @@ Suspense 경계 식별을 위한 매직 리터럴 (https://github.com/facebook/r
 
 기존 Static SSR과 비교하여 Streaming SSR을 표현하면 아래와 같은 모습이 되겠네요. 이렇게 일정 Chunk 단위로 끊어 응답을 보내주게 된다면 마치 `requestAnimationFrame` 처럼 메인 스레드를 과도하게 오래 점유하는 현상은 조금 줄어들지 않을까요?
 
-![Alt text](./images/image-12.png)
+![Streaming SSR 화면 비교. 첫 응답에는 일부 영역이 로딩 표시로 비어 있고, 추가 청크를 받으면 채워진다](./images/image-12.png)
 
 지금까지의 설명으로 이제 Streaming SSR에 대해 어느 정도 궁금증이 풀리셨기를 바랍니다 :)
 

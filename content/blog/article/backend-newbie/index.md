@@ -6,7 +6,7 @@ tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg
 ---
 
-![alt text](image.png)
+![디스코드 대화. 노드 백엔드 강의를 추천해 달라고 물었다가, 다음 날 "그냥 알아서 하기로 했습니다"라고 스스로 답했다](image.png)
 
 <p align="center" style="opacity: 0.7; font-size: 12px; margin-top: 10px;">오늘 블로그 요약</p>
 
@@ -88,7 +88,7 @@ DB에 요청이 들어왔을 때부터 스토리지 엔진까지 어떻게 돌�
 
 - 데이터를 읽고 쓰는 영속성 관련 계층은 `레포지토리 레이어`로 분리하여 관리한다.
 
-![alt text](image-2.png)
+![ChatGPT 대화. 컨트롤러와 서비스 레이어의 역할을 정리해 물었더니 대학원생과 교수의 대화로 맞다고 답한다](image-2.png)
 
 <p align="center" style="opacity: 0.7; font-size: 12px; margin-top: 10px;">유레카!</p>
 
@@ -106,7 +106,7 @@ DB에 요청이 들어왔을 때부터 스토리지 엔진까지 어떻게 돌�
 
 사실 데코레이터 자체에 대한 이해가 없었던 것은 아니고 1) Nest.js에서 제공되는 데코레이터에는 어떤 것들(ex. `@Injectable`, `@Controller`, `@Module`, `@Response`, `@Get` 등)이 있으며 어떻게 동작하는지 2) 이 데코레이터들이 IoC와 어떻게 연결되어 있는지에 대한 이해가 필요했다. 난 당연히 빌드 타임에 데코레이터들이 처리되는 부분이 있을거라 생각했는데 다 런타임에 동작한다는 걸 알고 꽤나 신기했다.
 
-![alt text](image-1.png)
+![디스코드 메모. 데코레이터를 수집하는 Nest.js의 metadata-scanner.ts와 nest-factory.ts 링크를 남겨 두었다](image-1.png)
 
 2번을 이해하기 위해 Nest.js 내부의 실제 구현도 살짝 들춰봤다. `Next.js`를 열심히 들추고 다니던 습관이 큰 도움이 되었다. 사실 이 부분도 작년 말 쯤 `DI(Dependency Injection)`에 관심이 생겨서 `infersify`랑 `reflect-metadata`를 찾아보았고, 그 김에 `Proxy`와 `Reflection`이 어떻게 동작하는지 공부했던 기억이 있어 이해에 도움을 받을 수 있었다.
 

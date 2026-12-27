@@ -26,7 +26,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 한동안 수치심에 몸부림 쳤지만 한편으로는 나와 같은 혼란을 겪고 계실 수도 있는 분들을 생각하며 A/S 포스팅을 작성하기로 마음먹었다.
 
-![alt text](image-3.png)
+![선거 유세장에서 주황색 점퍼를 입은 사람이 고개를 숙이고 한 손을 번쩍 든 채 마이크에 외치고 있다](image-3.png)
 
 <p align="center">으악! 미안합니다!!!</p>
 
@@ -36,7 +36,7 @@ React 레포지토리의 packages 폴더에 들어가보면 React를 구성하�
 
 RSC와 Streaming SSR은 근 몇년 간 React 생태계의 가장 큰 아젠다였기에 뭔가 적당한 설명이 있겠거니 싶을 수도 있겠지만 설명은 실상 이게 전부였다.
 
-![alt text](image.png)
+![react-server 패키지의 README. 실험적인 패키지이고 API가 안정적이지 않으니 위험을 감수하고 쓰라고 적혀 있다](image.png)
 
 <p align="center">알아서 쓰시오!</p>
 
@@ -44,7 +44,7 @@ RSC와 Streaming SSR은 근 몇년 간 React 생태계의 가장 큰 아젠다�
 
 그러다 지난 24년 11월 9일, 이런 PR([링크](https://github.com/facebook/react/pull/31464))이 올라왔다.
 
-![alt text](image-1.png)
+![GitHub의 React PR 31464 화면. react-server 패키지에 첫 README를 추가하는 PR이 병합되었다](image-1.png)
 
 > `react-server` is a package implementing various Server Rendering capabilities. The two implementation are codenamed `Fizz` and `Flight`.
 >
@@ -220,7 +220,7 @@ RSC 런타임이 좀 헷갈릴 수 있는데 가급적 쉽게 이해하려면
 
 아래는 Kent C.Dodds가 RSC 요청 호출 구조에 대해 정리한 도표([링크](https://x.com/kentcdodds/status/1765769438132113779))다. 구조가 복잡한데 이 내용을 한 눈에 볼 수 있어 좋다.
 
-![alt text](image-2.png)
+![RSC 요청 흐름도. 사용자, 브라우저, SSR, RSC 사이에서 첫 방문, 상태 변경, 액션 실행 때 오가는 요청과 응답을 보여 준다](image-2.png)
 
 RSC를 렌더링 한다는 것은 무엇일까? react-server-dom-webpack의 `createFromFetch` 는 RSC 응답을 클라이언트 측 렌더링과 결합하는데 쓰인다.
 

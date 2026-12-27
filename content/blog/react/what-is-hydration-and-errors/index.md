@@ -16,7 +16,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 사실 이게 중요한 건 아니다. 중요한 건 이 합성 이벤트 시스템은 이벤트 리스너를 개별 DOM에 위치시키지 않고 모든 이벤트를 `이벤트 위임(Event Delegation)` 으로 처리하고 있고, 이를 위한 중앙 집중형 컨트롤러가 존재한다는 사실이다.
 
-![alt text](image.png)
+![React 16과 17의 이벤트 위임 비교. 16은 이벤트를 document에 붙이고, 17은 루트 요소에 붙인다](image.png)
 
 루트 노드의 위치가 변경되었다는 사실보다 이벤트가 상위로 전파되어 단일 지점에서 처리된다는 점이 포인트이다 (https://legacy.reactjs.org/blog/2020/08/10/react-v17-rc.html#changes-to-event-delegation)
 
@@ -144,25 +144,25 @@ function recoverFromConcurrentError(
 
 원래 이랬는데,
 
-![alt text](image-1.png)
+![Next.js 오류 화면. 하이드레이션에 실패했다는 말만 있고 원인은 나오지 않는다](image-1.png)
 
 그나마 23년도 초에 아래와 같이 미묘하게 개선([PR 링크](https://github.com/vercel/next.js/pull/44857))되었다. 어떤 문제가 있는지를 보여주고는 있지만, 여전히 정확히 어느 위치에서 문제가 생기고 있는지를 확인하기에는 정보가 부족하다.
 
-![alt text](image-2.png)
+![개선된 Next.js 오류 화면. div 안에 main이 있을 줄 몰랐다는 경고가 한 줄 늘었다](image-2.png)
 
 이건 디버깅을 위한 에러 메시지가 아니라 뭐랄까… ‘메롱’ 같다. 코드 어딘가에 에러를 남겨놓았으니 가서 찾아봐라… 에러 세계의 대해적시대라고 불러도 될 것 같다.
 
-![alt text](image-3.png)
+![애니메이션 장면. 군중 속 한 사람이 "모아둔 보물은 어디에 숨겼나?"라고 외친다](image-3.png)
 
 "발생한 에러는 어디에 숨겼나?"
 
-![alt text](image-4.png)
+![만화 〈원피스〉의 첫 장면. 해적왕 골드 로저가 "잘 찾아봐. 이 세상 전부를 거기에 두고 왔으니까"라고 말한다](image-4.png)
 
 "잘 찾아봐. 하이드레이션 에러 전부를 DOM 어딘가에 두고 왔으니까."
 
 이 고통은 리액트 개발자들의 유구한 전통이었는데 근래 [builder.io](http://builder.io) 쪽에서 react-hydration-overlay([깃허브](https://github.com/BuilderIO/hydration-overlay), [아티클](https://www.builder.io/blog/announcing-react-hydration-overlay))라는 라이브러리를 공개해주었다. 서버와 클라이언트 측 Diff가 생긴 지점을 좀 더 예쁘게 보여주는 개발 도구이다. 선녀 그 자체다.
 
-![alt text](image-5.png)
+![Hydration overlay 소개 그림. 서버와 클라이언트가 그린 HTML의 차이를 나란히 보여 준다](image-5.png)
 
 하지만 이러한 마법이 어떻게 가능한 것일까? 원리는 생각보다 간단했다.
 
@@ -249,7 +249,7 @@ function recoverFromConcurrentError(
 
 - 관련 PR 2: https://github.com/vercel/next.js/pull/62684
 
-![alt text](image-6.png)
+![새 Next.js 오류 화면. p 안에 p를 넣을 수 없다고 알리고, 문제가 된 컴포넌트 위치를 보여 준다](image-6.png)
 
 핵심 구현을 보면 대략 이렇다. 웹팩 쪽 구현은 없고 기존 Next.js 쪽 에러 오버레이에 추가 구현이 붙은 모양새라서 builder.io 쪽 라이브러리 구현보다는 과정이 간단해보인다. console.error를 후킹해서 하이드레이션 관련 에러를 좀 더 rich 하게 제공하도록 변경되었다.
 
