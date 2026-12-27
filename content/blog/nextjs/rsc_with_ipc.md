@@ -10,7 +10,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 사실 처음에 이 이슈로 파고들게 된 경위는 최근 새롭게 발표된 Server Actions 가 내부적으로 도대체 어떻게 동작하는건지 감도 안잡혀서 관련한 구현을 찾아보려고 했던 게 시작이었다. 하지만 Next.js는 React와 다르게 RFC로 미리 공개하고 작업하기 보다는 내부에서 뚝딱 뚝딱 만들어서 갑자기 짠! 하거나 트위터에서 관련 개발자들이 주절대는 내용으로 흘러나오는 것들이 대부분인 듯 했고 진척은 지지부진 했다.
 
-그렇게 뒤적거리다 https://github.com/vercel/next.js/blob/canary/packages/next/src/server/lib/server-ipc/index.ts 이 코드를 발견하게 되었고 나는 조금 당혹스러워졌다. 왜냐하면 원래 Next.js는 내부적으로 `http` 모듈을 기반으로 띄운 단일 Node.js 서버에서 요청을 받고, HTML을 그려 응답을 내보내 주는 형태의 구현이었는데, 이 코드를 보니 이전에 보지 못했던 `createIpcServer()` 라는 함수와 `createWorker()`라는 함수로 부터 적어도 하나 이상의 서버가 존재함을 알게 되었기 때문이다.
+그렇게 뒤적거리다 [`server-ipc/index.ts`](https://github.com/vercel/next.js/blob/b664cdb1c05922cb5461a294e2c4c858113fbb02/packages/next/src/server/lib/server-ipc/index.ts) 이 코드를 발견하게 되었고 나는 조금 당혹스러워졌다. 왜냐하면 원래 Next.js는 내부적으로 `http` 모듈을 기반으로 띄운 단일 Node.js 서버에서 요청을 받고, HTML을 그려 응답을 내보내 주는 형태의 구현이었는데, 이 코드를 보니 이전에 보지 못했던 `createIpcServer()` 라는 함수와 `createWorker()`라는 함수로 부터 적어도 하나 이상의 서버가 존재함을 알게 되었기 때문이다.
 
 최초 구현은 https://github.com/vercel/next.js/pull/47208 여기서 되었고, pages 라우트와 app 라우트를 분리하는 작업이다. 핵심 코드는 다음과 같다.
 

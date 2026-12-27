@@ -14,7 +14,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 > Q: nodejs에서 performance api가 not defined라는 에러가 뜨고 있어. nodejs에서 performance 객체가 전역 객체에 몇 버전에서 추가되었는지 알려줘.
 >
-> A: Node.js에서 performance 객체가 전역 객체에 추가된 버전은 v16.0.0입니다​ [1​]. (https://nodejs.dev/en/api/v18/globals/#performance)
+> A: Node.js에서 performance 객체가 전역 객체에 추가된 버전은 v16.0.0입니다​ [1​]. ([https://nodejs.dev/en/api/v18/globals/#performance](https://nodejs.org/docs/latest-v18.x/api/globals.html#performance))
 
 확인 차 StackOverflow에서도 검색해보니 내가 생각한 이유가 맞았다. `performance.now()` 같은 형태로 많이 사용하는 Performance API는 Node.js 8버전 대 부터 지원하기 시작했다.
 
