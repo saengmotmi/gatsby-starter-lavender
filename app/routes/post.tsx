@@ -53,12 +53,12 @@ export function loader({ params }: Route.LoaderArgs) {
   };
 }
 
-export function meta({ data }: Route.MetaArgs) {
-  if (!data) {
+export function meta({ loaderData }: Route.MetaArgs) {
+  if (!loaderData) {
     return [{ title: `${siteConfig.title} | 404` }];
   }
 
-  const { post } = data;
+  const { post } = loaderData;
   const title = toDisplayTitle(post.title);
   const description = post.description || post.excerpt;
   const url = toAbsoluteUrl(post.path);

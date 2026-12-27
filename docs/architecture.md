@@ -2,7 +2,7 @@
 
 ## 목적
 
-이 프로젝트는 Markdown 기반 정적 블로그를 React Router v7 Framework Mode + Vite SSG로 빌드합니다.
+이 프로젝트는 Markdown 기반 정적 블로그를 React Router v8 Framework Mode + Vite SSG로 빌드합니다.
 
 ## 레이어
 

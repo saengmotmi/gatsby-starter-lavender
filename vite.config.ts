@@ -4,7 +4,6 @@ import { reactRouter } from "@react-router/dev/vite";
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import { defineConfig } from "vite";
 import { watchAndRun } from "vite-plugin-watch-and-run";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   plugins: [
@@ -22,9 +21,13 @@ export default defineConfig({
     ]),
     reactRouter(),
     vanillaExtractPlugin(),
-    tsconfigPaths(),
   ],
+  resolve: {
+    tsconfigPaths: true,
+  },
   build: {
+    // Vite 8 기본값은 Safari 16.4 이상이라, 화면 폭별 스타일이 그보다 옛 브라우저에서 무시된다
+    target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
     // Prevent route-level CSS chunking which can cause a flash of unstyled content
     // during client-side navigations on slow networks.
     cssCodeSplit: false,
