@@ -70,7 +70,7 @@ How To에 대해서는 리멤버 기술 블로그에 작성한 [리멤버 웹 �
 
 ![not support yarn berry pnp](turborepo_berry_pnp.png)
 
-한 가지 아쉬운 점이 있다면 이후 모노레포 논의가 이어졌는데 `Turborepo` 쪽 문서에 분명 Yarn Berry PnP 지원에 대해 명시적으로 로드맵으로 존재했었는데 어느 순간 슥 빠져버렸다는 점이다. [이슈](https://github.com/vercel/turbo/issues/693#issuecomment-1278886166)를 찾아보니 Vercel이 이리저리 짱구를 굴려본 결과 전부 지원하지 않는 것을 전략적으로 선택한 것으로 보였다. Vercel의 제품을 좋아하기도 하고 Turporepo에서 지원하는 캐싱 기능들이 DX 측면에서 편리할 것 같아 기대를 하고 있었기에 아쉬움이 컸다.
+한 가지 아쉬운 점이 있다면 이후 모노레포 논의가 이어졌는데 `Turborepo` 쪽 문서에 분명 Yarn Berry PnP 지원에 대해 명시적으로 로드맵으로 존재했었는데 어느 순간 슥 빠져버렸다는 점이다. [이슈](https://github.com/vercel/turborepo/issues/693#issuecomment-1278886166)를 찾아보니 Vercel이 이리저리 짱구를 굴려본 결과 전부 지원하지 않는 것을 전략적으로 선택한 것으로 보였다. Vercel의 제품을 좋아하기도 하고 Turporepo에서 지원하는 캐싱 기능들이 DX 측면에서 편리할 것 같아 기대를 하고 있었기에 아쉬움이 컸다.
 
 그래서 pnpm을 써야 하니 berry로 세팅해놓은 걸 걷어내냐 마냐 설왕설래가 있었는데, 결과적으로 모노레포 논의가 엎어지고 역으로 Turborepo + pnpm으로 세팅했던 프로젝트의 존속이 불투명 해지면서 지금 시점에서는 오히려 남은 레포지토리 한 두개에 대한 마이그레이션을 진행해야 할 판이다. 실제 1년이 지난 시점에서 되돌아 봤을 때 팀원들도 Berry + Zero-Install 조합에 대한 만족도가 높은 상황이라 전사적인 인프라 작업이 마무리 되고 나면 짬을 내서 다시 진행해보지 않을까 싶다.
 

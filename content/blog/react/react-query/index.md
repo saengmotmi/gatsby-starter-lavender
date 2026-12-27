@@ -429,11 +429,11 @@ export function useMounted() {
 
 # Reference
 
-- [React Query Docs](https://react-query.tanstack.com/)
+- [React Query Docs](https://tanstack.com/query/v3/docs/framework/react/overview)
 
 - [Practical React Query, TkDodo](https://tkdodo.eu/blog/practical-react-query) (React Query Maintainer)
 
-- [전역 상태 관리에 대한 단상 (stale-while-revalidate), jbee](https://jbee.io/react/thinking-about-global-state/)
+- 전역 상태 관리에 대한 단상 (stale-while-revalidate), jbee
 
 - [React-Query 살펴보기, 김맥스](https://maxkim-j.github.io/posts/react-query-preview)
 

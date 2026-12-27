@@ -30,7 +30,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 - 프로그래밍에서 컴파일러는 수학에서의 미적분처럼 여러 활용들의 근간이 되는 지식이었고, 이러한 컴파일러를 이루는 여러 단계들에 대해 살펴보며 우리가 일상적으로 사용 중인 기능들(ex. ESM, Bundler, 브라우저에서 Render Tree 파싱, tsc, ESLint, V8 Engine, …)에서 일부 / 전체 / 복합적으로 사용하고 있었다는 점을 알 수 있었습니다. 개인적으로 프론트엔드 개발자는 자칫 단순히 UI만 그리는 존재로 남기 쉽다고 생각하는데, 보다 엔지니어적인 역량을 쌓기 위해 꼭 필요한 과정이 아니었나 생각합니다.
 
-- 특히 최근 프론트엔드 툴링 생태계는 런타임보다는 좀 더 직접적으로 빌드 타임에 컴파일러의 힘을 많이 빌리는 케이스가 늘어나고 있습니다. 대표적인 예시로 스타일드 컴포넌트 같은 css-in-js 방식(런타임 js → css 생성)에서 빌드 타임을 활용하는 (near) zero runtime 방식에 대한 선호, tailwind css에서 제공하는 JIT 방식 컴파일러, Vue나 Svelte, Angular 등에서 빌드 타임에 자체 컴파일러를 사용하여 성능적 이점을 얻던 것 처럼 React도 올해 하반기 쯤 자체 컴파일러([React Compiler](https://react.dev/blog/2023/03/22/react-labs-what-we-have-been-working-on-march-2023#react-optimizing-compiler) - auto memoizing) 도입을 앞두고 있습니다. 아예 react-dom 패키지를 최적화 한 [Million.js](https://million.dev/docs/introduction), [Million Lint](https://million.dev/blog/lint) 같은 것도… 이런 것들이 어떤 원리로, 어떤 일들을 해주는지 미리 지도를 그려볼 수 있어서 좋았습니다.
+- 특히 최근 프론트엔드 툴링 생태계는 런타임보다는 좀 더 직접적으로 빌드 타임에 컴파일러의 힘을 많이 빌리는 케이스가 늘어나고 있습니다. 대표적인 예시로 스타일드 컴포넌트 같은 css-in-js 방식(런타임 js → css 생성)에서 빌드 타임을 활용하는 (near) zero runtime 방식에 대한 선호, tailwind css에서 제공하는 JIT 방식 컴파일러, Vue나 Svelte, Angular 등에서 빌드 타임에 자체 컴파일러를 사용하여 성능적 이점을 얻던 것 처럼 React도 올해 하반기 쯤 자체 컴파일러([React Compiler](https://react.dev/blog/2023/03/22/react-labs-what-we-have-been-working-on-march-2023#react-optimizing-compiler) - auto memoizing) 도입을 앞두고 있습니다. 아예 react-dom 패키지를 최적화 한 [Million.js](https://old.million.dev/docs/introduction), [Million Lint](https://old.million.dev/blog/lint) 같은 것도… 이런 것들이 어떤 원리로, 어떤 일들을 해주는지 미리 지도를 그려볼 수 있어서 좋았습니다.
 
 - 워낙 CS 쪽 지식이 부족하다보니 혼자 컴파일러를 알아볼만한 근육이 없는 상황이었는데 여러 PT 쌤들 덕분에 얼렁뚱땅 한바퀴 돌 수 있어서 좋았습니다. 각 파트 별로 한번 설명을 듣고 그 다음 주에 구현을 하니 시행착오를 줄일 수 있어 좋았습니다.
 

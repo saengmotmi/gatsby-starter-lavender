@@ -8,7 +8,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 react-router v7이 출시를 위해 열심히 준비 중입니다. 아직 정식 버전까지는 못왔고 10/31일 기준 `react-router@7.0.0-pre.4`([링크](https://github.com/remix-run/react-router/pull/12205)) 까지 와있습니다.
 
-dev 브랜치 타겟의 [공식 문서](https://reactrouter.com/dev/guides)를 들어가보면 변경에 대한 설명을 읽어볼 수 있습니다.
+dev 브랜치 타겟의 [공식 문서](https://reactrouter.com/how-to/pre-rendering)를 들어가보면 변경에 대한 설명을 읽어볼 수 있습니다.
 
 이번 메이저 업데이트에는 재밌는 변경 사항들이 많은데요. 그 중에서 가장 눈길이 갔던 Static Prerendering에 초점을 맞춰 살펴보겠습니다.
 
