@@ -82,3 +82,17 @@ test("글 안에서 이 블로그로 가는 링크와 이미지가 모두 실제
   }
   assert.deepEqual(broken, []);
 });
+
+test("본문 제목은 단계를 건너뛰지 않는다", () => {
+  const skipped = published.filter((post) => {
+    const levels = [...read(`${post.path}index.html`).matchAll(/<h([1-6])\b/g)].map(([, level]) => Number(level));
+    return levels.some((level, index) => index > 0 && level > levels[index - 1] + 1);
+  });
+  assert.deepEqual(skipped.map((post) => post.path), []);
+});
+
+test("소제목 옆 링크 아이콘은 화면 낭독기와 Tab 이동에서 빠진다", () => {
+  const anchors = published.flatMap((post) => post.html.match(/<a\b[^>]*\bclass="heading-anchor"[^>]*>/g) ?? []);
+  assert.ok(anchors.length > 0);
+  assert.deepEqual(anchors.filter((tag) => !/aria-hidden="true"/.test(tag) || !/tabindex="-1"/.test(tag)), []);
+});

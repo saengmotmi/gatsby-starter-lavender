@@ -815,7 +815,8 @@ async function main() {
         .use(rewriteRelativeUrls(path.posix.dirname(relativePath)))
         .use(rehypeAutolinkHeadings, {
           behavior: "append",
-          properties: { className: ["heading-anchor"] },
+          // 같은 주소가 목차에 있으므로 화면 낭독기와 Tab 이동에서는 뺀다
+          properties: { className: ["heading-anchor"], ariaHidden: "true", tabIndex: -1 },
         })
         .use(rehypeKatex)
         .use(rehypePrism, { ignoreMissing: true })

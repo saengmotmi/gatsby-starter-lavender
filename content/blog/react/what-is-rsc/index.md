@@ -194,9 +194,9 @@ Dan이 RSC를 설명하기 위해 만들었던 많은 자료 중에 가장 처�
 
 새로이 소개된 개념을 이해하기 위해 필요한 것은 ‘멘탈 모델’이다. 그 새로운 것의 정체가 무엇이고 기존 멘탈 모델과 어떻게 통합될 수 있는지를 보여주는 직관적인 무언가가 필요한 것이다.
 
-![alt text](image-8.png)
+![새로 추가된 서버 트리를 강조한 그림. 파일과 데이터베이스를 읽는 서버 트리가 기존 React 트리에 props를 넘긴다](image-8.png)
 
-![alt text](image-9.png)
+![클라이언트 트리를 강조한 그림. 클라이언트 트리는 첫 화면용 HTML과 상호작용용 자바스크립트로 나뉘어 나간다](image-9.png)
 
 기존의 리액트 컴포넌트를 ‘클라이언트 컴포넌트’라고 부르고, 새롭게 추가된 영역의 컴포넌트를 서버 컴포넌트라고 정의하고 있다. Dan은 RSC가 기존의 리액트의 무언가를 대체하는 것이 아니라 오히려 그 동안 할 수 없었던 무언가를 할 수 있도록 넓혀주는 개념임을 이 그림을 통해서 말하고 있다.
 
@@ -218,7 +218,7 @@ Dan이 RSC를 설명하기 위해 만들었던 많은 자료 중에 가장 처�
 
 이 글에서 가장 중요한 그림을 하나 꼽자면 바로 이것이다.
 
-![alt text](image.png)
+![서버 컴포넌트와 클라이언트 컴포넌트가 섞인 React 트리. 주황색이 서버, 파란색이 클라이언트다](image.png)
 
 Dan은 뼈-살 모델이라고 설명하기도 했던 부분인데, 간단히 요약하자면 Next.js 기준 RSC 아키텍처의 렌더링 사이클을 보면 1) 서버 컴포넌트가 먼저 렌더링 된다 2) 비동기 호출이 필요한 컴포넌트(ex. `suspense: true`, `use() hook` 등) 들은 fallback을 대신 그린 채 건너뛰고 단위 시간 내에 렌더링 가능한 부분부터 먼저 렌더링을 완료하고 첫 응답으로 보낼 HTML을 생성한다. 바꿔 말하자면 Suspense가 자연스럽게 서버 측 렌더링 경계가 되어주는 것이다.
 
@@ -250,7 +250,7 @@ https://react.dev/reference/react/use-client
 
 아무튼… 위에서 언급한 2단계 까지 수행되더라도 아직 상호작용 불가능한 서버 컴포넌트(서버 컴포넌트 내에서는 useState, useEffect, 이벤트 핸들러 등을 사용할 수 없다)와 클라이언트 컴포넌트의 정적인 버전(아직 하이드레이션 되기 전)만 렌더링 된 상태이다. 즉 그냥 HTML인 상태다.
 
-![alt text](image-1.png)
+![브라우저로 보낼 수 있게 직렬화한 React 트리. 서버 컴포넌트는 태그로 바뀌고 클라이언트 컴포넌트는 자리 표시만 남는다](image-1.png)
 
 그래도 이렇게 만들어진 HTML 청크와 앱 실행에 필요한 자바스크립트 번들이 함께 클라이언트에 전송되고 하이드레이션까지 일어나고 나면 정상적인 SPA 앱의 모양을 갖추게 된다. 이 청크는 기존의 renderToString을 대체하는 react-dom/server 의 `renderToPipeableStream`에 의해 스트리밍 형태로 전송된다.
 
@@ -344,7 +344,7 @@ const SUSPENSE_FALLBACK_START_DATA = "$!";
 
 위 스크립트의 바로 아래에 `S:0` & hidden 인 태그가 교체되어 화면에 보여지기를 기다리고 있는 중임을 확인할 수 있다. 참고로 HTML 태그의 hidden 속성([링크](https://developer.mozilla.org/ko/docs/Web/HTML/Global_attributes/hidden))은 해당 속성이 붙은 DOM 요소를 화면에 그리지 않는다.
 
-![alt text](image-4.png)
+![나중에 도착한 HTML 청크. id가 S:0인 div에 hidden이 붙어 있어 아직 화면에 보이지 않는다](image-4.png)
 
 첫 렌더링과 이후 청크의 교체 과정까지 이뤄지고 나면 같이 화면이 완성된다.
 
@@ -435,9 +435,9 @@ J0:["$","@1",null,{"children":["$","span",null,{"children":"Hello from server la
 
 실제로는 어떨까? Next.js Docs도 RSC를 기반으로 작성된 제품이므로 Network 탭을 열어보면 이러한 데이터 교환 과정을 확인할 수 있다. `/` 경로에 `?_rsc=` 라는 쿼리스트링(이 요상한 쿼리스트링에 대해서는 맨 마지막에 더 자세히 살펴보도록 한다)을 달아 요청을 보내면 위에서 살펴본 RSC Payload가 스트리밍 가능한 응답으로 내려오는 것을 확인할 수 있다.
 
-![alt text](image-5.png)
+![브라우저 개발자 도구의 요청 정보. nextjs.org 주소 뒤에 _rsc 쿼리스트링이 붙어 있다](image-5.png)
 
-![alt text](image-6.png)
+![RSC Payload의 내용. 줄마다 번호가 붙은 JSON 형태의 데이터가 이어진다](image-6.png)
 
 RSC Parser([링크](https://rsc-parser.vercel.app/))나 Demystifying React Server Components with NextJS 13 App Router([링크](https://demystifying-rsc.vercel.app/client-components/details/)) 같은 통해 좀 더 RSC Payload 관련하여 상세한 원리를 파악해볼 수 있으니 추가적으로 알아보고 싶다면 살펴보면 좋을 것 같다.
 
@@ -522,7 +522,7 @@ RSC의 관련 구현이 라우터와 함께 결합되어 있는 지점도 중요
 
 여기까지의 과정을 거치면 아래와 같은 서버 - 클라이언트가 완벽히 통합된 결과물의 화면이 그려지게 된다.
 
-![alt text](image-7.png)
+![브라우저에서 다시 만들어진 React 트리. 자리 표시만 있던 곳이 실제 클라이언트 컴포넌트로 채워졌다](image-7.png)
 
 ### 2-3) RSC From Scratch. Part 1: Server Components (Dan Abramov)
 
@@ -606,4 +606,4 @@ RSC는 기본적으로 `서버에서만` 실행되는 리액트 컴포넌트다.
 
 더 이상 내용 추가 안하겠다고 했는데... RSC를 활용한 SSR에 대한 전체 흐름이 담겨 있는 도표를 발견해서 덧붙이게 되었다. 이 그림은 Kent C.Dodds가 [RSC의 요청 흐름에 대해 정리한 도표](https://twitter.com/kentcdodds/status/1765769438132113779/photo/1)가 출처이다. 조금 복잡해보이지만 이 글에서 지금까지 다뤄온 내용들을 총 정리하는 목적으로 하나씩 따라가다보면 어렵지 않게 이해할 수 있을 것이라고 생각한다.
 
-![alt text](image-11.png)
+![RSC 요청 흐름도. 사용자, 브라우저, SSR, RSC 사이에서 첫 방문, 상태 변경, 액션 실행 때 오가는 요청과 응답을 보여 준다](image-11.png)

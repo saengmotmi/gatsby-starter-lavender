@@ -14,7 +14,7 @@ dev 브랜치 타겟의 [공식 문서](https://reactrouter.com/how-to/pre-rende
 
 ## 1. ‘라우터’는 프론트엔드 헤게모니의 최전선이다
 
-![alt text](image.png)
+![삼국지 지도 위에 세 군주가 나란히 그려진 게임 일러스트](image.png)
 
 최근 프론트엔드 생태계를 놓고 쭉 살펴보면 문득 ‘라우터’를 두고 꽤나 치열한 싸움이 벌어지고 있다는 생각도 듭니다. 제가 생각하는 주요 플레이어들을 나열해볼게요.
 
@@ -44,7 +44,7 @@ dev 브랜치 타겟의 [공식 문서](https://reactrouter.com/how-to/pre-rende
 
 라우터가 중요한 이유는 **길의 갈림길**에서 많은 일이 일어나기 때문입니다.
 
-![alt text](image-1.png)
+![파란 하늘 아래 좌회전, 우회전, 유턴 표지판이 한 기둥에 달려 있다](image-1.png)
 
 페이지에서 또 다른 페이지로 이동할 때 어떤 일이 일어나나요? 새롭게 이동해야 하는 미지의 페이지에서 필요한 정보를 받아오게 됩니다.
 
@@ -64,7 +64,7 @@ CSR의 경우에는 화면을 그리는데 필요한 json 데이터겠고요. �
 
 <p align="center">너무 좋은 발표이니 아직 안보셨다면 꼭 한번 봐주세요</p>
 
-![alt text](image-2.png)
+![네트워크 요청 비교. 전에는 요청이 하나씩 차례로 이어지고, 후에는 한꺼번에 나란히 나간다](image-2.png)
 
 좌측 스크린샷에서 보시는 것처럼 네트워크 요청이 직렬로 이루어져 네트워크 폭포수를 이루게 됩니다.
 
@@ -129,7 +129,7 @@ A 페이지를 진입하는 시점에 꼭 B에 대한 정보를 당장 받아올
 
 이게 무슨 소리일까요?
 
-![alt text](image-3.png)
+![클라이언트와 서버 사이의 네트워크 틈을 그린 그림. SPA가 틈 건너편의 서버로 요청을 보낸다](image-3.png)
 
 <p align="center">https://kentcdodds.com/blog/remix-the-yang-to-react-s-yin</p>
 
@@ -195,7 +195,7 @@ function MyComponent({children}) {
 
 이렇게 서버 경계를 넘은 가상돔 데이터는 화면에 끼워집니다.
 
-![alt text](image-4.png)
+![스트리밍 응답 HTML 두 조각. 왼쪽에는 id가 B:0인 template 자리가 있고, 오른쪽에는 그 자리를 채울 id가 S:0인 데이터가 있다](image-4.png)
 
 좌측 스크린샷을 보시면 `<!--$?--><!--/$-->` 라는 주석이 있고 그 사이에 `template[id="B:0"]` 이라는 식별자가 있습니다. 식별자를 기준으로 자리 표시자 안쪽에서 매칭되는 데이터를 교체해주는 것이고, 자리 표시자는 React 내부에 이미 정의되어 있습니다.
 
@@ -210,7 +210,7 @@ const SUSPENSE_FALLBACK_START_DATA = "$!";
 
 서버와 클라이언트가 RSC를 활용해 상호 협력하여 화면을 그리는 시나리오를 확인해보시죠.
 
-![alt text](image-5.png)
+![브라우저에서 다시 만들어진 React 트리. 서버 컴포넌트는 태그로만 남고, 클라이언트 컴포넌트 자리는 실제 컴포넌트로 돌아왔다](image-5.png)
 
 **[최초 렌더링]**
 
@@ -234,7 +234,7 @@ const SUSPENSE_FALLBACK_START_DATA = "$!";
 
 ## 3. 하지만 서버 컴포넌트에 ‘서버’가 꼭 필요하진 않을지도
 
-![alt text](image-6.png)
+![2024년 5월에 남긴 디스코드 메모. RSC를 빌드할 때 미리 그려 정적 사이트로 배포할 수 있을지 적었다](image-6.png)
 
 <p align="center">24.05 쯤에 썼던 메모. 이걸 결국 React Router에서 구현했다.</p>
 
@@ -287,7 +287,7 @@ export default function App({ data }) {
 
 에…아무튼 저는 마침 정적 페이지로 구성하면 좋을 행사 페이지 를 만들어야 했고 곧바로 사용해보았습니다.
 
-![alt text](image-7.png)
+![Future Conf 4th 행사 페이지. 참가자 도착 예정 시간표, 검색창, 참가자 카드가 있다](image-7.png)
 
 <p align="center">디자인은 v0에게 외주를 주어 보았습니다</p>
 
@@ -321,45 +321,45 @@ package.json은 아래와 같이 세팅하면 되고요. 핵심은
 }
 ```
 
-![alt text](image-8.png)
+![React Router 소스 코드 비교. 왼쪽은 build 명령, 오른쪽은 요청을 처리하는 react-router-serve다](image-8.png)
 
 그리고 빌드 결과는? 대실패로써? 덕분에 아래 PR이 만들어졌습니다.
 
 https://github.com/remix-run/react-router/pull/12161
 
-![alt text](image-9.png)
+![터미널의 빌드 실패 화면. 문자를 ByteString으로 바꿀 수 없다는 오류가 나온다](image-9.png)
 
 ㅋㅋ;;
 
 모든 것들이 정상적으로 진행되다가 loader에 JSON 데이터를 넣자마자 빌드가 터져서 조금 들여다보니 vite plugin에서 열어준 서버에서 아래와 같은 형태로 loader를 굽고, 그 값을 헤더에 담아 React Router 서버 런타임으로 넘겨줍니다.
 
-![alt text](image-10.png)
+![빌드 실패 화면. 한글이 그대로 든 X-React-Router-Prerender-Data 헤더 뒤에 ByteString 오류가 나온다](image-10.png)
 
 하지만 그 값에 한글과 같은 non-ASCII 문자가 들어있었고, 제대로 처리하지 못해 Node 런타임에서 에러가 발생한 것이었습니다. `encodeURI` 를 통해 아래와 같이 처리해주었더니 정상적으로 빌드할 수 있었습니다.
 
-![alt text](image-11.png)
+![수정한 뒤의 빌드 성공 화면. 헤더 값이 인코딩되어 있고 index.html이 만들어졌다](image-11.png)
 
 그러면 빌드 결과물을 살펴보겠습니다.
 
 일단 아래와 같은 파일들을 얻게 되는데요. 서버와 클라이언트 폴더로 나눠지는군요.
 
-![alt text](image-12.png)
+![빌드 결과 폴더. client에는 assets, _root.data, index.html이 있고 server에는 index.js가 있다](image-12.png)
 
 그리고 아무래도 엔트리포인트가 될 `/client/index.html` 을 살펴보지 않을 수 없겠죠?
 
-![alt text](image-13.png)
+![생성된 index.html의 앞부분. 스크롤 복원 스크립트와 라우트 정보가 들어 있다](image-13.png)
 
 첫 줄에 생성된 HTML들을 확인할 수 있고, 그 뒤로 React 번들이나 여러 청크들을 불러오는 코드가 보입니다.
 
 그리고 조금 더 내려보면… 이런 것들을 확인할 수 있는데요. 엥 이것이 무엇이냐? 앞에서 살펴본 RSC군요.
 
-![alt text](image-14.png)
+![index.html의 끝부분. 프로필 이미지마다 자리를 바꿔 넣는 스크립트가 줄지어 있다](image-14.png)
 
 아래와 같이 참가자들 프로필 이미지를 그리는데 Suspense를 사용한 곳이 있었고, 이 부분이 서버 컴포넌트 / 클라이언트 컴포넌트의 경계로 나누어진 것이었습니다.
 
 Static Prerendering의 경우 요청을 보내 받아올 서버가 없으니 HTML 하단에 미리 스크립트 태그로 RSC 렌더링 결과물을 꽃아두는 것으로 이해했습니다.
 
-![alt text](image-15.png)
+![참가자 카드 비교. 왼쪽은 template 자리가 있는 HTML, 오른쪽은 그 부분을 만든 Suspense와 Await 코드다](image-15.png)
 
 해당 스크립트들은 클라이언트 컴포넌트의 구성요소로써 HTML이 로드 되고 차례로 불려 프로필 카드에 들어가 있는 placeholder들을 대체하게 됩니다.
 
@@ -369,7 +369,7 @@ Static Prerendering의 경우 요청을 보내 받아올 서버가 없으니 HTM
 
 ### 여담) 요즘 대세는 디스코드
 
-![alt text](image-16.png)
+![Remix 디스코드의 contributing 채널. saengmotmi가 non-ASCII 문제를 고친 PR 12161을 소개하고 있다](image-16.png)
 
 스크린샷은 제 PR을 봐달라고 구걸하는 장면입니다 ㅎㅎ..
 

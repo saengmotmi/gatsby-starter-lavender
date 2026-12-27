@@ -198,7 +198,7 @@ globalStyle(`${content} .heading-anchor`, {
   opacity: 0,
 });
 
-globalStyle(`${content} :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor, ${content} .heading-anchor:focus-visible`, {
+globalStyle(`${content} :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor`, {
   opacity: 1,
 });
 
