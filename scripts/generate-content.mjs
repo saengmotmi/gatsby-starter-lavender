@@ -56,7 +56,9 @@ const IMAGE_PLACEHOLDER_QUALITY = 35;
 const IMAGE_PLACEHOLDER_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"]);
 const WEBP_SOURCE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png"]);
 // 압축 방식을 바꾸면 폴더 이름의 버전을 올려 예전 결과를 쓰지 않게 한다
-const WEBP_CACHE_DIR = path.join(ROOT, ".cache", "webp-v1");
+const WEBP_CACHE_DIR = path.join(ROOT, ".cache", "webp-v2");
+// 슬라이더는 그림을 높이 40rem까지만 보여 주므로, 고해상도 화면에 맞춘 두 배까지만 내보낸다
+const SLIDER_IMAGE_MAX_HEIGHT = 1280;
 
 let ogFontsPromise;
 const imagePlaceholderCache = new Map();
@@ -437,11 +439,42 @@ async function getImagePlaceholder(filePath) {
   return placeholderPromise;
 }
 
+/** 화면 캡처는 옆 픽셀과 색이 같은 곳이 많고, 사진과 그림은 거의 없다. */
+async function isPhotographic(source) {
+  const { data, info } = await sharp(source)
+    .flatten({ background: "#fff" })
+    .resize({ width: 800, withoutEnlargement: true })
+    .toColourspace("srgb")
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  let flat = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 1; x < width; x++) {
+      const at = (y * width + x) * channels;
+      let difference = 0;
+      for (let channel = 0; channel < channels; channel++) {
+        difference += Math.abs(data[at + channel] - data[at + channel - channels]);
+      }
+      if (difference <= 3) flat++;
+    }
+  }
+  return flat / (height * (width - 1)) < 0.2;
+}
+
 /**
- * 사진은 WebP 품질 90으로, 글자가 있는 캡처는 글자가 뭉개지지 않게 거의 무손실로 줄인다.
+ * 사진은 WebP 품질 85~90으로, 글자가 있는 캡처는 글자가 뭉개지지 않게 거의 무손실로 줄인다.
  * 캡처는 거의 무손실이어도 작고 사진은 두 배 넘게 커지므로, 크기 차이로 둘을 가린다.
+ * 결이 거친 그림은 크기 차이가 작아 캡처로 잘못 보이므로 픽셀을 먼저 확인한다.
  */
-async function encodeWebp(source, extension) {
+async function encodeWebp(original, extension, maxHeight) {
+  const source = maxHeight
+    ? await sharp(original).rotate().resize({ height: maxHeight, withoutEnlargement: true }).png().toBuffer()
+    : original;
+  if (extension === ".png" && (await isPhotographic(source))) {
+    return sharp(source).webp({ quality: 85, smartSubsample: true }).toBuffer();
+  }
+
   const lossy = await sharp(source).rotate().webp({ quality: 90, smartSubsample: true }).toBuffer();
   if (extension !== ".png") {
     return lossy;
@@ -452,17 +485,18 @@ async function encodeWebp(source, extension) {
 }
 
 /** 원본 옆에 WebP를 만들고 그 주소를 돌려준다. 10% 넘게 줄지 않으면 원본을 그대로 쓴다. */
-async function publishWebp({ filePath, publicSrc }) {
+async function publishWebp({ filePath, publicSrc }, maxHeight) {
   const extension = path.extname(filePath).toLowerCase();
   if (!WEBP_SOURCE_EXTENSIONS.has(extension)) {
     return publicSrc;
   }
 
   const source = await fs.readFile(filePath);
-  const cachePath = path.join(WEBP_CACHE_DIR, `${createHash("sha256").update(source).digest("hex")}.webp`);
+  const hash = createHash("sha256").update(source).digest("hex");
+  const cachePath = path.join(WEBP_CACHE_DIR, `${hash}${maxHeight ? `-h${maxHeight}` : ""}.webp`);
   let webp = await fs.readFile(cachePath).catch(() => null);
   if (!webp) {
-    webp = await encodeWebp(source, extension);
+    webp = await encodeWebp(source, extension, maxHeight);
     await fs.mkdir(WEBP_CACHE_DIR, { recursive: true });
     await fs.writeFile(cachePath, webp);
   }
@@ -562,9 +596,10 @@ function rewriteRelativeUrls(relativeDir) {
                 return;
               }
 
-              node.properties.src = await publishWebp(localImage);
+              const inSlider = parent.type === "element" && parent.tagName === "figure";
+              node.properties.src = await publishWebp(localImage, inSlider ? SLIDER_IMAGE_MAX_HEIGHT : undefined);
 
-              if (parent.type === "element" && parent.tagName === "figure") {
+              if (inSlider) {
                 parent.properties = {
                   ...parent.properties,
                   style: appendStyleDeclaration(
