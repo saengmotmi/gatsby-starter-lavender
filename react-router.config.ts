@@ -22,7 +22,8 @@ function getGeneratedPostPaths(): string[] {
 export default {
   ssr: false,
   prerender: ({ getStaticPaths }) => {
-    const defaultPaths = getStaticPaths();
+    // 글 주소처럼 슬래시로 끝내야 화면을 옮길 때 찾는 이름(/essay/_.data)으로 데이터가 만들어진다
+    const defaultPaths = getStaticPaths().map((staticPath) => (staticPath.endsWith("/") ? staticPath : `${staticPath}/`));
     const generatedPaths = getGeneratedPostPaths();
     return Array.from(new Set([...defaultPaths, ...generatedPaths]));
   },

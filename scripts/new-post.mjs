@@ -3,6 +3,8 @@ import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import process from "node:process";
 
+import { parsePostType, postTypeLabels } from "../app/lib/post-types.ts";
+
 const ROOT = process.cwd();
 const BLOG_DIR = path.join(ROOT, "content", "blog");
 
@@ -14,14 +16,15 @@ Usage:
   yarn new:post -- --type fleeting --slug cache-vs-network --title "짧은 메모" --description "요약"
 
 Options:
-      --type <article|fleeting> 글 유형 (기본값: article)
+      --type <tech|essay|fleeting> 글 종류 (기본값: tech)
+      --essay                 --type essay 축약 옵션
       --fleeting              --type fleeting 축약 옵션
   -c, --category <value>      카테고리 경로 (예: article, react)
   -s, --slug <value>          슬러그 경로 (예: my-first-post, react/server-components)
   -t, --title <value>         포스트 제목
   -d, --description <value>   포스트 설명
       --date <YYYY-MM-DD>     발행일 (기본값: 오늘)
-      --tags <csv>            태그 목록 (쉼표 구분, 기본값: Article)
+      --tags <csv>            태그 목록 (쉼표 구분, 기본값: 없음)
       --thumbnail <path>      썸네일 경로 (기본값: /thumbnails/hello-world.jpg)
       --draft                 draft: true로 생성
       --flat                  content/blog/<category>/<slug>.md 형태로 생성
@@ -78,18 +81,6 @@ function parseTags(rawTags) {
     .filter(Boolean);
 }
 
-function normalizePostType(rawType) {
-  const normalized = String(rawType || "article")
-    .trim()
-    .toLowerCase();
-
-  if (normalized === "article" || normalized === "fleeting") {
-    return normalized;
-  }
-
-  throw new Error(`type은 article 또는 fleeting 이어야 합니다: ${rawType}`);
-}
-
 function slugifyTitle(title) {
   const asciiSlug = String(title)
     .trim()
@@ -104,7 +95,7 @@ function slugifyTitle(title) {
 
 function parseArgs(argv) {
   const options = {
-    type: "article",
+    type: "",
     category: "",
     slug: "",
     title: "",
@@ -144,6 +135,9 @@ function parseArgs(argv) {
       case "--type":
         options.type = readValue(i, arg);
         i += 1;
+        break;
+      case "--essay":
+        options.type = "essay";
         break;
       case "--fleeting":
         options.type = "fleeting";
@@ -209,7 +203,7 @@ async function promptMissing(options) {
   };
 
   try {
-    options.type = normalizePostType(options.type);
+    options.type = parsePostType(options.type || (await ask(`종류(${Object.keys(postTypeLabels).join(", ")})`, "tech")));
 
     const defaultCategory = options.type === "fleeting" ? "fleeting" : "article";
     options.category = options.category || (await ask("카테고리", defaultCategory));
@@ -219,8 +213,7 @@ async function promptMissing(options) {
 
     options.title = options.title || (await ask("제목", `${options.date} 새 글 제목`));
     options.description = options.description || (await ask("설명", "여기에 한 줄 요약을 작성하세요"));
-    const defaultTags = options.type === "fleeting" ? "Fleeting" : "Article";
-    options.tags = options.tags || (await ask("태그(쉼표 구분)", defaultTags));
+    options.tags = options.tags || (await ask("태그(쉼표 구분, 없으면 Enter)"));
     options.thumbnail =
       options.thumbnail || (await ask("썸네일", "/thumbnails/hello-world.jpg"));
 
@@ -236,7 +229,7 @@ async function promptMissing(options) {
 }
 
 function validate(options) {
-  const type = normalizePostType(options.type);
+  const type = parsePostType(options.type);
   const defaultCategory = type === "fleeting" ? "fleeting" : "article";
   const category = normalizePathLike(options.category || defaultCategory);
   const slug = normalizePathLike(options.slug);
@@ -244,8 +237,7 @@ function validate(options) {
   const description = String(options.description).trim();
   const date = String(options.date).trim();
   const thumbnail = String(options.thumbnail).trim();
-  const parsedTags = parseTags(options.tags);
-  const tags = parsedTags.length > 0 ? parsedTags : [type === "fleeting" ? "Fleeting" : "Article"];
+  const tags = parseTags(options.tags);
 
   if (!category) {
     throw new Error("category가 비어 있습니다.");

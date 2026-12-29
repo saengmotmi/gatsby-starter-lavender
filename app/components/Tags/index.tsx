@@ -6,14 +6,20 @@ interface Props {
   tags?: string[];
 }
 
-const Tags = ({ tags }: Props) => (
-  <ul className={styles.tagList}>
-    {tags?.map((item) => (
-      <li className={styles.tag} key={item}>
-        {item}
-      </li>
-    ))}
-  </ul>
-);
+const Tags = ({ tags }: Props) => {
+  if (!tags?.length) {
+    return null;
+  }
+
+  return (
+    <ul className={styles.tagList}>
+      {tags.map((item) => (
+        <li className={styles.tag} key={item}>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 export default memo(Tags);

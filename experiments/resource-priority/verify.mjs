@@ -45,9 +45,9 @@ try {
     await page.locator('header [role=button]').click();
     await expect(page.locator('header [role=button]')).toHaveAttribute('aria-pressed', 'true');
     await page.locator('header [role=button]').click();
-    await page.getByRole('button', { name: 'Fleeting', exact: true }).click();
-    await expect(page).toHaveURL(/type=fleeting/);
-    await page.getByRole('button', { name: 'Article', exact: true }).click();
+    await page.getByRole('link', { name: 'Fleeting', exact: true }).click();
+    await expect(page).toHaveURL(/\/fleeting\/$/);
+    await page.getByRole('link', { name: 'All', exact: true }).click();
     await page.locator('a[href="/react/what-is-rsc/"]').first().click();
     await expect(page.locator('article h1').first()).toContainText('RSC');
     await page.evaluate(() => window.scrollTo(0, 1400));

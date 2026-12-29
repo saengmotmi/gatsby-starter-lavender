@@ -5,6 +5,14 @@
 [build.environment]
   NODE_VERSION = "24"
 
+# 탭이 주소 뒤에 ?type=을 붙이던 때 공유된 링크를 새 목록 주소로 보낸다
+[[redirects]]
+  from = "/"
+  query = { type = "fleeting" }
+  to = "/fleeting/"
+  status = 301
+  force = true
+
 # Netlify applies matching rules in order. Put defaults before specific policies
 # so the catch-all cannot replace immutable assets or the service-worker policy.
 [[headers]]

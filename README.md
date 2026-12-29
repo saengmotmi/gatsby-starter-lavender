@@ -44,11 +44,28 @@ yarn new:post -- \
   --slug my-first-post \
   --title "2026-02-21 새 글 제목" \
   --description "한 줄 요약" \
-  --tags "Article,React"
+  --tags "React"
+
+# 에세이
+yarn new:post -- --essay --slug my-essay --title "2026-02-21 에세이 제목" --description "한 줄 요약"
 
 # fleeting 전용 빠른 생성
 yarn new:post -- --fleeting --slug quick-note --title "짧은 메모" --description "한 줄 요약"
 ```
+
+## 글 종류
+
+글 머리말의 `type`으로 정합니다. 폴더와 주소는 종류와 상관없습니다.
+
+| `type` | 목록 | 고르는 기준 |
+| --- | --- | --- |
+| `tech` (기본값) | `/tech/` | 읽고 나서 기술이 남는 글 |
+| `essay` | `/essay/` | 읽고 나서 사람이나 생각이 남는 글 |
+| `fleeting` | `/fleeting/` | 짧은 메모 |
+
+- 홈(`/`)에는 `tech`와 `essay`를 함께 보여 주고, 날짜 옆에 종류를 적습니다. 목록에는 탭에 있는 말만 쓰고, `React` 같은 주제는 `tags`에 적어 글 화면에서 보여 줍니다.
+- 이전 글과 다음 글은 같은 종류끼리 이어집니다.
+- 예전 이름인 `article`은 `tech`로 봅니다. 그 밖의 값을 쓰면 빌드가 실패합니다.
 
 ## Analytics (GTM)
 

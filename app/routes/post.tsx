@@ -1,8 +1,11 @@
+import { Link } from "react-router";
+
 import ArticleNavigator from "~/components/ArticleNavigator";
 import Profile from "~/components/Profile";
 import Tags from "~/components/Tags";
 import Utterances from "~/components/Utterances";
 import { toDisplayTitle } from "~/lib/display-title";
+import { postTypeLabels, toListPath } from "~/lib/post-types";
 import { findPostByPath, getAdjacentPosts } from "~/lib/posts";
 import siteConfig from "~/lib/site-config";
 import { toAbsoluteUrl, toOgImageUrl } from "~/lib/urls";
@@ -157,6 +160,9 @@ export default function PostRoute({ loaderData }: Route.ComponentProps) {
           </h1>
           <div className={styles.articleMetadata}>
             <time dateTime={post.date}>{post.date}</time>
+            <Link className={styles.typeLink} to={toListPath(post.type)} prefetch="intent" viewTransition>
+              {postTypeLabels[post.type]}
+            </Link>
             <Tags tags={post.tags} />
           </div>
         </header>

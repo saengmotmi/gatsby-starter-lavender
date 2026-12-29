@@ -14,7 +14,7 @@ const server = await serveStatic(directory);
 
 let report;
 try {
-  const urls = posts.filter(({ type }) => type === "article").map(({ path }) => server.origin + encodeURI(path));
+  const urls = posts.filter(({ type }) => type !== "fleeting").map(({ path }) => server.origin + encodeURI(path));
   report = (await measureSites({ blog: urls }, { limit: Infinity })).blog;
 } finally {
   await server.close();

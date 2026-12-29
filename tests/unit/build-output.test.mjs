@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
+import { postLists, postTypeLabels } from "../../app/lib/post-types.ts";
+
 const BUILD = path.resolve("build/client");
 const read = (file) => fs.readFileSync(path.join(BUILD, file), "utf8");
 const posts = JSON.parse(fs.readFileSync("app/generated/posts.json", "utf8"));
@@ -19,6 +21,33 @@ test("모든 글의 이전/다음 링크는 같은 종류의 공개 글을 가�
     }
   }
   assert.ok(links > 0);
+});
+
+test("목록마다 정해진 종류의 공개 글만 빠짐없이 담고, 섞인 목록에만 종류를 적는다", () => {
+  for (const { path: listPath, types } of postLists) {
+    const html = read(`${listPath}index.html`);
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const listed = [...main.matchAll(/<a\b[^>]*\bitemProp="url"[^>]*>/gi)].map(([tag]) => decodeURIComponent(tag.match(/href="([^"]+)"/)[1]));
+    const expected = published.filter((post) => types.includes(post.type));
+    assert.ok(expected.length > 0, listPath);
+    assert.deepEqual(listed.sort(), expected.map((post) => post.path).sort(), listPath);
+    for (const type of ["tech", "essay"]) {
+      const labels = main.split(`<span>${postTypeLabels[type]}</span>`).length - 1;
+      assert.equal(labels, types.length > 1 ? expected.filter((post) => post.type === type).length : 0, `${listPath} ${type}`);
+    }
+    assert.match(html, /<h1\b/, listPath);
+    assert.ok(html.includes(`aria-current="page"`), listPath);
+    assert.ok(fs.existsSync(path.join(BUILD, listPath, "_.data")), listPath);
+  }
+});
+
+test("글 화면의 종류는 같은 종류의 목록으로 이어지고, 태그에 되풀이되지 않는다", () => {
+  for (const post of published) {
+    const header = read(`${post.path}index.html`).match(/<article\b[\s\S]*?<\/header>/)[0];
+    const label = postTypeLabels[post.type];
+    assert.match(header, new RegExp(`<a[^>]*href="/${post.type}/"[^>]*>${label}</a>`), post.path);
+    assert.doesNotMatch(header, /<li[^>]*>(?:Article|Tech|Essay|Fleeting)<\/li>/, post.path);
+  }
 });
 
 test("draft와 비공개 글은 빌드 결과물에 남지 않는다", () => {
@@ -61,7 +90,7 @@ test("사이트맵 주소는 모두 인코딩되어 있고 공개 글을 빠짐�
   assert.deepEqual(locs.filter((loc) => !/^[\x21-\x7e]+$/.test(loc)), []);
   assert.deepEqual(
     locs.map((loc) => decodeURI(new URL(loc).pathname)).sort(),
-    ["/", ...published.map((post) => post.path)].sort()
+    [...postLists.map((list) => list.path), ...published.map((post) => post.path)].sort()
   );
 });
 
