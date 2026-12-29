@@ -29,12 +29,13 @@ pages
 └── posts
     ├── index.js
     ├── [id].js
-    └── [category].js
+    └── category
+        └── [category].js
 ```
 
 이 중 `_app.js`, `_document.js`는 Next에서 특수한 기능을 담당하는 파일이다. `_app.js`는 `pages` 디렉토리 내의 모든 페이지에서 공통으로 사용되는 컴포넌트를 정의하는 파일이다. `_document.js`는 `pages` 디렉토리 내의 모든 페이지에서 공통으로 사용되는 HTML 문서를 정의하는 파일이다. `_app.js`와 `_document.js`에 대한 자세한 설명은 [공식문서](https://nextjs.org/docs/advanced-features/custom-app)를 참고하자.
 
-`index.js`, `about.js`, `posts/index.js`, `posts/[id].js`, `posts/[category].js`는 모두 라우터를 정의하는 파일이다. `index.js`는 `/` 경로로 접근했을 때 렌더링되는 페이지를 정의한다. `about.js`는 `/about` 경로로 접근했을 때 렌더링되는 페이지를 정의한다. `posts/index.js`는 `/posts` 경로로 접근했을 때 렌더링되는 페이지를 정의한다. `posts/[id].js`는 `/posts/:id` 경로로 접근했을 때 렌더링되는 페이지를 정의한다. `posts/[category].js`는 `/posts/:category` 경로로 접근했을 때 렌더링되는 페이지를 정의한다.
+`index.js`, `about.js`, `posts/index.js`, `posts/[id].js`, `posts/category/[category].js`는 모두 라우터를 정의하는 파일이다. `index.js`는 `/` 경로로 접근했을 때 렌더링되는 페이지를 정의한다. `about.js`는 `/about` 경로로 접근했을 때 렌더링되는 페이지를 정의한다. `posts/index.js`는 `/posts` 경로로 접근했을 때 렌더링되는 페이지를 정의한다. `posts/[id].js`는 `/posts/:id` 경로로 접근했을 때 렌더링되는 페이지를 정의한다. `posts/category/[category].js`는 `/posts/category/:category` 경로로 접근했을 때 렌더링되는 페이지를 정의한다.
 
 하지만 곰곰 생각해보면 이런 코드들은 그 자체로는 그냥 자바스크립트 파일일 뿐 어떤 마법을 부리는 존재들이 아니다. 결국 Next.js 내부의 어떤 동작들로 인해 동작하게 되는 것이고, 이 쯤에서 `프레임워크`에 대해 설명해야 한다.
 
@@ -49,7 +50,7 @@ Next.js를 처음 처음 접했을 때 가장 당황스러웠던 부분은 도�
 React가 우리가 보는 화면을 그리는 실질적인 코드는 아래와 같은 한 줄 때문이고, 심지어 지우면 빈 HTML만 열리는 걸 확인할 수도 있다.
 
 ```tsx
-ReactDOM.createRoot().render(document.getElementById("root"), <App />);
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 ```
 
 하지만 Next.js는 다르다. 너무 많은 것들이 숨겨져 있어서 분명 우리가 작성하는 건 React 코드이긴 한데, React를 잘 알아도 코드가 어디서 시작하는지는 확인할 수 없다. `react-router-dom` 을 깔지도 않았는데 라우팅이 저절로 일어난다. 도대체 왜 라우트는 `pages` 이하의 폴더에 작성해야 하는걸까? `api` 폴더 이하에 있는 파일들은 왜 API가 되는걸까?
@@ -97,7 +98,7 @@ ReactDOM.createRoot(container).render(
 );
 ```
 
-이러한 코드를 머릿속에 넣고 다시 Next.js의 코드를 보면, 어떤 동작을 하는지 이해할 수 있을 것이다. `_app.js`나 `_document.js`의 특수함은 미리 예약된 파일명을 가지고 분기를 태우는 것이고, `getServerSideProps`이나 `getInitialProps`와 같은 함수들 또한 pages에 불러온 모듈의 export를 들여다보고 미리 예약해둔 이름의 함수가 있으면, 그 함수를 실행시키는 것이다.
+이러한 코드를 머릿속에 넣고 다시 Next.js의 코드를 보면, 어떤 동작을 하는지 이해할 수 있을 것이다. `_app.js`나 `_document.js`의 특수함은 미리 예약된 파일명을 가지고 분기를 태우는 것이고, `getServerSideProps`이나 `getStaticProps`와 같은 함수들 또한 pages에 불러온 모듈의 export를 들여다보고 미리 예약해둔 이름의 함수가 있으면, 그 함수를 실행시키는 것이다. `getInitialProps`는 export 대신 페이지 컴포넌트에 정적 메서드로 붙어 있는지를 본다.
 
 아래 컨셉 코드를 살펴보자. 가장 간단한 SSR을 구현한다면 프론트엔드 페이지를 서빙하는 서버는 대략 이런 형태일 것이다.
 
@@ -165,7 +166,7 @@ app.listen(5500, () => {
 if (isSSR && !cachedHTML) {
   const result = ReactDOM.renderToString(<About />);
   const initialData = { name: "ssr" };
-  const preRenderedProps = await About.getServerSideProps(initialData);
+  const preRenderedProps = await About.getInitialProps(initialData);
 
   indexHTML = indexHTML
     .replace(
@@ -186,7 +187,7 @@ const About = (props: any) => {
 
 export default About;
 
-About.getServerSideProps = async (data: any) => {
+About.getInitialProps = async (data: any) => {
   data.hi = "ssr data";
   return data;
 };

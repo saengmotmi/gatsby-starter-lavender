@@ -6,6 +6,8 @@ tags: [React, Nextjs, Development]
 thumbnail: /thumbnails/hello-world.jpg
 ---
 
+> **2026-12-29 고침.** IPC 서버가 워커에게 일을 시킨다고 적었던 부분의 방향이 반대여서 고쳤다.
+
 ## Next.js 13에서 왜 IPC 서버를 추가 구현했을까?
 
 사실 처음에 이 이슈로 파고들게 된 경위는 최근 새롭게 발표된 Server Actions 가 내부적으로 도대체 어떻게 동작하는건지 감도 안잡혀서 관련한 구현을 찾아보려고 했던 게 시작이었다. 하지만 Next.js는 React와 다르게 RFC로 미리 공개하고 작업하기 보다는 내부에서 뚝딱 뚝딱 만들어서 갑자기 짠! 하거나 트위터에서 관련 개발자들이 주절대는 내용으로 흘러나오는 것들이 대부분인 듯 했고 진척은 지지부진 했다.
@@ -43,7 +45,7 @@ this.renderWorkersPromises = new Promise<void>(async (resolveWorkers) => {
     // 생략
 ```
 
-`IPC(Inter-Process Communication)`는 여기서 처음 접한 개념인데, 약어를 풀어보았을 때 볼 수 있듯 프로세스 간 통신을 중개하는 방식의 하나이다. 이전에는 단일 프로세스에서 요청을 받고 응답을 내보내는 방식이었다면, 이제는 IPC 서버를 중심으로 개별 Worker에서 목적에 맞는 작업을 수행하면서, 필요할 경우 IPC 서버를 통해 다른 Worker에 요청을 보내는 방식으로 동작하게 된다. 현재 코드 상으로는 각 라우트 방식마다 독립적인 Worker를 생성하고 그 결과물을 IPC 서버를 통하여 주고 받는 방식으로 되어 있다.
+`IPC(Inter-Process Communication)`는 여기서 처음 접한 개념인데, 약어를 풀어보았을 때 볼 수 있듯 프로세스 간 통신을 중개하는 방식의 하나이다. 이전에는 단일 프로세스에서 요청을 받고 응답을 내보내는 방식이었다면, 이제는 메인 서버가 요청을 받아 개별 Worker에 넘기고 Worker가 목적에 맞는 작업을 수행하면서, 필요할 경우 IPC 서버를 통해 메인 서버의 메서드를 부르는 방식으로 동작하게 된다. 현재 코드 상으로는 각 라우트 방식마다 독립적인 Worker를 생성하고, 요청과 응답은 메인 서버와 Worker가 HTTP로 직접 주고 받는 방식으로 되어 있다.
 
 다시 `/server-ipc/index.ts`를 들여다보면 Node.js의 API를 직접 사용하여 Worker를 생성하지 않고 `jest-worker`를 사용한 것이 인상적이다. https://github.com/jestjs/jest/tree/main/packages/jest-worker 여기서 읽어봐도 딱히 특별한 점은 잘 모르겠지만 아무튼 Worker를 생성하고 관리하는 차원에서 이런저런 편의 기능을 제공하나보다.
 
@@ -167,7 +169,7 @@ child.on("message", (msg) => {
 
 아무튼 이차저차 해서 워커를 등록한 뒤 아래 코드와 같이 앞에서 세팅된 `renderWorkersPromises`를 일단 먼저 해소하고 값을 비운 뒤(일단), renderKind(`app` or `pages`) 플래그로 분기를 태워 적당한 Worker를 호출한다.
 
-아래 `generateRoutes` 쪽 코드를 보면 `renderWorkersPromises`가 최초 해소되는 지점에서 IPC 서버와 워커들이 등록된다. 그 다음 요청을 받은 IPC는 각 renderKind에 맞는 로직을 워커에 명령하고 응답을 다시 `invokeRes`에 돌려준다. 최종 결과물은 `this.streamResponseChunk`로 쌓이게 된다.
+아래 `generateRoutes` 쪽 코드를 보면 `renderWorkersPromises`가 최초 해소되는 지점에서 IPC 서버와 워커들이 등록된다. 그 다음 요청을 받은 메인 서버는 각 renderKind에 맞는 워커에 요청을 그대로 보내고 응답을 `invokeRes`로 돌려받는다. 최종 결과물은 `this.streamResponseChunk`로 쌓이게 된다.
 
 ```ts
 // packages/next/src/server/next-server.ts (generateRoutes)

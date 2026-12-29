@@ -6,6 +6,8 @@ tags: [React, Nextjs, Development, RSC, React Router, Fizz, Flight, SSR]
 thumbnail: /thumbnails/hello-world.jpg
 ---
 
+> **2026-12-29 고침.** 처음에는 Flight가 Fizz의 `renderToPipeableStream`과 묶여 스트리밍을 구현한다고 설명했는데, 둘은 이름만 같은 다른 함수를 쓰고 따로 동작한다. Fizz 없이 Flight만 쓰는 경우와 브라우저에서 HTML 조각을 끼워 넣는 방식에 대한 설명, 예제 코드도 함께 고쳤다.
+
 그동안 `RSC(React Server Components)`와 `Streaming SSR`에 대한 기술 포스팅을 해왔다.
 
 - [2023-10-24 "처음부터 RSC가 있었으면 됐잖아?"](https://saengmotmi.netlify.app/react/rsc_and_isomorphic/)
@@ -52,7 +54,7 @@ RSC와 Streaming SSR은 근 몇년 간 React 생태계의 가장 큰 아젠다�
 >
 > `Fizz` is a renderer for Server Side Rendering React. The same code that runs in the client (browser or native) is run on the server to produce an initial view to send to the client before it has to download and run React and all the user code to produce that view on the client.
 >
-> _(Fizz는 서버 사이드 렌더링 React를 위한 렌더러입니다. 클라이언트(브라우저 또는 네이티브)에서 실행되는 것과 동일한 코드가 서버에서 실행되어 클라이언트에 전송할 초기 뷰를 생성하고, 클라이언트에서 해당 뷰를 생성하기 위한 모든 사용자 코드를 다운로드하고 실행해야 합니다.)_
+> _(Fizz는 서버 사이드 렌더링 React를 위한 렌더러입니다. 클라이언트(브라우저 또는 네이티브)에서 실행되는 것과 동일한 코드를 서버에서 실행해 클라이언트에 전송할 초기 뷰를 생성합니다. 클라이언트가 React와 모든 사용자 코드를 다운로드하고 실행해서 그 뷰를 직접 만들기 전에 먼저 보여주기 위해서입니다.)_
 >
 > `Flight` is a renderer for React Server Components. These are components that never run on a client. The output of a React Server Component render can be a React tree that can run on the client or be SSR'd using `Fizz`.
 >
@@ -86,9 +88,9 @@ Fizz와 Flight는 React 내부적으로 Streaming SSR과 RSC 구현체를 구분
 
 - **React Flight**:
 
-  - RSC를 위한 JSON 직렬화(RSC Payload) 및 스트리밍 메커니즘. 그러니까 1) 가상돔을 RSC Payload로 직렬화 하는 메커니즘 + 2) Fizz(renderToPipeableStream)와 묶어 구현 중이다.
+  - RSC를 위한 JSON 직렬화(RSC Payload) 및 스트리밍 메커니즘. 그러니까 1) 가상돔을 RSC Payload로 직렬화 하는 메커니즘 + 2) 그 결과를 준비되는 대로 나누어 보내는 메커니즘이다. 스트리밍은 Fizz를 거치지 않고 `ReactFlightServer`에 따로 구현되어 있다.
 
-  - 비동기 렌더링이므로 `renderToPipeableStream`을 사용하지만, 번들러와 결합해야 서버 전용 컴포넌트를 지원할 수 있으므로([ESM 기반 구현체](https://github.com/facebook/react/pull/26889)도 있으므로 엄밀히 말하면 꼭 번들러가 필요한 건 아니지만), 번들러와 결합된 구현체(ex. `react-dom-server-webpack`)를 사용하게 됨.
+  - 비동기 렌더링이므로 여기에도 `renderToPipeableStream`이 있지만 Fizz의 것과는 이름만 같은 다른 함수임. 번들러와 결합해야 서버 전용 컴포넌트를 지원할 수 있으므로([ESM 기반 구현체](https://github.com/facebook/react/pull/26889)도 있으므로 엄밀히 말하면 꼭 번들러가 필요한 건 아니지만), 번들러와 결합된 구현체(ex. `react-server-dom-webpack`)에 들어 있는 것을 사용하게 됨.
 
   - Flight를 통해 진행되는 RSC의 구현은 대체로 예전에 RSC를 설명하기 위해 작성했던 포스팅([링크](https://saengmotmi.netlify.app/react/what-is-rsc/#2-%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%EB%A1%9C-%EB%B6%80%ED%84%B0-%EC%96%BB%EC%9D%80-%EC%97%AC%EB%9F%AC%EA%B0%80%EC%A7%80-%EC%9E%90%EB%A3%8C%EB%93%A4))에서 다루고 있다.
 
@@ -96,9 +98,9 @@ Fizz와 Flight는 React 내부적으로 Streaming SSR과 RSC 구현체를 구분
 
 다시 한번 정리해보자면,
 
-- `Flight` 없이 `Fizz`만 쓸 수 있다. RSC를 안쓰고 Streaming SSR만 쓰는 경우가 이에 해당한다. (ex. React Router v7의 SSR, Static Pre-rendering)
+- `Flight` 없이 `Fizz`만 쓸 수 있다. RSC를 안쓰고 Streaming SSR만 쓰는 경우가 이에 해당한다. (ex. React Router v7의 SSR, Static Pre-rendering) 다 끝날 때까지 기다렸다가 HTML을 한 방에 쏴주는 `renderToString`도 React 18부터는 내부에서 Fizz를 쓴다.
 
-- `Fizz` 없이 `Flight`만 쓸 수 있다. RSC를 쓰지만 굳이 모든 비동기 렌더링이 다 끝날 때까지 기다렸다가 HTML을 한 방에 쏴주는 경우가 이에 해당한다. 하지만 굳이 그렇게 할 이유가 없기에 일반적인 케이스는 아닐 것이다.
+- `Fizz` 없이 `Flight`만 쓸 수 있다. 서버는 HTML 없이 RSC Payload만 보내고, 브라우저가 그걸 받아 화면을 그리는 경우가 이에 해당한다. (ex. Next.js App Router에서 페이지를 이동할 때) 하지만 첫 화면까지 이렇게 하면 자바스크립트가 실행될 때까지 빈 화면이 보이기 때문에, 첫 화면은 Fizz와 함께 쓰는 것이 일반적인 케이스일 것이다.
 
 ## 3. 오개념 바로잡기
 
@@ -130,9 +132,9 @@ const html = renderToString(reactNode, options?)
 
 - 이후 Suspense의 렌더링이 끝나더라도 HTML에 대한 GET 요청이 종료되었으므로 이걸 클라이언트에 넘겨줄 수 있는 방법이 없다.
 
-참고로 이제 Next.js에서는 HTML을 리턴해야 하는 케이스이지만 Suspense는 지원해야 하는 상황 등을 고려하여 `renderToPipeableStream`을 감싼 헬퍼 함수([링크](https://github.com/vercel/next.js/blob/7a47ed5123b8dac03e9483cb823e224370da2667/packages/next/src/server/render.tsx#L129-L133))를 만들어 쓰고 있다.
+참고로 이제 Next.js에서는 HTML을 리턴해야 하는 케이스이지만 Suspense는 지원해야 하는 상황 등을 고려하여 `renderToReadableStream`(웹 표준 스트림을 쓰는 버전)을 감싼 헬퍼 함수([링크](https://github.com/vercel/next.js/blob/7a47ed5123b8dac03e9483cb823e224370da2667/packages/next/src/server/render.tsx#L129-L133))를 만들어 쓰고 있다.
 
-renderToPipeableStream을 쓰는 것은 동일하지만 스트림이 `allReady`가 될 때까지 기다렸다가 결과물만 HTML만 변환해주는 방식이다.
+스트리밍 API를 쓰는 것은 동일하지만 스트림이 `allReady`가 될 때까지 기다렸다가 결과물만 HTML만 변환해주는 방식이다.
 
 ```ts
 async function renderToString(element: React.ReactElement) {
@@ -173,8 +175,8 @@ const app = express();
 app.get("/", (req, res) => {
   // React 요소를 서버 사이드 렌더링할 때
   const stream = renderToPipeableStream(<App />, {
-    // 모든 React 트리가 준비되면 호출
-    onAllReady() {
+    // Suspense 바깥의 첫 화면(shell)이 준비되면 호출
+    onShellReady() {
       // 헤더 설정 후 response로 파이핑
       res.setHeader("Content-Type", "text/html");
       stream.pipe(res); // 클라이언트로 응답이 청크 단위로 전송 됨
@@ -206,7 +208,7 @@ app.listen(3000, () => {
 
 아무튼 서버 전용 컴포넌트를 렌더링 하려면 번들러와의 통합이 필요하다. 요약하자면,
 
-- RSC의 가상돔은 직렬화를 고려해야 하기 때문에 `$$typeof`에 함수 컴포넌트를 직접 넣을 수 없기 때문.
+- RSC의 가상돔은 직렬화를 고려해야 하기 때문에 `type`에 함수 컴포넌트를 직접 넣을 수 없기 때문.
 
 - 대신 번들러가 청킹해준 자바스크립트 파일에 대한 레퍼런스(경로)를 대신 넣어둔다.
 
@@ -243,18 +245,22 @@ function createFromFetch<T>(
 ```
 
 ```js
-import React from "react";
+import React, { use } from "react";
 import { createFromFetch } from "react-server-dom-webpack/client";
 
-async function App() {
-  const response = await fetch("/rsc");
-  const serverResponse = createFromFetch(response);
+// 응답을 기다리지 않고 Promise 그대로 넘긴다
+const serverResponse = createFromFetch(fetch("/rsc"));
 
+function ServerContent() {
+  return use(serverResponse);
+}
+
+function App() {
   return (
     <div>
       <h1>Client</h1>
       <React.Suspense fallback={<p>Loading...</p>}>
-        {serverResponse.readRoot()}
+        <ServerContent />
       </React.Suspense>
     </div>
   );
@@ -265,7 +271,7 @@ export default App;
 
 `react`와 `react-dom` / `react-native` 등을 분리할 정도로 추상화 레이어를 열심히 나누는 React에서 `Webpack` 이라는 세부적인 번들러를 언급하는 식의 구현을 추가한 걸까?
 
-왜냐하면 기본적으로 제공되는 `ReactDOMServer.renderToPipeableStream`은 RSC의 세부 구현에 대해 모르기 때문이다. 따라서 가상돔 스트림 응답을 줄 때 번들러에 대한 정보를 함께 녹여서 제공할 수 없다.
+왜냐하면 기본적으로 제공되는 `ReactDOMServer.renderToPipeableStream`은 HTML을 만드는 Fizz의 함수라서 RSC의 세부 구현에 대해 모르기 때문이다. 가상돔을 스트림으로 내보내지도 않고, 번들러에 대한 정보를 받는 자리도 없다.
 
 ```js
 function renderToPipeableStream(
@@ -279,7 +285,7 @@ function renderToPipeableStream(
 }
 ```
 
-그래서 번들러랑 결합된 형태의 renderToPipeableStream 이 필요하다. `react-server-dom-webpack`에서 제공하는 renderToPipeableStream의 구현을 보자. 예상대로 `webpackMap` 라는 정보를 추가로 받고 있다.
+그래서 번들러랑 결합된 함수가 따로 필요하다. `react-server-dom-webpack`에서 제공하는 renderToPipeableStream의 구현을 보자. Fizz의 것과 이름은 같지만 HTML 대신 RSC Payload를 내보내는 함수이고, 예상대로 `webpackMap` 라는 정보를 추가로 받고 있다.
 
 ```js
 function renderToPipeableStream(
@@ -296,13 +302,15 @@ function renderToPipeableStream(
 }
 ```
 
-그리고 `createRequest` 라는 함수는 `react-server-dom-webpack`에서 제공하는 함수로, RSC의 가상돔을 직렬화하는 역할을 하므로, 이 함수를 통해야만 비로소 React의 렌더링이 RSC를 지원할 수 있게 된다.
+그리고 `createRequest` 라는 함수는 `react-server` 패키지의 `ReactFlightServer`에서 가져온 함수로, RSC의 가상돔을 직렬화하는 역할을 하므로, 이 함수를 통해야만 비로소 React의 렌더링이 RSC를 지원할 수 있게 된다.
 
 ### 3-3) Fizz에는 renderToPipeableStream만 있는 것이 아니다
 
 위에서 Fizz에 렌더링을 끊어서 보여주는 서버 측 로직과 그것에 더하여 이를 받아주는 클라이언트 로직도 있다고 언급했다. 어찌보면 당연한 것이, 조각조각 날아오는 것들을 한 덩어리로 만들기 위해서는 클라이언트에서 적절히 처리해줄 수 밖에 없다.
 
-클라이언트 측 처리는 아래와 같이 세 단계로 나뉜다. 전반적인 흐름을 알고 싶다면 앞서 언급한 [포스팅](https://saengmotmi.netlify.app/react/streaming_ssr/)을 참고하면 된다.
+기본적으로는 HTML 조각과 함께 끼워 보내는 `<script>`가 이 일을 한다. 조각이 도착하면 스크립트가 바로 실행되면서 fallback이 있던 자리를 새로 온 내용으로 바꾼다. 전반적인 흐름을 알고 싶다면 앞서 언급한 [포스팅](https://saengmotmi.netlify.app/react/streaming_ssr/)을 참고하면 된다.
+
+React 코드에는 이 스크립트를 HTML에 끼워 넣는 대신 파일 하나로 따로 불러와 처리하는 방식(External Runtime)도 들어 있다. 아직 실험 단계이지만 하는 일은 같으니 이쪽 코드를 살펴보자. 클라이언트 측 처리는 아래와 같이 세 단계로 나뉜다.
 
 1. **Fizz 데이터 초기화**: 클라이언트에서 completeBoundary, completeSegment 같은 React Fizz 메서드와 상호작용하기 위한 글로벌 설정.
 
@@ -318,7 +326,7 @@ function renderToPipeableStream(
 
 #### 1. 초기화
 
-Fizz 데이터는 서버에서 `<template>` 태그를 통해 스트리밍됩니다. 이 태그들이 DOM에 추가되면, 해당 데이터를 파싱하여 React 클라이언트가 처리할 수 있도록 합니다.
+이 방식에서 Fizz 데이터는 서버에서 `<template>` 태그를 통해 스트리밍됩니다. 이 태그들이 DOM에 추가되면, 해당 데이터를 파싱하여 React 클라이언트가 처리할 수 있도록 합니다.
 
 - 현재 DOM의 `<body>`에서 이미 존재하는 `template` 태그를 찾아 처리합니다.
 
@@ -419,7 +427,7 @@ function installFizzInstrObserver(target: Node) {
 
 - `Fizz`는 React의 서버 측 렌더링을 위한 HTML 스트리밍 메커니즘이다.
 
-- `Flight`는 RSC를 위한 JSON 직렬화 및 Fizz를 통하여 구현한 스트리밍 메커니즘이다.
+- `Flight`는 RSC를 위한 JSON 직렬화 및 스트리밍 메커니즘이다. Fizz와는 따로 동작하고, HTML이 필요할 때 Flight의 결과를 Fizz에 넘겨 HTML로 바꾼다.
 
 다음 글에서는 Next.js 이외의 구현체인, `React Router`(Remix)의 `Single Fetch`([링크](https://remix.run/docs/en/main/guides/single-fetch))를 통해 Fizz 구현체에 대해 좀 더 자세히 알아보고, 향후 React Router에서 RSC가 구현된다면 어떤 방식으로 구현될지에 대해 알아보게 될 것 같다.
 

@@ -29,7 +29,7 @@ export const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 ```
 
-Next.js에서 `useLayoutEffect`를 사용할 때는 주의해야 합니다. 왜냐하면 useLayoutEffect는 서버 환경에서 실행되지 않기 때문이죠. 그렇다고 `useEffect`가 아예 실행되지 않는 건 곤란하니 삼항연산자로 서버 환경일 경우 useEffect로 동작하도록 처리합니다. 동형 컴포넌트라는 제약을 잘 지켜냈다고 볼 수 있겠군요.
+Next.js에서 `useLayoutEffect`를 사용할 때는 주의해야 합니다. useLayoutEffect와 `useEffect` 모두 서버 환경에서는 실행되지 않는데, useLayoutEffect를 쓰면 서버가 그린 화면과 실제 화면이 달라 보일 수 있다며 React가 경고를 띄우기 때문이죠. 그래서 삼항연산자로 서버 환경일 경우 경고가 없는 useEffect를 대신 쓰도록 처리합니다. 동형 컴포넌트라는 제약을 잘 지켜냈다고 볼 수 있겠군요.
 
 약간의 어려움은 있었지만 이정도면 썩 나쁘지 않게 처리가 된 것 같습니다. 그렇다면 이건 어떨까요?
 

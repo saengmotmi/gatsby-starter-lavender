@@ -109,7 +109,7 @@ DB에 요청이 들어왔을 때부터 스토리지 엔진까지 어떻게 돌�
 
 ![디스코드 메모. 데코레이터를 수집하는 Nest.js의 metadata-scanner.ts와 nest-factory.ts 링크를 남겨 두었다](image-1.png)
 
-2번을 이해하기 위해 Nest.js 내부의 실제 구현도 살짝 들춰봤다. `Next.js`를 열심히 들추고 다니던 습관이 큰 도움이 되었다. 사실 이 부분도 작년 말 쯤 `DI(Dependency Injection)`에 관심이 생겨서 `infersify`랑 `reflect-metadata`를 찾아보았고, 그 김에 `Proxy`와 `Reflection`이 어떻게 동작하는지 공부했던 기억이 있어 이해에 도움을 받을 수 있었다.
+2번을 이해하기 위해 Nest.js 내부의 실제 구현도 살짝 들춰봤다. `Next.js`를 열심히 들추고 다니던 습관이 큰 도움이 되었다. 사실 이 부분도 작년 말 쯤 `DI(Dependency Injection)`에 관심이 생겨서 `inversify`랑 `reflect-metadata`를 찾아보았고, 그 김에 `Proxy`와 `Reflection`이 어떻게 동작하는지 공부했던 기억이 있어 이해에 도움을 받을 수 있었다.
 
 앞에서 레이어드 아키텍처 관련해서 파악했던 내용들을 Nest.js의 구조와 연결지으며 다시 한번 정리하니 이해가 더 잘 되었고, 그간의 노력과 시간이 이렇게 연결되어 가는 것을 보니 뿌듯한 기분이 들었다. 음, 나 이제 강의 없이도 혼자 잘 공부해나갈 수 있는 근력이 생겼군. 약간은 개발자가 됐을지도?
 

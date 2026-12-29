@@ -99,7 +99,7 @@ documents:
   - "src/**/*.{ts,graphql}"
   - "!src/**/*.generated.ts"
 generates:
-  src/types.ts:
+  src/baseTypes.ts:
     - typescript
   src/:
     preset: near-operation-file
@@ -117,7 +117,7 @@ generates:
 
 근데 에러가 발생했네요?
 
-살펴보니 `batch`, `sessionSchedules`, `student` 라는 쿼리 이름이 중복되나보군요. 애초에 Apollo에서 쿼리 이름을 기반으로 캐싱을 하기 때문에 쿼리 이름은 겹치면 안됩니다. 쿼리 이름끼리 겹치지 않도록 적절히 수정해주고 다시 시도해보겠습니다.
+살펴보니 `batch`, `sessionSchedules`, `student` 라는 쿼리 이름이 중복되나보군요. 쿼리 이름을 기반으로 타입과 훅의 이름을 만들어내기 때문에 쿼리 이름은 겹치면 안됩니다. 쿼리 이름끼리 겹치지 않도록 적절히 수정해주고 다시 시도해보겠습니다.
 
 <div align="center"><img alt="yarn generate 실패 화면. batch, sessionSchedules, student 쿼리의 이름이 겹친다는 오류가 나온다" src="./images/codegen2.png" /></div>
 
@@ -148,7 +148,7 @@ export const GET_LOADING_STATE = gql`
 
 앞서 `near-operation-file preset`을 적용했기 때문에 파일은 operation 파일(query, mutation, subscription, fragment 등)과 같은 경로에 생성되었을 겁니다. 그리고 yml 파일에서 자동 생성된 파일의 이름은 `*.generated.ts` 규칙을 따르도록 했기 때문에 그렇게 생성되었을 거고요.
 
-우선 `gql/baseTypes.ts` 에 생성해둔 파일을 살펴보겠습니다.
+우선 `src/baseTypes.ts` 에 생성해둔 파일을 살펴보겠습니다.
 
 제 테스트 레포지토리 코드 기준 약 1200줄 정도의 코드가 생성되었네요. 내용을 살펴보니 Schema가 가지고 있는 모든 타입 정보들입니다. 만약 직접 Schema에서 추출된 타입을 기반으로 타입을 작성해야 한다면 이곳에 있는 정보를 사용하면 될 것 같습니다.
 
@@ -170,25 +170,25 @@ export const GET_LOADING_STATE = gql`
 
 ```tsx
 src/
-├── baseTypes.tsx
+├── baseTypes.ts
 ├── components/
 ├──── Todo/
 ├────── Todo.tsx
 ├────── Todo.style.tsx // or Todo.scss
-├────── Todo.generated.tsx
+├────── Todo.generated.ts
 ```
 
-그러면 아래와 같은 형태로 사용하게 됩니다. 여기서 `useTodoList` , `TodoItemFieldsFragment` 는 앞서 설명드린 것 처럼 자동 생성된 파일입니다.
+그러면 아래와 같은 형태로 사용하게 됩니다. 여기서 `useTodoListQuery` , `TodoItemFieldsFragment` 는 앞서 설명드린 것 처럼 자동 생성된 파일입니다.
 
 ```tsx
 // TodoList.tsx
 import React from "react";
-import { useTodoList } from "./TodoList.generated.ts";
+import { useTodoListQuery } from "./TodoList.generated.ts";
 import { TodoItem } from "./TodoItem";
 
 // 컴포넌트의 시각적 구성 요소를 표현
 export const TodoList: React.FC = () => {
-  const { data, loading, error } = useTodoList(); // useQuery 등을 직접 사용하지 않음
+  const { data, loading, error } = useTodoListQuery(); // useQuery 등을 직접 사용하지 않음
 
   return (
     <>

@@ -19,7 +19,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 확인 차 StackOverflow에서도 검색해보니 내가 생각한 이유가 맞았다. `performance.now()` 같은 형태로 많이 사용하는 Performance API는 Node.js 8버전 대 부터 지원하기 시작했다.
 
-다만 전역 객체에 들어간 건 16 버전부터 라서 Vite로 빌드할 시점의 Node.js 버전이 낮으면 전역 객체에서 `performance`를 찾지 못해 위와 같은 에러가 발생할 수 있다. 따라서 그 이하 버전의 Node 환경에서는 아래와 같이 `require`로 해당 함수를 불러와 쓰거나, 빌드 타임에 alias 등을 사용하여 Polyfill을 넣어주면 된다. 아니면 Node 버전을 16으로 올리거나.
+다만 전역 객체에 들어간 건 16 버전부터 라서 Vite로 빌드할 시점의 Node.js 버전이 낮으면 전역 객체에서 `performance`를 찾지 못해 위와 같은 에러가 발생할 수 있다. 따라서 그 이하 버전의 Node 환경에서는 아래와 같이 `require`로 해당 함수를 불러와 쓰거나, 빌드 설정 파일에서 전역 객체에 `performance`를 직접 넣어주는 식으로 Polyfill을 해주면 된다. 아니면 Node 버전을 16으로 올리거나.
 
 ```ts
 // 예시 코드
@@ -29,14 +29,14 @@ const { performance } = require("perf_hooks");
 ```ts
 // vite.config.ts - 예시 코드
 import { defineConfig } from "vite";
-import { resolve } from "path";
+import { performance } from "perf_hooks";
+
+if (!globalThis.performance) {
+  (globalThis as any).performance = performance;
+}
 
 export default defineConfig({
-  resolve: {
-    alias: {
-      performance: resolve(__dirname, "src/performance.ts"),
-    },
-  },
+  // ...
 });
 ```
 

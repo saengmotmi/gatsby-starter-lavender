@@ -16,7 +16,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 2. 그렇게 재정의 한 문제를 `stale-while-revalidate` 전략을 통해 효과적으로 해결하면서도,
 
-3. `Custom Hook` + `Suspense` 등 React 생태계의 중요 API에 잘 어울리는 형태를 채택하며 DX(Development Experience) 측면에서도 좋은 점수를 받았다는 점에 있다.
+3. `Custom Hook` + `Suspense` 등 React 생태계의 중요 API에 잘 어울리는 형태를 채택하며 DX(Developer Experience) 측면에서도 좋은 점수를 받았다는 점에 있다.
 
 너무 칭찬만 하는거 아닌가 싶긴 하지만 복잡한 비동기 처리를 어떻게 이렇게 간결하고 직관적인 API를 사용하면서도 러닝커브가 낮은 방식으로 해결했는지 놀라울 따름이다.
 
@@ -122,9 +122,7 @@ Modal 창이나 다크모드의 on/off 여부는 클라이언트에서 온전히
 
 > SWR is a strategy to first return the data from cache (stale), then send the fetch request (revalidate), and finally come with the up-to-date data. (`SWR`)
 
-</aside>
-
-이러한 라이브러리들은 서버로부터 가져온 정보를 캐시처럼 관리한다. 그리고 이 정보들의 유통기한이 지나 상하면(`stale`) 서버에 다시 요청을 보내 신선한 정보로 기존 데이터를 업데이트 한다.
+이러한 라이브러리들은 서버로부터 가져온 정보를 캐시처럼 관리한다. 그리고 이 정보들의 유통기한이 지나 상하면(`stale`), 컴포넌트가 다시 마운트되거나 사용자가 창으로 돌아오는 것 같은 계기가 생겼을 때 서버에 다시 요청을 보내 신선한 정보로 기존 데이터를 업데이트 한다.
 
 이는 HTTP Header의 stale-while-revalidate 로직의 컨셉을 차용한 것이라고 한다. 아래 도식을 보면 어느 정도 컨셉이 와닿을 것이라고 생각된다.
 
@@ -308,7 +306,7 @@ export const useDeleteTodos = () => {
 };
 ```
 
-- 위의 코드는 할 일을 삭제한 후 삭제된 목록을 다시 업데이트 해야 할 때 cache를 무효화 시키는 역할을 한다. `useMutation`의 `onSuccess` 에 넘겨준 콜백은 mutation이 성공하고 난 뒤에 실행된다. `client.invalidateQueries(todoCache.getTodosAll)` 부분만 살펴보면 되겠다. 위에서 설명했듯 무효화 된 쿼리는 새로운 데이터를 반영하기 위해 자동적으로 refetch 된다.
+- 위의 코드는 할 일을 삭제한 후 삭제된 목록을 다시 업데이트 해야 할 때 cache를 무효화 시키는 역할을 한다. `useMutation`의 `onSuccess` 에 넘겨준 콜백은 mutation이 성공하고 난 뒤에 실행된다. `client.invalidateQueries(todoCache.getTodosAll)` 부분만 살펴보면 되겠다. 무효화 된 쿼리가 지금 화면에서 쓰이고 있다면 새로운 데이터를 반영하기 위해 자동적으로 refetch 되고, 그렇지 않다면 다음에 쓰일 때 refetch 된다.
 
 - 캐시를 사용하는 만큼 Optimistic update를 하는게 어떨까 싶긴 하지만 react query 측은 대부분의 경우 [Optimistic update는 문제를 더 복잡하게 만들 뿐](https://tkdodo.eu/blog/mastering-mutations-in-react-query#optimistic-updates)이라는 입장인 것 같다.
 

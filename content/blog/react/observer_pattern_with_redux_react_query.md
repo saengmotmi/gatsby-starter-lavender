@@ -14,7 +14,7 @@ thumbnail: /thumbnails/hello-world.jpg
 
 잠시 이야기를 곁가지로 새보자면 나는 redux는 `Context API`의 상휘 호환 어디쯤에 있는 기술인 줄로만 알았다. `redux vs Context API`를 누군가 물어봤을 때 난 “Context 그거 그냥 후진거 아니냐”고 대답하기도 했다. 참으로 무지한 발언이 아닐 수 없다...
 
-실은 redux는 react로부터 독립적인 자바스크립트 라이브러리 이고, `react-redux`를 통해 react의 렌더링 사이클을 전역 스토어의 업데이트와 연동시킬 수 있는 것이었으며 그 내부는 Context API로 만들어져 있다는 사실을 그땐 몰랐다… 사실 지금 생각해보면 컴포넌트 구조를 건너뛴다는 것 자체가 Context API를 사용하지 않고서는 불가능한 일인데 나는 그게 다 redux라는 마법의 우월함인 줄만 알았다.
+실은 redux는 react로부터 독립적인 자바스크립트 라이브러리 이고, `react-redux`를 통해 react의 렌더링 사이클을 전역 스토어의 업데이트와 연동시킬 수 있는 것이었으며 그 내부는 Context API로 만들어져 있다는 사실을 그땐 몰랐다… 사실 지금 생각해보면 `react-redux`가 컴포넌트 구조를 건너뛸 수 있었던 건 Context API 덕분인데 나는 그게 다 redux라는 마법의 우월함인 줄만 알았다.
 
 하지만 내가 처음 열어본 github 레포지토리였던 redux-thunk를 시작으로 마법은 사실 고도로 발전한 과학 기술임을 깨닫기 시작했다.
 
@@ -79,9 +79,9 @@ const [observer] = React.useState(
 const result = observer.getOptimisticResult(defaultedOptions);
 ```
 
-한줄 씩 설명하라면 또박또박 하기 좀 곤란한 부분도 있겠지만, 대강 훑어보면 결국 서두에서 훑어봤던 redux의 그것과 매우 흡사하다는 사실을 알 수 있다. `useBaseQuery`를 기반으로 `useQuery`, `useMutation` 등의 hook이 만들어지고, mount 될 시점에 observer를 하나 생성하여 useState에 담아둔다.
+한줄 씩 설명하라면 또박또박 하기 좀 곤란한 부분도 있겠지만, 대강 훑어보면 결국 서두에서 훑어봤던 redux의 그것과 매우 흡사하다는 사실을 알 수 있다. `useBaseQuery`를 기반으로 `useQuery`, `useInfiniteQuery` 등의 hook이 만들어지고, mount 될 시점에 observer를 하나 생성하여 useState에 담아둔다.
 
-인자로 넘겨지고 있는 `queryClient`는 당연하게도 `useQueryClient`에서 왔고, 다시 내부적으로 `useContext`를 사용하고 있음을 짐작할 수 있다. client는 Provider가 mount 되었을 때 생성자 함수에서 내부 `cache` 등의 값을 초기화 한다.
+인자로 넘겨지고 있는 `queryClient`는 당연하게도 `useQueryClient`에서 왔고, 다시 내부적으로 `useContext`를 사용하고 있음을 짐작할 수 있다. client는 `new QueryClient()`로 만들어질 때 생성자 함수에서 내부 `cache` 등의 값을 초기화 한다.
 
 ```tsx
 export class QueryClient {

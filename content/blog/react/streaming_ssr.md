@@ -6,6 +6,8 @@ tags: [React, React Canary, SSR, Streaming SSR, RSC, React Server Components]
 thumbnail: /thumbnails/hello-world.jpg
 ---
 
+> **2026-12-29 고침.** 처음에는 HTML을 나누어 보내면 메인 스레드를 오래 붙드는 현상이 줄어들 것이라고 적었는데, 실제로 줄어드는 것은 데이터를 기다리는 시간입니다. `renderToString`이 deprecated 되었다는 말과 `Transfer-Encoding: chunked`에 대한 설명도 함께 고쳤습니다.
+
 > 주의: 이 글은 2023년 7월 즈음 작성되었으며, 약간의 윤문을 거쳐 최근 발행되었습니다. React의 신규 스펙에 대한 글인 만큼 그 사이 변경이 생겼을 수 있습니다.
 
 어떻게 보면 React SSR의 비동기 렌더링은 이미 정해져 있는 미래였다고도 할 수 있을 것 같습니다. `renderToString`이 동기 함수라는 속성을 타고 태어난 순간 부터 말이죠.
@@ -73,7 +75,9 @@ export const getServerSideProps = async () => {
 
 이러한 이유로 해당 이슈에서는 여러 대의 SSR 인스턴스를 띄우거나, 응답을 캐싱하라는 등의 해결책이 언급되기는 했지만 근본적인 문제이자 한계는 renderToString이 동기 함수라는 점에 있습니다. 물론 이것만이 동시성 성능 문제의 전부는 아니지만 구조적인 문제인 만큼 해결될 필요가 있었습니다.
 
-이윽고 React의 Concurrent Feature를 본격적으로 반영한 새로운 메이저 업데이트 ver. 18은 이에 대해 **1) Streaming SSR**과 **2) 선택적 Hydration**이라는 두 가지 해결책을 내놓습니다. (https://github.com/reactwg/react-18/discussions/37)
+동기 함수라서 생기는 문제는 하나 더 있습니다. 중간에 멈춰서 데이터를 기다릴 수가 없으니 필요한 데이터를 전부 모은 다음에야 렌더링을 시작할 수 있고, 그동안 사용자는 위 그림처럼 빈 화면만 보게 됩니다.
+
+이윽고 React의 Concurrent Feature를 본격적으로 반영한 새로운 메이저 업데이트 ver. 18은 이 기다림에 대해 **1) Streaming SSR**과 **2) 선택적 Hydration**이라는 두 가지 해결책을 내놓습니다. (https://github.com/reactwg/react-18/discussions/37)
 
 - **Streaming HTML** lets you start emitting HTML as early as you’d like, streaming HTML for additional content together with the `<script>` tags that put them in the right places.
 
@@ -85,13 +89,13 @@ export const getServerSideProps = async () => {
 
 인간이 가장 공포를 느낀다는…? (http://mbiz.heraldcorp.com/military/view.php?ud=20200408000739)
 
-그렇다면 전체를 기다리지 말고 준비된 부분까지만 끊어서 먼저 보내놓고 무거운 요청들을 뒤로 미룰 수 있다면 어떨까요? 그래서 React는 `renderToString`을 deprecated 처리하고 `renderToReadableStream` API를 사용하라고 권장하고 있습니다. 이 API는 [ReadableStream API](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)를 기반으로 준비된 Chunk 부터 응답을 보내줄 수 있도록 설계되었습니다.
+그렇다면 전체를 기다리지 말고 준비된 부분까지만 끊어서 먼저 보내놓고 무거운 요청들을 뒤로 미룰 수 있다면 어떨까요? 그래서 React는 `renderToString` 대신 `renderToReadableStream` 같은 스트리밍 API를 사용하라고 권장하고 있습니다. 이 API는 [ReadableStream API](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)를 기반으로 준비된 Chunk 부터 응답을 보내줄 수 있도록 설계되었습니다.
 
 ```jsx
 import { renderToReadableStream } from 'react-dom/server';
 
 async function handler(request) {
-  **const stream = await renderToReadableStream(<App />, {**
+  const stream = await renderToReadableStream(<App />, {
     bootstrapScripts: ['/main.js']
   });
   return new Response(stream, {
@@ -110,7 +114,7 @@ async function handler(request) {
 
 https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding
 
-이 스펙은 HTTP 요청을 보낼 때 전체 사이즈를 알지 못할 때 사용합니다. 일반적으로는 Content-Length를 응답에 함께 보내지만 스트리밍 요청의 경우 그게 불가능하죠. 그래서 브라우저는 남은 Chunk의 길이가 0이 될 때까지 커넥션을 닫지 않고 기다리면서 TCP/IP 핸드쉐이크 비용을 절약하게 됩니다.
+이 스펙은 HTTP 요청을 보낼 때 전체 사이즈를 알지 못할 때 사용합니다. 일반적으로는 Content-Length를 응답에 함께 보내지만 스트리밍 요청의 경우 그게 불가능하죠. 그래서 브라우저는 남은 Chunk의 길이가 0이 될 때까지 커넥션을 닫지 않고 기다리면서 같은 응답을 이어서 받습니다. 요청을 새로 보내는 것이 아니니 조각마다 아래와 같은 TCP/IP 핸드쉐이크를 다시 할 일도 없습니다. (응답이 끝난 뒤에도 커넥션을 남겨두었다가 다음 요청에 다시 쓰는 것은 `keep-alive`가 하는 일입니다)
 
 ![TCP 연결 과정. 클라이언트와 서버가 SYN, SYN과 ACK, ACK를 차례로 주고받아 연결된다](./images/image-5.png)
 
@@ -214,7 +218,7 @@ Suspense 경계 식별을 위한 매직 리터럴 (https://github.com/facebook/r
 </script>
 ```
 
-기존 Static SSR과 비교하여 Streaming SSR을 표현하면 아래와 같은 모습이 되겠네요. 이렇게 일정 Chunk 단위로 끊어 응답을 보내주게 된다면 마치 `requestAnimationFrame` 처럼 메인 스레드를 과도하게 오래 점유하는 현상은 조금 줄어들지 않을까요?
+기존 Static SSR과 비교하여 Streaming SSR을 표현하면 아래와 같은 모습이 되겠네요. 이렇게 일정 Chunk 단위로 끊어 응답을 보내주게 된다면 느린 데이터 하나 때문에 화면 전체가 늦어지는 현상은 많이 줄어들지 않을까요? (컴포넌트를 그리는 계산은 여전히 메인 스레드에서 하기 때문에, 계산 자체가 무거운 화면이라면 앞에서 이야기한 것처럼 인스턴스를 여러 대 띄우거나 응답을 캐싱하는 방법이 필요합니다)
 
 ![Streaming SSR 화면 비교. 첫 응답에는 일부 영역이 로딩 표시로 비어 있고, 추가 청크를 받으면 채워진다](./images/image-12.png)
 
