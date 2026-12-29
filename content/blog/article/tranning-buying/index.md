@@ -1,6 +1,7 @@
 ---
 title: 2025-10-20 우리는 왜 훈련하지 않고 구매하는가
 date: 2025-10-20
+type: essay
 description: 훈련보다 구매가 익숙한 개발자들에 대한 이야기
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

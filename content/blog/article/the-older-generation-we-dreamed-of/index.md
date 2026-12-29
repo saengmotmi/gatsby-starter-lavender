@@ -1,7 +1,7 @@
 ---
 title: 2026-12-19 꿈꾸던 기성세대가 되었나요?
 date: 2026-12-19
-type: article
+type: essay
 description: 뼈가 어긋난 채로 걸어야만 하는 시기가 있다면 어떤 기분이어야 할까?
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

@@ -1,6 +1,7 @@
 ---
 title: 2024-06-16 백엔드 찍먹해보려 GPT와 보낸 하루 (백엔드 뉴비의 단상)
 date: 2024-06-16
+type: essay
 description: 그냥 알아서 하기로 했습니다
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

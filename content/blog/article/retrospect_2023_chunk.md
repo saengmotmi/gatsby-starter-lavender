@@ -1,6 +1,7 @@
 ---
 title: 2023-11-01 어느덧 10월 마무리
 date: 2023-11-01
+type: essay
 description: 2023 회고 전반전 Chunk
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

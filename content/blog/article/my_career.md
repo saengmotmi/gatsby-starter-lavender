@@ -1,6 +1,7 @@
 ---
 title: 2023-11-05 신방 전공자가, 부캠 출신으로, 강사 일 하다가, 개발자로 살아남기(-ing)
 date: 2023-11-05
+type: essay
 description: 초장문 TMI 주의
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

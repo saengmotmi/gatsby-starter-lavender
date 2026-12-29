@@ -1,6 +1,7 @@
 ---
 title: 2024-07-08 내부 구현을 열어보며, 아이처럼 배우기
 date: 2024-07-08
+type: essay
 description: "'뒷이야기가 너무 궁금한 나머지 불빛이 새어나가지 않도록 이불을 뒤집어쓰고 손전등에 의지해서 읽는, 그렇게라도 읽을 수밖에 없는 읽기'"
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

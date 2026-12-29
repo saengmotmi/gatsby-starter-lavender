@@ -1,6 +1,7 @@
 ---
 title: 2023-05-19 개발... 아주 조금 늘었을까...?
 date: 2023-05-19
+type: essay
 description: 미생물을 벗어나려 몸부림치던 날들이 있었다
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

@@ -1,6 +1,7 @@
 ---
 title: 2022-04-19 내가 그 때 성장이라고 믿었던 것들
 date: 2022-04-19
+type: essay
 description: 신입 프론트엔드 개발자가 알아야 할 ‘실전 압축 지식’
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg
