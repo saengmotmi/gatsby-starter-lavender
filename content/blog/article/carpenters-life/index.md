@@ -1,7 +1,7 @@
 ---
 title: 2026-07-26 목수의 삶
 date: 2026-07-26
-type: article
+type: essay
 description: 점을 보면서 선과 면을 보고, 선과 면을 보면서 다시 점으로 내려오는 삶에 대하여
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

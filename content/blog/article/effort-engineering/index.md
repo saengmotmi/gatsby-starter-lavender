@@ -1,6 +1,7 @@
 ---
 title: 2024-04-28 자기 이해를 기반으로 생존을 엔지니어링 하기
 date: 2024-04-28
+type: essay
 description: 재미 있게, 행복하게
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

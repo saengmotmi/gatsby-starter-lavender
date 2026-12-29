@@ -1,6 +1,7 @@
 ---
 title: 2023-10-01 근데 한번 저 개발자나 해볼까요?
 date: 2023-10-01
+type: essay
 description: 라고 누군가 내게 물어본다면
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg

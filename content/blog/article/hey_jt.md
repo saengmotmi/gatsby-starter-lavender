@@ -1,6 +1,7 @@
 ---
 title: 2023-10-09 그간 무슨 생각을 하며 살았는가? (23-08월 ~ 23-10월)
 date: 2023-10-09
+type: essay
 description: Hey, JT. What you've been thinking these days?
 tags: [Article]
 thumbnail: /thumbnails/hello-world.jpg
