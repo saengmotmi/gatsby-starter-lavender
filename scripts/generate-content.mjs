@@ -20,6 +20,7 @@ import remarkRehype from "remark-rehype";
 import { visit } from "unist-util-visit";
 
 import { toDisplayTitle } from "../app/lib/display-title.ts";
+import { isTypeTag, parsePostType, postLists, postTypeLabels } from "../app/lib/post-types.ts";
 import { isHtml, stripMarkdown } from "./strip-markdown.mjs";
 
 const ROOT = process.cwd();
@@ -117,12 +118,12 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function formatOgSubtitle({ date, tags }) {
+function formatOgSubtitle({ date, type, tags }) {
   const tagList = Array.isArray(tags) ? tags.map(String).filter(Boolean) : [];
   const trimmed = tagList.slice(0, 6);
   const suffix = tagList.length > 6 ? ` +${tagList.length - 6}` : "";
   const tagText = trimmed.length ? `${trimmed.join(" · ")}${suffix}` : "";
-  return [date, tagText].filter(Boolean).join(" · ");
+  return [date, postTypeLabels[type], tagText].filter(Boolean).join(" · ");
 }
 
 function buildOgElement({ siteTitle, title, subtitle, avatarDataUri }) {
@@ -345,16 +346,12 @@ function normalizeTags(value) {
   return [];
 }
 
-function normalizePostType(value) {
-  const normalized = String(value || "article")
-    .trim()
-    .toLowerCase();
-
-  if (normalized === "fleeting") {
-    return "fleeting";
+function readPostType(value, relativePath) {
+  try {
+    return parsePostType(value);
+  } catch (error) {
+    throw new Error(`${relativePath}: ${error.message}`);
   }
-
-  return "article";
 }
 
 function resolveLocalBlogImage(relativeDir, src) {
@@ -784,9 +781,13 @@ function buildSitemapXml(siteConfig, posts) {
     escapeHtml(value).replaceAll("&#39;", "&apos;");
 
   const publishedPosts = posts.filter((post) => !post.draft);
-  const homepageLastmod = publishedPosts.length > 0 ? toIsoDateString(publishedPosts[0].date) : null;
+  // publishedPosts는 최신순이므로 처음 찾은 글이 그 목록의 마지막 변경일이다
+  const listEntries = postLists.map(({ path: listPath, types }) => {
+    const latest = publishedPosts.find((post) => types.includes(post.type));
+    return { path: listPath, lastmod: latest ? toIsoDateString(latest.date) : null };
+  });
   const entries = [
-    { path: "/", lastmod: homepageLastmod },
+    ...listEntries,
     ...publishedPosts.map((post) => ({
       path: post.path,
       lastmod: toIsoDateString(post.date),
@@ -866,14 +867,14 @@ async function main() {
     posts.push({
       id: normalizedPath,
       path: postPath,
-      type: normalizePostType(data.type),
+      type: readPostType(data.type, relativePath),
       category,
       slug,
       title: String(data.title || normalizedPath),
       description: String(data.description || ""),
       excerpt,
       date: normalizeDate(data.date),
-      tags: normalizeTags(data.tags),
+      tags: normalizeTags(data.tags).filter((tag) => !isTypeTag(tag)),
       ogImage: `/og/${normalizedPath}.png`,
       thumbnail: String(data.thumbnail || "/thumbnails/hello-world.jpg"),
       // private은 다 쓴 비공개 글, draft는 쓰는 중인 글이다. 사이트에서는 똑같이 빠진다.

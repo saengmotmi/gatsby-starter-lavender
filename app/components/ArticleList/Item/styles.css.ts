@@ -15,8 +15,10 @@ export const heading = style({
   columnGap: "1.25rem",
 });
 
-export const date = style({
+export const metadata = style({
+  display: "flex",
   flexShrink: 0,
+  columnGap: "0.625rem",
   color: vars.colors.textMuted,
   fontSize: "0.875rem",
   fontVariantNumeric: "tabular-nums",

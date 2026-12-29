@@ -8,10 +8,11 @@ interface Props {
   title: string;
   date: string;
   description: string;
+  typeLabel?: string;
   prefetch?: PrefetchBehavior;
 }
 
-const ArticleListItem = ({ slug, title, date, description, prefetch }: Props) => (
+const ArticleListItem = ({ slug, title, date, description, typeLabel, prefetch }: Props) => (
   <li className={styles.item}>
     <article className="post-list-item" itemScope itemType="http://schema.org/Article">
       <div className={styles.heading}>
@@ -20,9 +21,12 @@ const ArticleListItem = ({ slug, title, date, description, prefetch }: Props) =>
             <span itemProp="headline">{title}</span>
           </Link>
         </h3>
-        <time className={styles.date} dateTime={date} itemProp="datePublished">
-          {date.slice(5)}
-        </time>
+        <p className={styles.metadata}>
+          {typeLabel ? <span>{typeLabel}</span> : null}
+          <time dateTime={date} itemProp="datePublished">
+            {date.slice(5)}
+          </time>
+        </p>
       </div>
       <p
         className={styles.description}

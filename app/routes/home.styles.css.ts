@@ -9,18 +9,19 @@ export const listFilter = style({
   borderBottom: `1px solid ${vars.colors.hairline}`,
 });
 
-export const filterButton = style({
+export const filterLink = style({
   marginBottom: "-1px",
   padding: "0.625rem 0",
-  border: 0,
   borderBottom: "2px solid transparent",
-  background: "none",
   color: vars.colors.textMuted,
-  cursor: "pointer",
+  selectors: {
+    // Fleeting은 All에 들어가지 않으므로 떨어뜨려 둔다
+    "&:last-child": { marginLeft: "auto" },
+  },
 });
 
-export const filterButtonSelected = style([
-  filterButton,
+export const filterLinkCurrent = style([
+  filterLink,
   {
     borderBottomColor: vars.colors.text,
     color: vars.colors.text,

@@ -1,42 +1,22 @@
-import { useCallback, useMemo } from "react";
-import { useLoaderData, useSearchParams } from "react-router";
+import { Link } from "react-router";
 
 import ArticleList from "~/components/ArticleList";
 import FleetingGrid from "~/components/FleetingGrid";
 import Profile from "~/components/Profile";
-import { useHydrated } from "~/hooks/useHydrated";
 import { allPostSummaries } from "~/lib/post-summaries";
-import type { PostType } from "~/lib/post-types";
+import { findPostList, postLists } from "~/lib/post-types";
 import siteConfig from "~/lib/site-config";
 import { toAbsoluteUrl, toOgImageUrl } from "~/lib/urls";
 import Layout from "~/layout";
 import * as styles from "~/routes/home.styles.css";
 
-const listTypes: Array<{ value: PostType; label: string }> = [
-  { value: "article", label: "Article" },
-  { value: "fleeting", label: "Fleeting" },
-];
+import type { Route } from "./+types/home";
 
-const parseListType = (value: string | null): PostType => {
-  if (value === "fleeting") {
-    return "fleeting";
-  }
-
-  return "article";
-};
-
-const applyListTypeToParams = (params: URLSearchParams, listType: PostType) => {
-  if (listType === "article") {
-    params.delete("type");
-    return;
-  }
-
-  params.set("type", listType);
-};
-export function meta() {
-  const title = siteConfig.title;
+export function meta({ loaderData }: Route.MetaArgs) {
+  const { path, label } = loaderData?.list ?? postLists[0];
+  const title = path === "/" ? siteConfig.title : `${siteConfig.title} | ${label}`;
   const description = siteConfig.description;
-  const url = toAbsoluteUrl("/");
+  const url = toAbsoluteUrl(path);
   const canonicalUrl = url;
   const image = toOgImageUrl("/og/index.png");
   const twitter = siteConfig.social.twitter?.trim();
@@ -71,36 +51,21 @@ export function meta() {
   return meta;
 }
 
-export function loader() {
+export function loader({ url }: Route.LoaderArgs) {
+  const list = findPostList(url.pathname);
+
+  if (!list) {
+    throw new Response("Not Found", { status: 404 });
+  }
+
   return {
-    posts: allPostSummaries,
+    list,
+    posts: allPostSummaries.filter((post) => list.types.includes(post.type)),
   };
 }
 
-export default function Home() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { posts } = useLoaderData<typeof loader>();
-  // 미리 렌더한 HTML은 주소의 ?type을 모르므로 hydration이 끝난 뒤에 반영한다
-  const hydrated = useHydrated();
-  const selectedListType = parseListType(hydrated ? searchParams.get("type") : null);
-
-  const filteredPosts = useMemo(
-    () => posts.filter((post) => post.type === selectedListType),
-    [posts, selectedListType]
-  );
-
-  const changeListType = useCallback(
-    (nextType: PostType) => {
-      if (nextType === selectedListType) {
-        return;
-      }
-
-      const nextParams = new URLSearchParams(searchParams);
-      applyListTypeToParams(nextParams, nextType);
-      setSearchParams(nextParams);
-    },
-    [searchParams, selectedListType, setSearchParams]
-  );
+export default function Home({ loaderData }: Route.ComponentProps) {
+  const { list, posts } = loaderData;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -130,29 +95,29 @@ export default function Home() {
     <Layout title={siteConfig.title}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
       <Profile />
-      <nav className={styles.listFilter} aria-label="목록 유형 선택">
-        {listTypes.map((listType) => {
-          const isSelected = listType.value === selectedListType;
+      <nav className={styles.listFilter} aria-label="글 목록">
+        {postLists.map(({ path, label }) => {
+          const isCurrent = path === list.path;
 
           return (
-            <button
-              aria-pressed={isSelected}
-              className={isSelected ? styles.filterButtonSelected : styles.filterButton}
-              key={listType.value}
-              onClick={() => changeListType(listType.value)}
-              type="button"
+            <Link
+              aria-current={isCurrent ? "page" : undefined}
+              className={isCurrent ? styles.filterLinkCurrent : styles.filterLink}
+              key={path}
+              prefetch="intent"
+              to={path}
             >
-              {listType.label}
-            </button>
+              {label}
+            </Link>
           );
         })}
       </nav>
-      {filteredPosts.length === 0 ? (
-        <p className={styles.emptyMessage}>아직 {selectedListType} 포스트가 없습니다.</p>
-      ) : selectedListType === "fleeting" ? (
-        <FleetingGrid posts={filteredPosts} />
+      {posts.length === 0 ? (
+        <p className={styles.emptyMessage}>아직 {list.label} 글이 없습니다.</p>
+      ) : list.path === "/fleeting/" ? (
+        <FleetingGrid posts={posts} />
       ) : (
-        <ArticleList posts={filteredPosts} />
+        <ArticleList posts={posts} showType={list.types.length > 1} />
       )}
     </Layout>
   );

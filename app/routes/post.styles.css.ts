@@ -38,6 +38,10 @@ export const articleMetadata = style({
   fontVariantNumeric: "tabular-nums",
 });
 
+export const typeLink = style({
+  color: vars.colors.accent,
+});
+
 /* 목차: 넓은 화면에서는 본문 옆에 고정하고, 좁은 화면에서는 접어 둔다. */
 export const tocInline = style({
   marginBottom: "2.5rem",
