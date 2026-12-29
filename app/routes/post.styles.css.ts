@@ -291,8 +291,6 @@ globalStyle(`${content} > pre, ${content} > figure:not(.image-slider)`, {
 
 globalStyle(`${content} .image-slider`, {
   position: "relative",
-  // 옆에 고정된 목차보다 위에 그려 겹치지 않게 한다
-  zIndex: 1,
   left: "50%",
   display: "flex",
   gap: "0.75rem",
@@ -309,6 +307,8 @@ globalStyle(`${content} .image-slider`, {
   transform: "translateX(-50%)",
   WebkitOverflowScrolling: "touch",
   "@media": {
+    // 옆에 목차가 있는 화면에서는 목차를 덮지 않게 코드 상자와 같은 폭만 쓴다. 0.5rem은 좌우 padding만큼이다
+    [withRail]: { width: `calc(100% + 2 * ${vars.sizes.mediaBleed} + 0.5rem)` },
     "screen and (hover: hover) and (pointer: fine)": {
       scrollbarColor: "transparent transparent",
       scrollbarWidth: "thin",
@@ -370,7 +370,7 @@ globalStyle(`${content} .image-slider > figure`, {
   flex: "0 0 auto",
   width: "auto",
   height: "clamp(22rem, 56vw, 40rem)",
-  maxWidth: "82vw",
+  maxWidth: "min(82vw, 100%)",
   margin: 0,
   aspectRatio: "var(--image-slider-aspect-ratio, 4 / 5)",
   scrollSnapAlign: "start",
