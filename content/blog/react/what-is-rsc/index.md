@@ -273,7 +273,7 @@ http.get("http://locahost:3000", (res) => {
 
 직접 테스트 해본 스트리밍 SSR chunk의 형태
 
-청크의 크기는 옵션값인 progressiveChunkSize의 기본값(12.8kb)에 맞춰지는데, 이 청크 사이즈 정도가 3G 환경의 구형 기기를 포함하는 고려했을 때 500ms에 한번씩 청크를 보낸다는 리액트 팀의 목표에 부합하는 수치([공식 문서](https://react.dev/reference/react-dom/server/renderToPipeableStream#parameters), [주석](https://github.com/facebook/react/blob/14c2be8dac2d5482fda8a0906a31d239df8551fc/packages/react-server/src/ReactFizzServer.js#L210-L225))라고 한다.
+옵션값인 progressiveChunkSize의 기본값(12.8kb)은 Suspense 안쪽을 나중에 보낼지 정하는 기준이다. HTML이 이 크기를 넘으면 리액트는 준비가 끝난 내용이라도 fallback을 먼저 보내고 나중에 이어 보낸다. 3G 환경의 구형 기기까지 고려해 500ms에 한 번씩 화면을 보여준다는 리액트 팀의 목표에 맞춘 수치([공식 문서](https://react.dev/reference/react-dom/server/renderToPipeableStream#parameters), [주석](https://github.com/facebook/react/blob/14c2be8dac2d5482fda8a0906a31d239df8551fc/packages/react-server/src/ReactFizzServer.js#L210-L225))라고 한다.
 
 하지만 아직 서버 측에서 API 호출 등을 끝내지 못하고 대기 중인 부분은 나중에 날아와서 붙어야 한다. 하지만 어떻게? 새로 날아온 청크와 이미 그려진 HTML 사이에 자석이라도 있는 것일까?
 
